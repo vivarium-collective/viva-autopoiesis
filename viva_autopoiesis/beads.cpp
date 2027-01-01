@@ -4,7 +4,10 @@
 #include <cstdio>
 #include <string>
 using namespace std;
-constexpr int N=144,L=32;
+#ifndef COUNT
+#define COUNT 144
+#endif
+constexpr int N=COUNT,L=32;
 constexpr double dt=.002,T=.3;
 double wrap(double x){return x-L*floor(x/L);}
 double image(double x){return x-L*nearbyint(x/L);}

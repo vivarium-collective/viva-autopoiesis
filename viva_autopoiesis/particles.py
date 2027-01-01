@@ -14,8 +14,8 @@ def score(frame):
     beads=frame.reshape(-1,2)
     tails=frame[:,1:].reshape(-1,2)
     pairs=cKDTree(tails,boxsize=32).query_pairs(1.6,output_type='ndarray')//(n-1)
-    graph=csr_matrix((np.ones(len(pairs)),tuple(pairs.T)),shape=(144,144))
-    cluster=np.bincount(connected_components(graph,directed=False)[1]).max()/144
+    graph=csr_matrix((np.ones(len(pairs)),tuple(pairs.T)),shape=(len(frame),len(frame)))
+    cluster=np.bincount(connected_components(graph,directed=False)[1]).max()/len(frame)
     grid=(np.indices((128,128)).reshape(2,-1).T+.5)/4
     dist=cKDTree(beads,boxsize=32).query(grid)[0].reshape(128,128)
     lab,num=label(np.tile(dist>.65,(3,3)),np.ones((3,3)))
