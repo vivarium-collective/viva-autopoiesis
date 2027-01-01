@@ -36,7 +36,7 @@ int main(int argc,char**argv){
  double c=exp(-dt),s=sqrt(temp*(1-c*c));
  for(int m=0;m<64;m++){
   bool inner=m<24;
-  double gap=kind=="ring"?0:.44;
+  double gap=kind=="ring"?0:(argc>5?stod(argv[5]):.44);
   double a=gap/2+(2*M_PI-gap)*((inner?m:m-24)+.5)/(inner?24:40);
   double t=r(rng)*2*M_PI,X=2+4*(m%8)+.5*(r(rng)-.5),Y=2+4*(m/8)+.5*(r(rng)-.5);
   for(int j=0;j<3;j++){
