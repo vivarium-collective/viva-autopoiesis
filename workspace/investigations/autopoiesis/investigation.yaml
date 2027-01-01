@@ -83,6 +83,39 @@ model_versions:
   - study: s1-equilibrium
     arm: immobile
   resolves: true
+- id: mv:026dda981dac6b8c
+  composite: viva_autopoiesis.assembly.initial
+  params:
+    seed: 11
+    n: 64
+    steps: 60
+  parent_ids: []
+  origin: &id002
+    kind: authored
+  bound_to:
+  - study: s2-assembly
+    arm: pair11_64
+  - study: s2-assembly
+    arm: pair23_64
+  - study: s2-assembly
+    arm: pair37_64
+  resolves: true
+- id: mv:cbb645eddb2aa0f9
+  composite: viva_autopoiesis.assembly.initial
+  params:
+    seed: 11
+    n: 96
+    steps: 60
+  parent_ids: []
+  origin: *id002
+  bound_to:
+  - study: s2-assembly
+    arm: pair11_96
+  - study: s2-assembly
+    arm: pair23_96
+  - study: s2-assembly
+    arm: pair37_96
+  resolves: true
 - id: mv:6f5e14907f5e48c4
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
@@ -92,8 +125,6 @@ model_versions:
   origin:
     kind: authored
   bound_to:
-  - study: s2-assembly
-    arm: passive_reference
   - study: s3-driving
     arm: passive_reference
   - study: s4-closure
@@ -106,17 +137,14 @@ model_versions:
     arm: passive_reference
   resolves: true
 cycle_state:
-  generated_at: '2027-01-01T14:50:49+00:00'
+  generated_at: '2027-01-01T15:06:37+00:00'
   closed: false
-  frontier_size: 18
+  frontier_size: 23
   next_action:
     op: test
     kind: open_question
-    target: claim:s2-assembly
+    target: claim:s3-driving
   top_opportunities:
-  - source: claim:s2-assembly
-    action: test
-    score: 0.12
   - source: claim:s3-driving
     action: test
     score: 0.12
@@ -132,15 +160,18 @@ cycle_state:
   - source: claim:s7-adaptation
     action: test
     score: 0.12
-  - source: investigation
+  - source: claim:s1-equilibrium/s1-relaxation
     action: revise
     score: 0.03
-  - source: s1-equilibrium
+  - source: claim:s2-assembly/s2-pockets
+    action: revise
+    score: 0.03
+  - source: investigation
     action: revise
     score: 0.03
   suggestions:
     ready: 0
-    awaiting_expert: 6
+    awaiting_expert: 5
   diagnosis:
     flags:
     - planner_limited
@@ -148,11 +179,6 @@ cycle_state:
     - argument_disconnected
     validator_pass_rate: 0.0
   execution_plan:
-  - source: claim:s2-assembly
-    action: test
-    score: 0.12
-    consequence: simulation
-    command: vivarium-workbench run study s2-assembly --workspace <ws>
   - source: claim:s3-driving
     action: test
     score: 0.12
@@ -178,18 +204,23 @@ cycle_state:
     score: 0.12
     consequence: simulation
     command: vivarium-workbench run study s7-adaptation --workspace <ws>
+  - source: claim:s1-equilibrium/s1-relaxation
+    action: revise
+    score: 0.03
+    consequence: review
+    command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s1-equilibrium/s1-relaxation --rationale '…'
+  - source: claim:s2-assembly/s2-pockets
+    action: revise
+    score: 0.03
+    consequence: review
+    command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2-assembly/s2-pockets --rationale '…'
   - source: investigation
     action: revise
     score: 0.03
     consequence: review
     command: <address the validator's recommendation>; discover resolve <inv> validation_finding investigation --rationale '…'
-  - source: s1-equilibrium
-    action: revise
-    score: 0.03
-    consequence: review
-    command: <address the validator's recommendation>; discover resolve <inv> validation_finding s1-equilibrium --rationale '…'
   validator_census:
-    failed: 16
+    failed: 19
     passed: 1
   drift:
     divergences: 0
@@ -208,10 +239,10 @@ cycle_state:
     discovery_active: no discovery in progress
   scientific_agenda: []
   frontier_queues:
-    scientific_agenda: 6
+    scientific_agenda: 5
     obligations: 0
-    diagnostics: 10
-    action_frontier: 2
+    diagnostics: 14
+    action_frontier: 4
   viz_appropriateness:
     misplaced: 0
     untied: 0
@@ -228,13 +259,15 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: db0cc0d0
+      basis: 7df6542a
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
   - mv:b154aacc087b72b3
   - mv:b6613f3b0cdb976b
   - mv:5ad1300e13947f9c
+  - mv:026dda981dac6b8c
+  - mv:cbb645eddb2aa0f9
   - mv:6f5e14907f5e48c4
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
@@ -244,6 +277,8 @@ cycle_state:
     - mv:b154aacc087b72b3
     - mv:b6613f3b0cdb976b
     - mv:5ad1300e13947f9c
+    - mv:026dda981dac6b8c
+    - mv:cbb645eddb2aa0f9
     - mv:6f5e14907f5e48c4
     proposals:
       open: []
@@ -252,8 +287,8 @@ cycle_state:
     versions:
       grader: 3-freshness
       resolver: '1'
-    inputs_hash: 4f53cda18c2baa0c
-    computed_at: '2027-01-01T14:50:49.368441+00:00'
+    inputs_hash: 4df70ddb35e3f8e1
+    computed_at: '2027-01-01T15:06:37.274923+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -314,6 +349,74 @@ cycle_proposals:
   approval: review
   history:
   - at: '2027-01-01T14:50:47Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2-assembly:27cc9efe
+  status: proposed
+  study: s2-assembly
+  source:
+    kind: gate_uncovered
+    behavior_test: retention_gain
+    observable: retention_gain
+  suggested:
+    form: band_overlay
+    title: retention_gain (band overlay)
+    data_source:
+      observable: retention_gain
+      run_ids:
+      - pair11_64
+      - pair11_96
+      - pair23_64
+      - pair23_96
+      - pair37_64
+      - pair37_96
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2-assembly
+  approval: review
+  history:
+  - at: '2027-01-01T15:06:35Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2-assembly:505947f7
+  status: proposed
+  study: s2-assembly
+  source:
+    kind: gate_uncovered
+    behavior_test: drift
+    observable: drift
+  suggested:
+    form: band_overlay
+    title: drift (band overlay)
+    data_source:
+      observable: drift
+      run_ids:
+      - pair11_64
+      - pair11_96
+      - pair23_64
+      - pair23_96
+      - pair37_64
+      - pair37_96
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2-assembly
+  approval: review
+  history:
+  - at: '2027-01-01T15:06:35Z'
     event: proposed
     by: engine
   built:

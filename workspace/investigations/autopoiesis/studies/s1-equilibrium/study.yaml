@@ -844,5 +844,6 @@ findings:
 - id: s1-relaxation
   title: Passive and reactive fields both dissipate excess energy
   statement: At reduced time 30 the ideal mixture retains 12.4 percent of initial excess energy and the reactive mixture retains 5.47e-7 of its initial excess. The two null fields remain fixed.
-  evidence: [ideal, reactive, uniform, immobile]
+  evidence:
+    runs: [ideal, reactive, uniform, immobile]
   limitations: Interaction and reaction parameters change together. No molecular calibration or emergence test.

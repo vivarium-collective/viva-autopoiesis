@@ -1,3 +1,15 @@
+# Viva Autopoiesis v0.3.0 · S2
+
+[Replay all six pairs](workspace/investigations/autopoiesis/studies/s2-assembly/reference.html) · [Design](workspace/investigations/autopoiesis/studies/s2-assembly/protocol.md) · [Grades](workspace/investigations/autopoiesis/studies/s2-assembly/study.yaml)
+
+S2 passed 24 numerical and morphological checks. The engine selected S3 next. This is a conserved mesoscale order parameter model with rapidly relaxing polarization. The composition field can be negative. It is not a concentration. Solvent pockets in a patterned matrix are insufficient evidence of a bilayer or self-production. Across grids the area changed by less than 0.4 percentage points and the tracer advantage by about one percentage point. The zero control is a missing-mask convention. The tracer comparison uses the same coupled frozen geometry with and without a prescribed diffusion barrier.
+
+Run uv sync --locked then uv run python -m viva_autopoiesis.check_s2. To rerun from scratch use a separate git worktree at s2-model and run uv run python -m viva_autopoiesis.s2 there. Each NPZ stores 61 paired frames in time, condition, y, x order. SQLite stores replicated run summaries, not instantaneous measurements. To regenerate the viewer with Viva Chat 0.2.0 installed, run
+
+    viva-chat spatial workspace/investigations/autopoiesis/studies/s2-assembly/stores/*.npz --labels 'Polarization coupled,Uncoupled control' --unit 'reduced units' --quantity composition > replay.html
+
+The investigation remains open. Study-level gates do not settle the broader claim. Draft report lint warnings remain.
+
 # Viva Autopoiesis · v0.2.0
 
 [Executed notebook](S1_Equilibrium.ipynb) · [HTML](workspace/investigations/autopoiesis/studies/s1-equilibrium/reference.html) · [Frozen criteria](workspace/investigations/autopoiesis/studies/s1-equilibrium/protocol.md) · [Engine priorities](workspace/reports/frontier.txt)

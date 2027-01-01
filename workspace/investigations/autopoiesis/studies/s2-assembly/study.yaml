@@ -2,8 +2,8 @@ schema_version: 4
 name: s2-assembly
 investigation: autopoiesis
 title: Assembly
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
 question: Does amphiphile organization generate an enclosed solvent region?
 hypothesis: Orientation stabilizes hollow structures.
@@ -112,7 +112,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999969468900001e-11
+        margin: 9.999969468900000e-11
         severity: hard
         units:
         knob:
@@ -234,7 +234,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.998914760000001e-11
+        margin: 9.998914760000000e-11
         severity: hard
         units:
         knob:
@@ -356,7 +356,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999963917800001e-11
+        margin: 9.999963917800000e-11
         severity: hard
         units:
         knob:
@@ -600,7 +600,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999986122200001e-11
+        margin: 9.999986122200000e-11
         severity: hard
         units:
         knob:
@@ -817,3 +817,13 @@ runs:
       graded_at: '2027-01-01T15:04:16.302125+00:00'
       inputs_hash: cc65390c33793fde
       store: resolved
+findings:
+- id: s2-pockets
+  statement: Solvent pockets persist over 31.8 to 33.9 percent of the domain in the coupled condition. No qualifying pockets persist in the controls. The imposed tracer law adds 11.0 to 12.6 percentage points of retention compared to uniform diffusivity on those masks.
+  limitations: Finite-wavelength ordering is expected by construction. Pockets do not establish bilayers, autonomous maintenance or spatial individuality.
+pipeline_gate:
+  gate_evaluator:
+    result: passed
+    blocked_by: []
+    evaluated_by: code
+    diverges_from_authored: false

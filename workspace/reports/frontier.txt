@@ -1,13 +1,13 @@
-closure: OPEN  (unaddressed criteria 0, open gaps 0, open challenges 0, frontier 18)  — no hypothesis or acceptance criterion (no testable claim was formed)
+closure: OPEN  (unaddressed criteria 0, open gaps 0, open challenges 0, frontier 23)  — no hypothesis or acceptance criterion (no testable claim was formed)
 states: ✓ workflow complete · ✓ evidence sufficient · ✓ model adequate · ✗ scientifically resolved · ✗ discovery active
-next: [test] open_question on claim:s2-assembly  — Assembly
-suggested studies: 6 (0 ready, 6 awaiting expert input) — run `discover suggest`
+next: [test] open_question on claim:s3-driving  — Driving
+suggested studies: 5 (0 ready, 5 awaiting expert input) — run `discover suggest`
 top frontier:
+   45  [    revise] validation_finding     claim:s1-equilibrium/s1-relaxation
+   45  [    revise] validation_finding     claim:s2-assembly/s2-pockets
    45  [    revise] validation_finding     investigation
    45  [    revise] validation_finding     s1-equilibrium
    45  [    revise] validation_finding     s2-assembly
    45  [    revise] validation_finding     s3-driving
    45  [    revise] validation_finding     s4-closure
    45  [    revise] validation_finding     s5-individuality
-   45  [    revise] validation_finding     s6-disintegration
-   45  [    revise] validation_finding     s7-adaptation
