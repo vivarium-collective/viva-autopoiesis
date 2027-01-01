@@ -12,8 +12,8 @@ constexpr double dt=.002,T=.3;
 double wrap(double x){return x-L*floor(x/L);}
 double image(double x){return x-L*nearbyint(x/L);}
 int main(int argc,char** argv){
- if(argc!=3)return 1;
- string kind=argv[1]; int n=kind=="short"?2:3;
+ if(argc<3)return 1;
+ const double hc=argc>3?stod(argv[3]):1.08;string kind=argv[1]; int n=kind=="short"?2:3;
  double a[3]={-.5,.5,0},b[3]={};
  if(kind=="long"){a[0]=-1;a[1]=0;a[2]=1;}
  if(kind=="fork"){a[0]=-0.6;a[1]=a[2]=.3;b[1]=.48;b[2]=-.48;}
@@ -36,7 +36,7 @@ int main(int argc,char** argv){
       int m=r/n;if(m==i)continue;
       double dx=image(x[k]-x[r]),dy=image(y[k]-y[r]),d2=dx*dx+dy*dy;
       if(d2>=4||d2==0)continue;
-      double d=sqrt(d2),contact=(j==0||r%n==0)?1.08:1.;
+      double d=sqrt(d2),contact=(j==0||r%n==0)?hc:1.;
       double f=100*max(contact-d,0.);
       if(j&&r%n&&d>1)f-=2.2*sin(M_PI*(d-1));
       double F=f*dx/d,G=f*dy/d;

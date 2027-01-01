@@ -1,0 +1,312 @@
+schema_version: 4
+name: s2e-phase
+investigation: autopoiesis
+title: Vesicle phase map
+status: planned
+phase: Design
+kind: exploratory
+question: Can density and head contact enable sustained closure?
+hypothesis: Intermediate density supports isolated bilayers.
+objective: Compare S2d closure across 16 settings.
+baseline:
+- name: n60d96s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 96
+    seed: 11
+- name: n60d96s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 96
+    seed: 23
+- name: n60d96s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 96
+    seed: 37
+- name: n60d108s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 108
+    seed: 11
+- name: n60d108s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 108
+    seed: 23
+- name: n60d108s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 108
+    seed: 37
+- name: n60d120s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 120
+    seed: 11
+- name: n60d120s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 120
+    seed: 23
+- name: n60d120s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 120
+    seed: 37
+- name: n60d132s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 132
+    seed: 11
+- name: n60d132s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 132
+    seed: 23
+- name: n60d132s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 132
+    seed: 37
+- name: n84d96s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 96
+    seed: 11
+- name: n84d96s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 96
+    seed: 23
+- name: n84d96s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 96
+    seed: 37
+- name: n84d108s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 108
+    seed: 11
+- name: n84d108s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 108
+    seed: 23
+- name: n84d108s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 108
+    seed: 37
+- name: n84d120s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 120
+    seed: 11
+- name: n84d120s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 120
+    seed: 23
+- name: n84d120s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 120
+    seed: 37
+- name: n84d132s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 132
+    seed: 11
+- name: n84d132s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 132
+    seed: 23
+- name: n84d132s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 132
+    seed: 37
+- name: n108d96s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 96
+    seed: 11
+- name: n108d96s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 96
+    seed: 23
+- name: n108d96s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 96
+    seed: 37
+- name: n108d108s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 108
+    seed: 11
+- name: n108d108s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 108
+    seed: 23
+- name: n108d108s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 108
+    seed: 37
+- name: n108d120s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 120
+    seed: 11
+- name: n108d120s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 120
+    seed: 23
+- name: n108d120s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 120
+    seed: 37
+- name: n108d132s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 132
+    seed: 11
+- name: n108d132s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 132
+    seed: 23
+- name: n108d132s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 132
+    seed: 37
+- name: n132d96s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 96
+    seed: 11
+- name: n132d96s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 96
+    seed: 23
+- name: n132d96s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 96
+    seed: 37
+- name: n132d108s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 108
+    seed: 11
+- name: n132d108s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 108
+    seed: 23
+- name: n132d108s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 108
+    seed: 37
+- name: n132d120s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 120
+    seed: 11
+- name: n132d120s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 120
+    seed: 23
+- name: n132d120s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 120
+    seed: 37
+- name: n132d132s11
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 132
+    seed: 11
+- name: n132d132s23
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 132
+    seed: 23
+- name: n132d132s37
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 132
+    seed: 37
+behavior_tests:
+- name: floor_hits
+  measure:
+    kind: snapshot_window
+    path: hits
+  pass_if:
+    op: min_ge
+    value: 12
+embed_visualizations:
+- name: phase
+  kind: html
+  path: reference.html
+  description: Closure map
