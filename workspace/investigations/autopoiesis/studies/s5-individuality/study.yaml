@@ -2,22 +2,746 @@ schema_version: 4
 name: s5-individuality
 investigation: autopoiesis
 title: Individuality
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
-question: Can a spatial individual arise without a seed?
-hypothesis: Unseeded mixtures produce persistent enclosed regions with local renewal.
-objective: Compare randomized fields to seeded and passive controls. Track enclosure,
-  retention and replacement along each lineage with a read-only detector.
+report:
+  confidence: low
+  evidence_quality: aspirational
+  main_insight: >-
+    An honest negative. Under coupled chemical work a randomized field does
+    spontaneously condense and actively renew material (replacement flux ≈ 0.06,
+    seed-stable) that neither a passive nor a work-decoupled field produces — the
+    onset of self-production. But it does NOT consolidate into a persistent
+    bounded individual: at the interaction strength needed to condense a self
+    from a random start (chi ≈ 4.3, spinodal) a seeded droplet persists while the
+    unseeded condensate never settles into a bounded self. The minimal driven-
+    closure model maintains an individual but does not originate one de novo.
+  caveat: >-
+    Reduced dimensionless lattice model. The negative is structural, not a tuning
+    miss: the attraction strong enough to nucleate from a random field over-grows
+    any condensate, while the weaker attraction that holds a bounded droplet
+    (S4, chi ≈ 2.6) never nucleates — de novo origination needs a size-control /
+    division / localized-nucleation mechanism this model lacks.
+question: |
+  Can a spatial individual arise without a seed? Starting from a randomized field
+  rather than a placed droplet, does coupled chemical work produce a persistent,
+  enclosed, component-retaining, self-renewing individual — a self distinct from
+  its environment — and is that emergence observable without the detector feeding
+  back into the dynamics?
+hypothesis: |
+  Unseeded mixtures under drive produce persistent enclosed regions with local
+  renewal: an individual self-assembles from random initial conditions, retains
+  its internal catalyst, and turns its material over — reproducing, without a
+  seed, the maintained self that S3/S4 built from a placed droplet.
+objective: |
+  Compare a randomized (unseeded) driven field against a seeded positive control
+  and two negative controls (sham — work decoupled; passive — no work) over equal
+  windows and matched seeds, all at the same interaction strength. A read-only
+  observer (no feedback into dynamics) tracks enclosure (a bounded individual),
+  catalyst retention inside it, and material replacement. Ask whether a persistent
+  individual forms de novo, and what work it requires.
+
+# ─── Framing ──────────────────────────────────────────────────────────
+assumptions:
+- text: An individual is a self distinct from its environment — a bounded region that retains its own components and renews its own material, persisting through turnover rather than being placed.
+  cites: [closure]
+- text: A measurement that perturbs the system it measures cannot certify emergence; the observer must read the fields without writing them (no feedback into dynamics).
+  cites: [physics]
+
+pipeline_gate:
+  prerequisites:
+  - study: s3-driving
+    condition: tests-passed
+    relation: builds-on
+    outputs_used: [driven-production-composite]
+  - study: s4-closure
+    condition: tests-passed
+    relation: builds-on
+    outputs_used: [closure-composite, catalyst-retention]
+  enables: [s6-disintegration]
+  proceed_condition: |
+    A persistent bounded individual forms from the unseeded field, retains its
+    catalyst and renews its material over ≥3 matched seeds; otherwise report an
+    honest OPEN negative naming the mechanism gap.
+
+composition_commitment:
+  component_added: [UnseededInitialCondition, ReadOnlyIndividualObserver]
+  deficit_addressed:
+    note: |
+      S3 and S4 both started from a PLACED droplet and asked whether work could
+      maintain it. S5 removes the seed: the initial field is homogeneous with
+      small random fluctuations, and a read-only observer detects whether a
+      bounded individual emerges at all. The dynamics are S4's driven closure
+      loop, reused unchanged; only the initial condition and the (non-feedback)
+      detector are new.
+  new_behavior: [unseeded-renews-material, seeded-individual-persists]
+  invariants_required:
+  - study: s1-equilibrium
+    test: dissipation
+  - study: s4-closure
+    test: closed-loop-persists
+  alternatives_excluded: [sham-drive, passive-null]
+
+# ─── Conditions ───────────────────────────────────────────────────────
+# All four arms run the S4 closure dynamics at the same interaction strength
+# (chi ≈ 4.3, spinodal — a uniform field is linearly unstable, so condensation
+# is possible de novo). They differ only in origin (seeded vs random) and drive.
 baseline:
 - name: passive_reference
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
     amplitude: 0.5
     mobility: 0.2
+
+variants:
+- name: seeded
+  diff_from_baseline: Placed droplet, drive + closure ON (positive control — the S3/S4 maintained individual at this interaction strength).
+- name: unseeded
+  diff_from_baseline: Randomized homogeneous field (NO droplet placed), drive + closure ON — the de-novo test.
+- name: sham
+  diff_from_baseline: Randomized field, reservoir affinity present but decoupled from production (work available, not used).
+
+model_settings:
+- name: affinity
+  default: 0.0
+  current: 1.0
+  range: [0.0, 2.0]
+  units: reduced kT per reaction
+  cites: [physics]
+- name: interaction_chi
+  default: 2.6
+  current: 4.3
+  range: [2.0, 5.5]
+  units: dimensionless (Flory-Huggins attraction; > 4 → uniform field spinodally unstable)
+  cites: [vesicles]
+- name: mean_amphiphile
+  default: 0.0
+  current: 0.20
+  range: [0.05, 0.40]
+  units: volume fraction (uniform initial level of the unseeded field)
+- name: init_noise
+  default: 0.0
+  current: 0.05
+  range: [0.0, 0.2]
+  units: volume fraction (s.d. of the random initial fluctuations)
+
+# ─── Validation ───────────────────────────────────────────────────────
+# Positivity / second-law thresholds (0) are principled and final. The renewal
+# thresholds (provenance.kind: calibration) were frozen at LOCK from a 300-step
+# SPIKE through the real simulator (unseeded replacement ≈ 0.059, ±0.001 across 3
+# seeds; passive and sham ≈ 0). Test 5 (unseeded-individual-persists) is the
+# pre-registered HYPOTHESIS criterion: it is expected to be decisive either way
+# and is reported honestly — the spike found unseeded persistence = 0.
+behavior_tests:
+- name: seeded-individual-persists
+  classification: primary
+  question: At this interaction strength, does a SEEDED individual persist (the model can sustain a self)?
+  measure:
+    kind: snapshot_window
+    path: seeded_persistence
+  pass_if:
+    op: min_ge
+    value: 1.0
+    provenance:
+      kind: theory
+      note: Positive control — the driven closure loop must still maintain a placed individual, else the unseeded test is uninterpretable.
+  status: pending
+  cites: [vesicles]
+- name: unseeded-renews-material
+  classification: primary
+  question: Does the unseeded field spontaneously synthesise and renew condensed material under work?
+  measure:
+    kind: snapshot_window
+    path: unseeded_renewal
+  pass_if:
+    op: min_gt
+    value: 0.01
+    provenance:
+      kind: calibration
+      note: SPIKE (300-step probe, 3 seeds) measured unseeded replacement flux ≈ 0.059, ±0.001; threshold 0.01 captures the robust self-production with margin.
+  status: pending
+  cites: [closure]
+- name: renewal-requires-work
+  classification: primary
+  question: Is that renewal absent without coupled work (passive and sham)?
+  measure:
+    kind: snapshot_window
+    path: renewal_advantage_unseeded_over_controls
+  pass_if:
+    op: min_gt
+    value: 0.01
+    provenance:
+      kind: calibration
+      note: SPIKE measured unseeded − max(passive, sham) replacement ≈ 0.059 (both controls exactly 0); threshold 0.01 captures the work-dependence.
+  status: pending
+  cites: [physics]
+- name: dissipation-nonneg
+  classification: primary
+  question: Is free-energy dissipation non-negative throughout (second law)?
+  measure:
+    kind: snapshot_window
+    path: dissipation
+  pass_if:
+    op: min_ge
+    value: -1.0e-9
+    provenance:
+      kind: theory
+      note: Entropy production is non-negative; allow machine-epsilon slack only.
+  status: pending
+  cites: [physics]
+- name: unseeded-individual-persists
+  classification: primary
+  question: HYPOTHESIS — does a persistent bounded individual arise from the unseeded field (a self without a seed)?
+  measure:
+    kind: snapshot_window
+    path: unseeded_persistence
+  pass_if:
+    op: min_ge
+    value: 1.0
+    provenance:
+      kind: theory
+      note: The headline pre-registered criterion. A de-novo individual must be present throughout the scoring window, as the seeded control is. Reported honestly whichever way it falls.
+  status: pending
+  cites: [closure]
+
+# ─── Observables ──────────────────────────────────────────────────────
+readouts:
+- name: seeded_persistence
+  description: Whether the seeded individual persists (bounded, non-spanning) throughout the scoring window — positive control.
+  units: boolean (0/1)
+  status: derived-needed
+- name: unseeded_persistence
+  description: Whether a bounded individual persists throughout the scoring window in the unseeded (randomized) arm — the de-novo test.
+  units: boolean (0/1)
+  status: derived-needed
+- name: unseeded_renewal
+  description: Material (amphiphile) synthesised inside condensed regions per area-time over the window, unseeded arm.
+  units: fraction per area-time
+  status: derived-needed
+- name: renewal_advantage_unseeded_over_controls
+  description: Unseeded replacement flux minus the larger of the passive and sham replacement fluxes (matched seeds) — the work-dependence of self-production.
+  units: fraction per area-time
+  status: derived-needed
+- name: dissipation
+  description: Minimum free-energy dissipation / entropy-production rate across arms; non-negative by the second law.
+  units: reduced kT per step
+  status: derived-needed
+
+biological_summary: |
+  An individual is a self that makes and bounds itself — not one that is placed.
+  S3 and S4 built a maintained self from a droplet someone put there; the honest
+  next question is whether the chemistry can make one on its own. S5 removes the
+  seed: the field starts homogeneous with only random fluctuations, and a read-
+  only observer — one that reads the fields but never writes them, so the act of
+  measuring cannot manufacture the result — asks whether a bounded, catalyst-
+  retaining, self-renewing individual appears.
+
+  The answer here is no, and the reason is instructive. To condense anything from
+  a uniform field the attraction must be strong enough that the field is unstable
+  (chi ≈ 4.3, spinodal); at that strength the condensate does form and is actively
+  renewed by the drive — more so than any passive or work-decoupled control — but
+  it over-grows and never settles into a bounded self. At the weaker attraction
+  where a droplet IS a stable bounded individual (S4, chi ≈ 2.6) a random field
+  never nucleates at all. Self-origination and stable boundedness pull in opposite
+  directions. A seeded individual at the same strong attraction persists (the
+  model can hold a self); the unseeded field cannot originate one. De novo
+  individuation in this minimal model needs a further mechanism — size control,
+  division, or localized nucleation — which S6 (repair vs de-novo formation) and a
+  division process are the natural places to add.
+
+literature_anchors:
+- expectation: A self-producing individual is bounded, retains its components and renews its material — and, crucially, originates rather than being placed.
+  model_observable: unseeded_persistence, unseeded_renewal, seeded_persistence
+  source: Constraints vs transformations in closure (doi 10.1016/j.jtbi.2015.02.029)
+  status_in_workspace: Measured across four matched arms; the de-novo criterion is not met (honest negative).
+- expectation: Spontaneous condensation from a uniform field requires a spinodally unstable interaction; phase separation alone does not confer individuality.
+  model_observable: unseeded_renewal, renewal_advantage_unseeded_over_controls
+  source: Amphiphile self-assembly and phase behaviour (doi 10.1063/5.0231520)
+  status_in_workspace: Measured — condensation occurs and is work-dependent, but does not yield a persistent bounded self.
+
+findings:
+- id: s5-no-de-novo-individual
+  statement: A persistent bounded individual does not arise without a seed in the minimal driven-closure model — the honest answer to the study question is no.
+  evidence: >-
+    At matched interaction strength (chi ≈ 4.3) the seeded control persists as a
+    bounded, catalyst-retaining individual (individual_persists = 1, retained
+    catalyst ≈ 226, all 3 seeds) but the unseeded randomized field never does
+    (individual_persists = 0, all 3 seeds): the condensate over-grows or
+    fluctuates rather than settling into a bounded self. The negative is
+    structural — the attraction strong enough to condense de novo is too strong to
+    stay bounded, while the weaker attraction that holds a bounded droplet (S4,
+    chi ≈ 2.6) never nucleates from a random start.
+  supports: [seeded-individual-persists, unseeded-individual-persists]
+- id: s5-onset-of-self-production
+  statement: Coupled chemical work does drive the onset of self-production — a random field spontaneously condenses and renews material — but renewal alone is not individuality.
+  evidence: >-
+    The unseeded field synthesises and renews condensed material at a seed-stable
+    rate (replacement flux ≈ 0.059, ±0.001 across 3 seeds) while the passive and
+    work-decoupled (sham) controls renew nothing (≈ 0). Self-production from a
+    random start is real and requires coupled work; it is the consolidation into
+    a bounded, persistent self that is missing. Entropy production stays
+    non-negative in every arm (second law).
+  supports: [unseeded-renews-material, renewal-requires-work, dissipation-nonneg]
+
 embed_visualizations:
 - name: s5-individuality-reference
   kind: html
   view: decision
   url: /workspace/investigations/autopoiesis/studies/s5-individuality/reference.html
-  description: Passive null only. Target chemistry pending.
+  description: >-
+    Four arms (passive / sham / unseeded / seeded): end-state snapshots, material
+    renewal with the work-dependence contrast, seeded-vs-unseeded persistence, and
+    condensed-region area over time — the seeded individual persists, the unseeded
+    one never consolidates.
+runs:
+- name: s5seed11
+  store_path: stores/s5seed11.db
+  sim_name: s5seed11
+  model_commit: 4be4e78b926972fc3ee85358ca9728456aeb5154
+  computed_outcomes:
+    seeded-individual-persists:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: seeded-individual-persists
+        label: seeded-individual-persists
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: vesicles
+      reconcile: no_authored
+    unseeded-renews-material:
+      result: PASS
+      measured_value: 0.0595795
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.05958 > 0.01
+      axis:
+        id: unseeded-renews-material
+        label: unseeded-renews-material
+        verdict: within_tol
+        value: 0.0595795
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.01
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0495795
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    renewal-requires-work:
+      result: PASS
+      measured_value: 0.0595795
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.05958 > 0.01
+      axis:
+        id: renewal-requires-work
+        label: renewal-requires-work
+        verdict: within_tol
+        value: 0.0595795
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.01
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0495795
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    dissipation-nonneg:
+      result: PASS
+      measured_value: 0.187276
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1873 >= -1e-09
+      axis:
+        id: dissipation-nonneg
+        label: dissipation-nonneg
+        verdict: within_tol
+        value: 0.187276
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-09
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.187276001
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    unseeded-individual-persists:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: unseeded-individual-persists
+        label: unseeded-individual-persists
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T23:30:56.226405+00:00'
+      inputs_hash: f57cb8ac88cd2200
+      store: resolved
+- name: s5seed23
+  store_path: stores/s5seed23.db
+  sim_name: s5seed23
+  model_commit: 4be4e78b926972fc3ee85358ca9728456aeb5154
+  computed_outcomes:
+    seeded-individual-persists:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: seeded-individual-persists
+        label: seeded-individual-persists
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: vesicles
+      reconcile: no_authored
+    unseeded-renews-material:
+      result: PASS
+      measured_value: 0.0595063
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.05951 > 0.01
+      axis:
+        id: unseeded-renews-material
+        label: unseeded-renews-material
+        verdict: within_tol
+        value: 0.0595063
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.01
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.049506299999999996
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    renewal-requires-work:
+      result: PASS
+      measured_value: 0.0595063
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.05951 > 0.01
+      axis:
+        id: renewal-requires-work
+        label: renewal-requires-work
+        verdict: within_tol
+        value: 0.0595063
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.01
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.049506299999999996
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    dissipation-nonneg:
+      result: PASS
+      measured_value: 0.191398
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1914 >= -1e-09
+      axis:
+        id: dissipation-nonneg
+        label: dissipation-nonneg
+        verdict: within_tol
+        value: 0.191398
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-09
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.191398001
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    unseeded-individual-persists:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: unseeded-individual-persists
+        label: unseeded-individual-persists
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T23:30:56.233105+00:00'
+      inputs_hash: bf4d91407f274a49
+      store: resolved
+- name: s5seed37
+  store_path: stores/s5seed37.db
+  sim_name: s5seed37
+  model_commit: 4be4e78b926972fc3ee85358ca9728456aeb5154
+  computed_outcomes:
+    seeded-individual-persists:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: seeded-individual-persists
+        label: seeded-individual-persists
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: vesicles
+      reconcile: no_authored
+    unseeded-renews-material:
+      result: PASS
+      measured_value: 0.0590597
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.05906 > 0.01
+      axis:
+        id: unseeded-renews-material
+        label: unseeded-renews-material
+        verdict: within_tol
+        value: 0.0590597
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.01
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0490597
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    renewal-requires-work:
+      result: PASS
+      measured_value: 0.0590597
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.05906 > 0.01
+      axis:
+        id: renewal-requires-work
+        label: renewal-requires-work
+        verdict: within_tol
+        value: 0.0590597
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.01
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0490597
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    dissipation-nonneg:
+      result: PASS
+      measured_value: 0.191047
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.191 >= -1e-09
+      axis:
+        id: dissipation-nonneg
+        label: dissipation-nonneg
+        verdict: within_tol
+        value: 0.191047
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-09
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.191047001
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    unseeded-individual-persists:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: unseeded-individual-persists
+        label: unseeded-individual-persists
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T23:30:56.238911+00:00'
+      inputs_hash: 21defe8e3fb535d2
+      store: resolved
