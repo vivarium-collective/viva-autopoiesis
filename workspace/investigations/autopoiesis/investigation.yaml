@@ -3,10 +3,8 @@ name: autopoiesis
 title: Emergence of a self-producing spatial individual
 created: '2027-01-01'
 status: planned
-question: When does driven molecular chemistry spontaneously form an individual that
-  renews itself and adapts?
-hypothesis: Reciprocal maintenance of selective retention and molecular production
-  enables persistence through turnover.
+question: When does driven molecular chemistry spontaneously form an individual that renews itself and adapts?
+hypothesis: Reciprocal maintenance of selective retention and molecular production enables persistence through turnover.
 studies:
 - s1-equilibrium
 - s2-assembly
@@ -15,3 +13,143 @@ studies:
 - s5-individuality
 - s6-disintegration
 - s7-adaptation
+model_versions: []
+cycle_state:
+  generated_at: '2027-01-01T14:44:41+00:00'
+  closed: false
+  frontier_size: 15
+  next_action:
+    op: test
+    kind: open_question
+    target: claim:s1-equilibrium
+  top_opportunities:
+  - source: claim:s1-equilibrium
+    action: test
+    score: 0.12
+  - source: claim:s2-assembly
+    action: test
+    score: 0.12
+  - source: claim:s3-driving
+    action: test
+    score: 0.12
+  - source: claim:s4-closure
+    action: test
+    score: 0.12
+  - source: claim:s5-individuality
+    action: test
+    score: 0.12
+  - source: claim:s6-disintegration
+    action: test
+    score: 0.12
+  - source: claim:s7-adaptation
+    action: test
+    score: 0.12
+  - source: investigation
+    action: revise
+    score: 0.03
+  suggestions:
+    ready: 0
+    awaiting_expert: 7
+  diagnosis:
+    flags:
+    - planner_limited
+    - validation_limited
+    - argument_disconnected
+    validator_pass_rate: 0.0
+  execution_plan:
+  - source: claim:s1-equilibrium
+    action: test
+    score: 0.12
+    consequence: simulation
+    command: vivarium-workbench run study s1-equilibrium --workspace <ws>
+  - source: claim:s2-assembly
+    action: test
+    score: 0.12
+    consequence: simulation
+    command: vivarium-workbench run study s2-assembly --workspace <ws>
+  - source: claim:s3-driving
+    action: test
+    score: 0.12
+    consequence: simulation
+    command: vivarium-workbench run study s3-driving --workspace <ws>
+  - source: claim:s4-closure
+    action: test
+    score: 0.12
+    consequence: simulation
+    command: vivarium-workbench run study s4-closure --workspace <ws>
+  - source: claim:s5-individuality
+    action: test
+    score: 0.12
+    consequence: simulation
+    command: vivarium-workbench run study s5-individuality --workspace <ws>
+  - source: claim:s6-disintegration
+    action: test
+    score: 0.12
+    consequence: simulation
+    command: vivarium-workbench run study s6-disintegration --workspace <ws>
+  - source: claim:s7-adaptation
+    action: test
+    score: 0.12
+    consequence: simulation
+    command: vivarium-workbench run study s7-adaptation --workspace <ws>
+  - source: investigation
+    action: revise
+    score: 0.03
+    consequence: review
+    command: <address the validator's recommendation>; discover resolve <inv> validation_finding investigation --rationale '…'
+  validator_census:
+    failed: 15
+    passed: 1
+  drift:
+    divergences: 0
+    stale_validations: 0
+  closure_states:
+    workflow_complete: true
+    evidence_sufficient: true
+    model_adequate: true
+    scientifically_resolved: false
+    discovery_active: false
+  closure_reasons:
+    workflow_complete: no open operational items
+    evidence_sufficient: all claims rest on verified evidence
+    model_adequate: no claim fails its adequacy gate
+    scientifically_resolved: no graded runs; no evaluated claim (every claim is unresolved/contested); no hypothesis or acceptance criterion (no testable claim was formed)
+    discovery_active: no discovery in progress
+  scientific_agenda: []
+  frontier_queues:
+    scientific_agenda: 7
+    obligations: 0
+    diagnostics: 8
+    action_frontier: 0
+  viz_appropriateness:
+    misplaced: 0
+    untied: 0
+    duplicated: 0
+    not_assessed: 0
+    any_issue: false
+    untied_surfaced: false
+  freshness:
+    verdict:
+      state: fresh
+      authored:
+      computed:
+    decisions:
+      state: fresh
+    narrative:
+      state: unstamped
+      basis: db0cc0d0
+    any_expired: false
+  model_versions: []
+  evaluation_snapshot:
+    fingerprint: cf20cf13f48553ae
+    by_study: {}
+    model_versions: []
+    proposals:
+      open: []
+      applied: []
+    schema_version: 1
+    versions:
+      grader: 3-freshness
+      resolver: '1'
+    inputs_hash: 4f53cda18c2baa0c
+    computed_at: '2027-01-01T14:44:41.845714+00:00'
