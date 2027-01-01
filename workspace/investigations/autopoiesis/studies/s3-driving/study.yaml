@@ -5,16 +5,230 @@ title: Driving
 status: planned
 phase: Design
 kind: exploratory
-question: Does chemical work sustain turnover?
-hypothesis: Withdrawing driving reduces replacement flux.
-objective: Switch off reservoir affinity versus sham. Track input work, dissipation
-  and labeled replacement over equal windows.
+question: |
+  Does sustained chemical work maintain component turnover in a bounded
+  structure — and does withdrawing that work let the structure coast, or does
+  turnover collapse (the precariousness of a self-produced identity)?
+hypothesis: |
+  A reservoir affinity that drives amphiphile production sustains a non-zero
+  labelled-replacement flux through a persistent boundary, dissipating free
+  energy the whole time. Withdrawing the drive (affinity → 0) collapses the
+  replacement flux; a sham drive (affinity present but decoupled from
+  production) does not sustain it. Turnover is bought by work, not by presence.
+objective: |
+  Contrast a driven amphiphile-production composite against three matched
+  controls — passive (no drive, no chemistry), withdrawn (drive switched off
+  mid-run) and sham (drive present but decoupled) — over equal windows and
+  matched seeds. Track input work, dissipation and labelled replacement.
+
+# ─── Framing ──────────────────────────────────────────────────────────
+assumptions:
+  - text: A system held from equilibrium by an external affinity does positive
+      work and produces entropy continuously; its stationary state is a
+      dissipative one, not a minimum-energy one.
+    cites: [physics]
+  - text: Self-production is distinguished from a frozen structure by turnover —
+      constraints that are continuously regenerated, not merely present.
+    cites: [closure]
+
+pipeline_gate:
+  prerequisites:
+    - study: s2g-reference
+      condition: tests-passed
+      relation: builds-on
+      outputs_used: [reference-force-law, boundary-geometry-detector]
+  enables: [s4-closure]
+  proceed_condition: |
+    Driven case shows positive work, non-negative dissipation and a
+    work-dependent replacement flux (driven > sham, withdrawn < driven) over
+    ≥3 matched seeds; otherwise report an honest OPEN negative.
+
+composition_commitment:
+  component_added: [ReservoirDrive, AmphiphileProduction]
+  deficit_addressed:
+    note: |
+      Every prior study (S1–S2g) ran passive or near-equilibrium dynamics — no
+      sustained chemical work, so the boundary material was placed, never
+      produced. S3 adds a reservoir-driven production term so the
+      boundary-forming amphiphile is synthesised and consumed during the run.
+  new_behavior: [driven-does-work, turnover-requires-work, withdrawal-collapses-turnover]
+  invariants_required:
+    - study: s1-equilibrium
+      test: dissipation
+  alternatives_excluded: [sham-drive, passive-null]
+
+# ─── Conditions ───────────────────────────────────────────────────────
+# NOTE (Design phase): `driven`, `withdrawn` and `sham` reference the
+# driven-production composite to be built in the loop's BUILD stage
+# (viva_autopoiesis.driving.*). They are declared here as the pre-registered
+# arms; their composite refs resolve once the module is built. The passive
+# baseline already exists and anchors the matched null.
 baseline:
 - name: passive_reference
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
     amplitude: 0.5
     mobility: 0.2
+
+variants:
+- name: driven
+  diff_from_baseline: Reservoir affinity ON and coupled to amphiphile production.
+- name: withdrawn
+  diff_from_baseline: Start driven, set reservoir affinity → 0 at the half-window (precariousness probe).
+- name: sham
+  diff_from_baseline: Reservoir affinity present but decoupled from production (work available, not used).
+
+model_settings:
+- name: affinity
+  default: 0.0
+  current: 1.0
+  range: [0.0, 2.0]
+  units: reduced kT per reaction
+  cites: [physics]
+- name: production_coupling
+  default: 0.0
+  current: 1.0
+  range: [0.0, 1.0]
+  units: dimensionless
+  cites: [closure]
+- name: withdraw_at
+  default: 0
+  current: 0.5
+  range: [0.0, 1.0]
+  units: fraction of window
+
+# ─── Validation ───────────────────────────────────────────────────────
+# Thresholds marked provenance.kind: exploratory are PROVISIONAL and are
+# calibrated by the loop's SPIKE (a ~100-step feasibility probe through the
+# real simulator) BEFORE they are frozen at LOCK. Positivity/second-law
+# thresholds (0) are principled and final.
+behavior_tests:
+- name: driven-does-work
+  classification: primary
+  question: Does the reservoir do positive chemical work on the driven system?
+  measure:
+    kind: snapshot_window
+    path: input_work
+    window: whole_run
+  pass_if:
+    op: min_gt
+    value: 0.0
+    provenance:
+      kind: theory
+      note: A driven system held from equilibrium does strictly positive work.
+  status: pending
+  cites: [physics]
+- name: dissipation-nonneg
+  classification: primary
+  question: Is free-energy dissipation non-negative throughout (second law)?
+  measure:
+    kind: snapshot_window
+    path: dissipation
+    window: whole_run
+  pass_if:
+    op: min_ge
+    value: -1.0e-9
+    provenance:
+      kind: theory
+      note: Entropy production is non-negative; allow machine-epsilon slack only.
+  status: pending
+  cites: [physics]
+- name: turnover-requires-work
+  classification: primary
+  question: Does driven replacement flux exceed the sham (decoupled) control?
+  measure:
+    kind: snapshot_window
+    path: turnover_advantage_driven_over_sham
+    window: second_half
+  pass_if:
+    op: min_gt
+    value: 0.0
+    provenance:
+      kind: exploratory
+      note: Provisional margin > 0; SPIKE calibrates the minimum detectable effect before LOCK.
+  status: pending
+  cites: [closure]
+- name: withdrawal-collapses-turnover
+  classification: primary
+  question: Does withdrawing the drive collapse replacement flux (precariousness)?
+  measure:
+    kind: snapshot_window
+    path: turnover_ratio_withdrawn_over_driven
+    window: second_half
+  pass_if:
+    op: max_le
+    value: 0.5
+    provenance:
+      kind: exploratory
+      note: Provisional — withdrawn sustains < half the driven turnover; SPIKE calibrates.
+  status: pending
+  cites: [closure]
+- name: boundary-persists-under-drive
+  classification: supporting
+  question: Does a bounded region persist in the driven case (turnover OF a maintained boundary)?
+  measure:
+    kind: snapshot_window
+    path: boundary_persistence
+    window: second_half
+  pass_if:
+    op: min_ge
+    value: 1.0
+    provenance:
+      kind: theory
+      note: Turnover is only meaningful if the structure being renewed persists.
+  status: pending
+  cites: [vesicles]
+
+# ─── Observables ──────────────────────────────────────────────────────
+readouts:
+- name: input_work
+  description: Cumulative chemical work the reservoir does on the system over the window (reduced kT).
+  units: reduced kT
+  status: derived-needed
+- name: dissipation
+  description: Free-energy dissipation / entropy-production rate; non-negative by the second law.
+  units: reduced kT per step
+  status: derived-needed
+- name: replacement_flux
+  description: Labelled-component turnover — fraction of boundary material synthesised-and-consumed per window while the boundary persists.
+  units: fraction per window
+  status: derived-needed
+- name: turnover_advantage_driven_over_sham
+  description: Driven replacement_flux minus sham replacement_flux (matched seeds); the work-dependence contrast.
+  units: fraction per window
+  status: derived-needed
+- name: turnover_ratio_withdrawn_over_driven
+  description: Withdrawn replacement_flux divided by driven replacement_flux (matched seeds); the precariousness contrast.
+  units: dimensionless
+  status: derived-needed
+- name: boundary_persistence
+  description: Whether a bounded region persists over the scoring window (S2g geometry detector), per arm.
+  units: boolean (0/1)
+  status: derived-needed
+
+biological_summary: |
+  An autopoietic boundary is not a wall that is built once; it is a process that
+  must be continuously re-made, or it dissolves. S1–S2g established that passive
+  and near-equilibrium dynamics do not spontaneously make or keep a boundary.
+  S3 adds the missing ingredient: chemical work. A reservoir affinity drives the
+  synthesis of the amphiphile that forms the boundary, coupled to the S2g
+  reference force law that gives that amphiphile its bilayer mechanics. The
+  claim under test is precariousness: while the drive is on, labelled boundary
+  material turns over (is produced and consumed) through a structure that
+  persists; when the drive is withdrawn, turnover collapses. A sham drive —
+  affinity present but decoupled from production — is the control that
+  separates "work is being done" from "work is being used to self-produce."
+
+literature_anchors:
+  - expectation: A driven chemical system does positive work and dissipates continuously.
+    model_observable: input_work, dissipation
+    source: Nonideal chemical potentials and external work (doi 10.1063/5.0231520)
+    status_in_workspace: Not yet measurable — emitted by the driven composite (BUILD).
+  - expectation: Self-production is marked by regenerated constraints (turnover), not mere presence.
+    model_observable: replacement_flux, turnover_ratio_withdrawn_over_driven
+    source: Constraints vs transformations in closure (doi 10.1016/j.jtbi.2015.02.029)
+    status_in_workspace: Not yet measurable — emitted by the driven composite (BUILD).
+
 embed_visualizations:
 - name: s3-driving-reference
   kind: html
