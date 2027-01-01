@@ -249,7 +249,8 @@ literature_anchors:
   status_in_workspace: Not yet measurable — emitted by the driven composite (BUILD).
 
 findings:
-- claim: Chemical work sustains component turnover through a persistent boundary.
+- id: s3-work-sustains-turnover
+  statement: Chemical work sustains component turnover through a persistent boundary.
   evidence: >-
     The driven arm does strictly positive chemical work (input_work ≈ 2.6e3) and
     dissipates throughout (σ_min ≈ +0.18, second law). Its self-templated droplet
@@ -257,7 +258,8 @@ findings:
     boundary material is replaced at 2.7× the rate of a work-matched sham
     (advantage ≈ +0.047 in fractional replacement per area·time).
   supports: [driven-does-work, dissipation-nonneg, turnover-requires-work, boundary-persists-under-drive]
-- claim: The maintained identity is precarious — withdrawing the drive collapses turnover.
+- id: s3-identity-is-precarious
+  statement: The maintained identity is precarious — withdrawing the drive collapses turnover.
   evidence: >-
     Switching the reservoir affinity to zero at one-third of the window cuts
     replacement flux to ≈ 0.55 of the driven rate (robust, ±0.00 across 3 seeds)
