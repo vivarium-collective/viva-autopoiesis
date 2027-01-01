@@ -20,5 +20,5 @@ embed_visualizations:
 - name: s6-disintegration-reference
   kind: html
   view: decision
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s6-disintegration/reference.html
   description: Passive null only. Target chemistry pending.

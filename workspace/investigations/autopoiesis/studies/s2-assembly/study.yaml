@@ -49,7 +49,7 @@ embed_visualizations:
 - name: s2-assembly-reference
   kind: html
   view: decision
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s2-assembly/reference.html
   description: Paired assembly trajectories
 behavior_tests:
 - name: drift

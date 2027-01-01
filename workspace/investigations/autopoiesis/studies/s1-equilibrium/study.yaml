@@ -57,7 +57,7 @@ embed_visualizations:
 - name: s1-equilibrium-reference
   kind: html
   view: decision
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s1-equilibrium/reference.html
   description: 2D spatial trajectories, controls and Discovery Engine grades.
 behavior_tests:
 - name: mass_error

@@ -19,5 +19,5 @@ embed_visualizations:
 - name: s3-driving-reference
   kind: html
   view: decision
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s3-driving/reference.html
   description: Passive null only. Target chemistry pending.
