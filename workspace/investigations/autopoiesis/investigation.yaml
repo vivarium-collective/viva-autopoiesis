@@ -167,6 +167,39 @@ model_versions:
   - study: s2b-vesicles
     arm: ring37
   resolves: true
+- id: mv:829c431aa6b9c451
+  composite: viva_autopoiesis.polar.initial
+  params:
+    mean: 0.142
+    seed: 11
+    steps: 60
+  parent_ids: []
+  origin: &id004
+    kind: authored
+  bound_to:
+  - study: s2c-polar
+    arm: m14seed11
+  - study: s2c-polar
+    arm: m14seed23
+  - study: s2c-polar
+    arm: m14seed37
+  resolves: true
+- id: mv:2a83031175090e72
+  composite: viva_autopoiesis.polar.initial
+  params:
+    mean: 0.3
+    seed: 11
+    steps: 60
+  parent_ids: []
+  origin: *id004
+  bound_to:
+  - study: s2c-polar
+    arm: m30seed11
+  - study: s2c-polar
+    arm: m30seed23
+  - study: s2c-polar
+    arm: m30seed37
+  resolves: true
 - id: mv:6f5e14907f5e48c4
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
@@ -188,9 +221,9 @@ model_versions:
     arm: passive_reference
   resolves: true
 cycle_state:
-  generated_at: '2027-01-01T15:13:42+00:00'
+  generated_at: '2027-01-01T15:38:49+00:00'
   closed: false
-  frontier_size: 29
+  frontier_size: 36
   next_action:
     op: test
     kind: open_question
@@ -271,7 +304,7 @@ cycle_state:
     consequence: review
     command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2b-vesicles/seeded-only --rationale '…'
   validator_census:
-    failed: 23
+    failed: 27
     passed: 1
   drift:
     divergences: 0
@@ -292,8 +325,8 @@ cycle_state:
   frontier_queues:
     scientific_agenda: 5
     obligations: 0
-    diagnostics: 18
-    action_frontier: 6
+    diagnostics: 22
+    action_frontier: 9
   viz_appropriateness:
     misplaced: 0
     untied: 0
@@ -310,7 +343,7 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: a694549b
+      basis: d8c68013
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
@@ -322,6 +355,8 @@ cycle_state:
   - mv:7c07dc4e01fc0c13
   - mv:631dbd217c9f30a9
   - mv:1dd12b2eed98e981
+  - mv:829c431aa6b9c451
+  - mv:2a83031175090e72
   - mv:6f5e14907f5e48c4
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
@@ -336,6 +371,8 @@ cycle_state:
     - mv:7c07dc4e01fc0c13
     - mv:631dbd217c9f30a9
     - mv:1dd12b2eed98e981
+    - mv:829c431aa6b9c451
+    - mv:2a83031175090e72
     - mv:6f5e14907f5e48c4
     proposals:
       open: []
@@ -344,8 +381,8 @@ cycle_state:
     versions:
       grader: 3-freshness
       resolver: '1'
-    inputs_hash: 77f2d21cfaba0717
-    computed_at: '2027-01-01T15:13:42.811182+00:00'
+    inputs_hash: 647ad219328717c6
+    computed_at: '2027-01-01T15:38:49.531094+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -548,6 +585,74 @@ cycle_proposals:
   approval: review
   history:
   - at: '2027-01-01T15:13:40Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2c-polar:77817b27
+  status: proposed
+  study: s2c-polar
+  source:
+    kind: gate_uncovered
+    behavior_test: rise
+    observable: rise
+  suggested:
+    form: band_overlay
+    title: rise (band overlay)
+    data_source:
+      observable: rise
+      run_ids:
+      - m14seed11
+      - m14seed23
+      - m14seed37
+      - m30seed11
+      - m30seed23
+      - m30seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2c-polar
+  approval: review
+  history:
+  - at: '2027-01-01T15:38:47Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2c-polar:9d82a300
+  status: proposed
+  study: s2c-polar
+  source:
+    kind: gate_uncovered
+    behavior_test: drift
+    observable: drift
+  suggested:
+    form: band_overlay
+    title: drift (band overlay)
+    data_source:
+      observable: drift
+      run_ids:
+      - m14seed11
+      - m14seed23
+      - m14seed37
+      - m30seed11
+      - m30seed23
+      - m30seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2c-polar
+  approval: review
+  history:
+  - at: '2027-01-01T15:38:47Z'
     event: proposed
     by: engine
   built:

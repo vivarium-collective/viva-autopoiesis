@@ -2,8 +2,8 @@ schema_version: 4
 name: s2c-polar
 investigation: autopoiesis
 title: Polar assembly
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
 question: Can polar amphiphiles form an isolated shell from disorder?
 hypothesis: Head affinity for solvent enables closure.
@@ -100,7 +100,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880001e-11
+        margin: 9.999994448880000e-11
         severity: hard
         units:
         knob:
@@ -382,7 +382,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880001e-11
+        margin: 9.999994448880000e-11
         severity: hard
         units:
         knob:
@@ -476,7 +476,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880001e-11
+        margin: 9.999994448880000e-11
         severity: hard
         units:
         knob:
@@ -570,7 +570,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880001e-11
+        margin: 9.999994448880000e-11
         severity: hard
         units:
         knob:
@@ -637,3 +637,14 @@ runs:
       graded_at: '2027-01-01T15:38:06.320129+00:00'
       inputs_hash: 92e5a2e36413b6d6
       store: resolved
+findings:
+- id: no-lumen
+  statement: At h=4 no polar or matched apolar trajectory contained even a single bounded eight-connected solvent component at M below 0.5. Polar order was higher at 30 percent loading than at 14.2 percent.
+  limitations: Eight angular states, one grid, six paired initializations, finite simulation horizon. No claim of general impossibility.
+pipeline_gate:
+  gate_evaluator:
+    result: failed
+    blocked_by:
+    - shell
+    evaluated_by: code
+    diverges_from_authored: false
