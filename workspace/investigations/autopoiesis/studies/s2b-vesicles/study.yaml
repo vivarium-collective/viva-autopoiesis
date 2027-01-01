@@ -2,8 +2,8 @@ schema_version: 4
 name: s2b-vesicles
 investigation: autopoiesis
 title: Same solvent inside and out
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
 question: Can a finite membrane close around the same solvent as outside?
 hypothesis: Dynamic orientation supports isolated shells from disordered mixtures.
@@ -686,7 +686,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880001e-11
+        margin: 9.999994448880000e-11
         severity: hard
         units:
         knob:
@@ -780,7 +780,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880001e-11
+        margin: 9.999994448880000e-11
         severity: hard
         units:
         knob:
@@ -874,7 +874,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880001e-11
+        margin: 9.999994448880000e-11
         severity: hard
         units:
         knob:
@@ -941,3 +941,14 @@ runs:
       graded_at: '2027-01-01T15:12:19.482833+00:00'
       inputs_hash: 40b61be1a1870874
       store: resolved
+findings:
+- id: seeded-only
+  statement: The random starts did not form qualifying shells. Every supplied ring persisted. At B=0.8 open arcs stayed open, while isotropic arcs closed by time 7.2.
+  limitations: Three director seeds, one resolution and identical scalar arc controls. Neither bilayer structure nor selective permeability follows from enclosure.
+pipeline_gate:
+  gate_evaluator:
+    result: failed
+    blocked_by:
+    - shell
+    evaluated_by: code
+    diverges_from_authored: false

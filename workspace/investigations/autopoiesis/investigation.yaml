@@ -117,6 +117,55 @@ model_versions:
   - study: s2-assembly
     arm: pair37_96
   resolves: true
+- id: mv:7c07dc4e01fc0c13
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: random
+    seed: 11
+    steps: 60
+  parent_ids: []
+  origin: &id003
+    kind: authored
+  bound_to:
+  - study: s2b-vesicles
+    arm: random11
+  - study: s2b-vesicles
+    arm: random23
+  - study: s2b-vesicles
+    arm: random37
+  resolves: true
+- id: mv:631dbd217c9f30a9
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: arc
+    seed: 11
+    steps: 60
+  parent_ids: []
+  origin: *id003
+  bound_to:
+  - study: s2b-vesicles
+    arm: arc11
+  - study: s2b-vesicles
+    arm: arc23
+  - study: s2b-vesicles
+    arm: arc37
+  resolves: true
+- id: mv:1dd12b2eed98e981
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: ring
+    seed: 11
+    steps: 60
+  parent_ids: []
+  origin: *id003
+  bound_to:
+  - study: s2b-vesicles
+    arm: ring11
+  - study: s2b-vesicles
+    arm: ring23
+  - study: s2b-vesicles
+    arm: ring37
+  resolves: true
 - id: mv:6f5e14907f5e48c4
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
@@ -138,9 +187,9 @@ model_versions:
     arm: passive_reference
   resolves: true
 cycle_state:
-  generated_at: '2027-01-01T15:06:37+00:00'
+  generated_at: '2027-01-01T15:13:42+00:00'
   closed: false
-  frontier_size: 23
+  frontier_size: 29
   next_action:
     op: test
     kind: open_question
@@ -167,7 +216,7 @@ cycle_state:
   - source: claim:s2-assembly/s2-pockets
     action: revise
     score: 0.03
-  - source: investigation
+  - source: claim:s2b-vesicles/seeded-only
     action: revise
     score: 0.03
   suggestions:
@@ -215,13 +264,13 @@ cycle_state:
     score: 0.03
     consequence: review
     command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2-assembly/s2-pockets --rationale '…'
-  - source: investigation
+  - source: claim:s2b-vesicles/seeded-only
     action: revise
     score: 0.03
     consequence: review
-    command: <address the validator's recommendation>; discover resolve <inv> validation_finding investigation --rationale '…'
+    command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2b-vesicles/seeded-only --rationale '…'
   validator_census:
-    failed: 19
+    failed: 23
     passed: 1
   drift:
     divergences: 0
@@ -242,8 +291,8 @@ cycle_state:
   frontier_queues:
     scientific_agenda: 5
     obligations: 0
-    diagnostics: 14
-    action_frontier: 4
+    diagnostics: 18
+    action_frontier: 6
   viz_appropriateness:
     misplaced: 0
     untied: 0
@@ -260,7 +309,7 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: 7df6542a
+      basis: a694549b
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
@@ -269,6 +318,9 @@ cycle_state:
   - mv:5ad1300e13947f9c
   - mv:026dda981dac6b8c
   - mv:cbb645eddb2aa0f9
+  - mv:7c07dc4e01fc0c13
+  - mv:631dbd217c9f30a9
+  - mv:1dd12b2eed98e981
   - mv:6f5e14907f5e48c4
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
@@ -280,6 +332,9 @@ cycle_state:
     - mv:5ad1300e13947f9c
     - mv:026dda981dac6b8c
     - mv:cbb645eddb2aa0f9
+    - mv:7c07dc4e01fc0c13
+    - mv:631dbd217c9f30a9
+    - mv:1dd12b2eed98e981
     - mv:6f5e14907f5e48c4
     proposals:
       open: []
@@ -288,8 +343,8 @@ cycle_state:
     versions:
       grader: 3-freshness
       resolver: '1'
-    inputs_hash: 4df70ddb35e3f8e1
-    computed_at: '2027-01-01T15:06:37.274923+00:00'
+    inputs_hash: 77f2d21cfaba0717
+    computed_at: '2027-01-01T15:13:42.811182+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -418,6 +473,80 @@ cycle_proposals:
   approval: review
   history:
   - at: '2027-01-01T15:06:35Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2b-vesicles:40347e6a
+  status: proposed
+  study: s2b-vesicles
+  source:
+    kind: gate_uncovered
+    behavior_test: shell
+    observable: shell
+  suggested:
+    form: band_overlay
+    title: shell (band overlay)
+    data_source:
+      observable: shell
+      run_ids:
+      - random11
+      - random23
+      - random37
+      - arc11
+      - arc23
+      - arc37
+      - ring11
+      - ring23
+      - ring37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2b-vesicles
+  approval: review
+  history:
+  - at: '2027-01-01T15:13:40Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2b-vesicles:af1ff5f5
+  status: proposed
+  study: s2b-vesicles
+  source:
+    kind: gate_uncovered
+    behavior_test: drift
+    observable: drift
+  suggested:
+    form: band_overlay
+    title: drift (band overlay)
+    data_source:
+      observable: drift
+      run_ids:
+      - random11
+      - random23
+      - random37
+      - arc11
+      - arc23
+      - arc37
+      - ring11
+      - ring23
+      - ring37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2b-vesicles
+  approval: review
+  history:
+  - at: '2027-01-01T15:13:40Z'
     event: proposed
     by: engine
   built:

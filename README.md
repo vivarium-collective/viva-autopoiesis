@@ -1,3 +1,12 @@
+# Viva Autopoiesis 0.3.1 • S2b
+
+[Protocol](workspace/investigations/autopoiesis/studies/s2b-vesicles/protocol.md) · [Screen](workspace/investigations/autopoiesis/studies/s2b-vesicles/reference.html) · [Follow-up](workspace/investigations/autopoiesis/studies/s2b-vesicles/weak.html)
+
+The engine refuted the tested spontaneous shell prediction. Ring seeds persisted, arc seeds remained open at B=0.8 through t=144, and random starts never enclosed a lumen during the primary run. The isotropic arc closes at the first qualifying saved frame t=7.2. Isotropic arc controls are identical by construction.
+
+The exploratory follow-up holds eight-neighbor alignment fixed and weakens edge anisotropy to B=0.2. Arcs meet the detector at t=8 for all three angle seeds and persist to t=48 at all three thresholds. End solvent fractions after two-site erosion average about 0.968 inside and 0.960 outside. No driven S3 runs. This is seeded gap closure at one resolution, not spontaneous vesicle nucleation.
+
+To replay the primary experiment use git worktree add --detach ../s2b s2b-model then run uv run python -m viva_autopoiesis.s2b there. Follow-ups use the released source with original inputs. long_arc.py writes t=48.8..144 with channels M, theta. weak_arc.py writes t=0..48 with M weak, M strong, theta weak. Both scripts overwrite derived follow-ups so use a disposable copy. Only the original screen is engine graded. Read protocol.md before interpreting reduced units or orientation arrows (headless axes). The source model's metabolism and ellipse integral are not reproduced.
 # Viva Autopoiesis v0.3.0 · S2
 
 [Replay all six pairs](workspace/investigations/autopoiesis/studies/s2-assembly/reference.html) · [Design](workspace/investigations/autopoiesis/studies/s2-assembly/protocol.md) · [Grades](workspace/investigations/autopoiesis/studies/s2-assembly/study.yaml)
