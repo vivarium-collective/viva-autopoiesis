@@ -1,0 +1,38 @@
+name: Publish read-only workbench
+
+# Thin caller of the reusable publish workflow in vivarium-workbench. On push to
+# main (or manual dispatch) it builds this workspace's read-only workbench and
+# publishes it to this repo's gh-pages. Scaffolded by `vivarium-workbench
+# add-dashboard`. All build + gh-pages logic lives in the reusable workflow,
+# which builds from vivarium-workbench's own lockfile (no fragile @main re-resolve).
+#
+# Three shapes, set by the scaffolded inputs:
+#   - subpath (default): publish_dir=workbench, domain="" -> /<repo>/workbench/
+#   - custom domain:      publish_dir=site, domain=<ws>.vivaworkbench.org -> root + CNAME
+#   - hub:                domain=<repo>.vivaworkbench.org, hub=<repo> -> root + CNAME,
+#                         index.html redirects into vivaworkbench.org/?ws=<repo>
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workspace/**'
+      - 'investigations/**'
+      - 'studies/**'
+      - 'workspace.yaml'
+      - 'reports/figures/**'
+      - 'scripts/publish_dashboard.sh'
+      - '.github/workflows/publish-dashboard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the reusable workflow pushes to gh-pages
+
+jobs:
+  publish:
+    uses: vivarium-collective/vivarium-workbench/.github/workflows/publish-workbench.yml@main
+    with:
+      publish_dir: "workbench"
+      domain: ""
+      workbench_ref: "main"
+      hub: ""

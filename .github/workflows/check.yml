@@ -14,3 +14,5 @@ jobs:
       - run: uv run --locked python -m discovery_engine.discover lint
       - run: uv run --locked python -m viva_autopoiesis.check
       - run: uv run --locked python -m viva_autopoiesis.check_s2
+      - name: Smoke tests (ephemeral pytest, lockfile untouched)
+        run: uv run --locked --with pytest python -m pytest -q tests/

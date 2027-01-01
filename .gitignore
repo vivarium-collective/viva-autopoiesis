@@ -2,3 +2,12 @@
 __pycache__/
 .pbg/
 *.pyc
+
+# build / runtime artifacts (evidence stores *.db / *.npz are committed and NOT ignored)
+build/
+reports/published/
+.pytest_cache/
+*.db-wal
+*.db-shm
+# disposable reproduction worktrees
+/ap-replay/

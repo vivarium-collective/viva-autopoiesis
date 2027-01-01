@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "Viva Autopoiesis"
+abstract: >-
+  A Vivarium research workspace investigating whether a self-producing spatial
+  individual can emerge from driven molecular chemistry, built as pre-registered,
+  discovery-engine-graded simulation studies.
+type: software
+authors:
+  - family-names: Agmon
+    given-names: Eran
+    affiliation: "Center for Cell Analysis and Modeling, UConn Health"
+    alias: eagmon
+version: "0.3.6"
+date-released: "2027-01-01"
+license: Apache-2.0
+repository-code: "https://github.com/vivarium-collective/viva-autopoiesis"
+keywords:
+  - autopoiesis
+  - origin of life
+  - vesicle self-assembly
+  - process bigraph
+  - vivarium
+  - molecular dynamics

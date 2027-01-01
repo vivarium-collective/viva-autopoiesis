@@ -1,8 +1,14 @@
 [project]
 name = "viva-autopoiesis"
 version = "0.3.6"
+description = "Can a self-producing spatial individual emerge from driven molecular chemistry? A pre-registered, engine-graded Vivarium investigation."
 requires-python = ">=3.12"
 dependencies = ["viva-discovery-engine==0.9.11","process-bigraph>=1.11.2","viva-workspace","pyyaml","numpy","scipy"]
+authors = [{ name = "Eran Agmon" }]
+
+[project.urls]
+Homepage = "https://github.com/vivarium-collective/viva-autopoiesis"
+Dashboard = "https://vivarium-collective.github.io/viva-autopoiesis/workbench/"
 
 [dependency-groups]
 dev = [

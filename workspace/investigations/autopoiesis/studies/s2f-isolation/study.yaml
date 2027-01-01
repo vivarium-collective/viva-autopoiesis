@@ -197,6 +197,12 @@ baseline:
   params:
     seed: 11
     d: 96
+embed_visualizations:
+- name: s2f-isolation-reference
+  kind: html
+  view: decision
+  path: reference.html
+  description: Isolation screen replay — largest cluster, free area, radial hits and isolation streak across the flexibility/cohesion grid and matched controls.
 behavior_tests:
 - name: isolated
   measure:
