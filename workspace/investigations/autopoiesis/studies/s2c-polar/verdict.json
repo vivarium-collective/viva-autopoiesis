@@ -1,0 +1,7 @@
+{
+  "result": "failed",
+  "blocked_by": [
+    "shell"
+  ],
+  "evaluated_by": "code"
+}
