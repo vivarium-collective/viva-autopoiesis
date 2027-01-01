@@ -1,0 +1,13 @@
+closure: OPEN  (unaddressed criteria 0, open gaps 0, open challenges 0, frontier 15)  — no graded runs; no evaluated claim (every claim is unresolved/contested); no hypothesis or acceptance criterion (no testable claim was formed)
+states: ✓ workflow complete · ✓ evidence sufficient · ✓ model adequate · ✗ scientifically resolved · ✗ discovery active
+next: [test] open_question on claim:s1-equilibrium  — Equilibrium
+suggested studies: 7 (0 ready, 7 awaiting expert input) — run `discover suggest`
+top frontier:
+   45  [    revise] validation_finding     investigation
+   45  [    revise] validation_finding     s1-equilibrium
+   45  [    revise] validation_finding     s2-assembly
+   45  [    revise] validation_finding     s3-driving
+   45  [    revise] validation_finding     s4-closure
+   45  [    revise] validation_finding     s5-individuality
+   45  [    revise] validation_finding     s6-disintegration
+   45  [    revise] validation_finding     s7-adaptation

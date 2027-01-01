@@ -1,0 +1,5 @@
+# S1 • frozen predictions
+
+Equal-volume periodic sites, reduced units. A and B represent isomers of equal mass. No reservoirs or imposed cell. Record every Euler step including zero. Compare total inventory to initial and upward changes in total reduced free energy to the previous step. Measure semidiscrete dissipation independently from fluxes.
+
+For ideal diffusion check the maximum absolute discrepancy from the exact discrete Fourier mode. Uniform equal species and frozen transport plus chemistry must remain unchanged. For reactive dynamics use global conservation as the reference (local totals can redistribute). Endpoint ratio is final excess free energy above homogeneous equal composition divided by initial excess, evaluated for mobile patterned cases only. Stationary controls instead use the reference error. Inapplicable diagnostics have neutral zero values. Require all applicable checks on all four trajectories. Passing demonstrates finite-time relaxation at this resolution, not convergence to equilibrium or experimental accuracy.

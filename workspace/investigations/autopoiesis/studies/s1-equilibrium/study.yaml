@@ -1,23 +1,125 @@
 schema_version: 4
 name: s1-equilibrium
 investigation: autopoiesis
-title: Equilibrium
+title: Closed 2D reaction and diffusion
 status: planned
 phase: Design
-kind: exploratory
+kind: confirmatory
 question: Does passive transport respect the free energy balance?
-hypothesis: A sealed ideal mixture conserves mass and dissipates free energy.
-objective: Compare a sinusoidal profile with uniform and immobile controls. Require
-  relative mass drift and upward energy steps below 1e-12.
+hypothesis: A periodic binary mixture dissipates its shared free energy while conserving
+  A+B under passive diffusion and reversible isomerization.
+objective: Verify the discrete ideal mode, stationary nulls, and relaxation of a nonideal
+  reactive mixture. Require every case to pass.
 baseline:
-- name: passive_reference
-  composite: viva_autopoiesis.equilibrium.passive_reference
+- name: reactive
+  composite: viva_autopoiesis.domain.initial
   params:
-    amplitude: 0.5
-    mobility: 0.2
+    case: reactive
+    D: 0.4
+    k: 0.15
+    chi: 0.6
+    g: 0.08
+    n: 48
+    dt: 0.1
+    steps: 300
+- name: ideal
+  composite: viva_autopoiesis.domain.initial
+  params:
+    case: ideal
+    D: 0.4
+    k: 0
+    chi: 0
+    g: 0
+    n: 48
+    dt: 0.1
+    steps: 300
+- name: uniform
+  composite: viva_autopoiesis.domain.initial
+  params:
+    case: uniform
+    D: 0.4
+    k: 0.15
+    chi: 0.6
+    g: 0.08
+    n: 48
+    dt: 0.1
+    steps: 300
+- name: immobile
+  composite: viva_autopoiesis.domain.initial
+  params:
+    case: immobile
+    D: 0
+    k: 0
+    chi: 0.6
+    g: 0.08
+    n: 48
+    dt: 0.1
+    steps: 300
 embed_visualizations:
 - name: s1-equilibrium-reference
   kind: html
   view: decision
   path: reference.html
   description: Passive null only. Target chemistry pending.
+behavior_tests:
+- name: mass_error
+  measure:
+    kind: snapshot_window
+    path: mass_error
+  pass_if:
+    op: max_lt
+    value: 1.0e-12
+- name: energy_rise
+  measure:
+    kind: snapshot_window
+    path: energy_rise
+  pass_if:
+    op: max_lt
+    value: 1.0e-12
+- name: minimum
+  measure:
+    kind: snapshot_window
+    path: minimum
+  pass_if:
+    op: min_gt
+    value: 0
+- name: dissipation
+  measure:
+    kind: snapshot_window
+    path: dissipation
+  pass_if:
+    op: min_ge
+    value: -1.0e-12
+- name: reference_error
+  measure:
+    kind: snapshot_window
+    path: reference_error
+  pass_if:
+    op: max_lt
+    value: 1.0e-11
+- name: endpoint_ratio
+  measure:
+    kind: snapshot_window
+    path: endpoint_ratio
+  pass_if:
+    op: max_le
+    value: 0.85
+readouts:
+- name: mass_error
+  path: mass_error
+  units: reduced
+- name: energy_rise
+  path: energy_rise
+  units: reduced
+- name: minimum
+  path: minimum
+  units: reduced
+- name: dissipation
+  path: dissipation
+  units: reduced
+- name: reference_error
+  path: reference_error
+  units: reduced
+- name: endpoint_ratio
+  path: endpoint_ratio
+  units: reduced
