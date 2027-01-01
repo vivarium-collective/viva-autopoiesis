@@ -1,3 +1,19 @@
+# Viva Autopoiesis · v0.2.0
+
+[Executed notebook](S1_Equilibrium.ipynb) · [HTML](workspace/investigations/autopoiesis/studies/s1-equilibrium/reference.html) · [Frozen criteria](workspace/investigations/autopoiesis/studies/s1-equilibrium/protocol.md) · [Engine priorities](workspace/reports/frontier.txt)
+
+**S1 supported.** The Discovery Engine selected equilibrium. The local runner executed four process-bigraph conditions and registered their SQLite records. The engine graded 24/24 checks PASS. Six studies remain unassessed. Next is S2, assembly. The study verdict is numerical. The higher-level claim evaluation has no separately formalized investigation criterion. Report lint still warns about draft narratives, status and acceptance-band metadata.
+
+Use Python 3.12 and uv sync --locked. Open the notebook with the resulting .venv interpreter from this directory. It reads committed data, checks all fields and recomputes outcomes in a temporary copy. For a fresh simulation without overwriting evidence use
+
+    git worktree add --detach ../s1-replay s1-model
+    cd ../s1-replay
+    uv run --locked python -m viva_autopoiesis.s1
+
+The engine selected S1 and graded it. Model design and orchestration were performed locally. Parameters are dimensionless and illustrative. No cell, membrane or experimental calibration. The time-step comparison is post hoc. The SQLite files contain scalar diagnostics, NPZ files contain full fields ordered by time, species, y and x. Record new experiments with distinct IDs. There is no GitHub remote.
+
+## Historical v0.1.0 notes (superseded)
+
 # Viva Autopoiesis
 
 Can a spatial individual arise from molecular interactions, replace its constituents and adapt to a changing environment?

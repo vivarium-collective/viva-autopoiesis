@@ -14,6 +14,75 @@ studies:
 - s6-disintegration
 - s7-adaptation
 model_versions:
+- id: mv:cefe9b9002811337
+  composite: viva_autopoiesis.domain.initial
+  params:
+    case: reactive
+    D: 0.4
+    k: 0.15
+    chi: 0.6
+    g: 0.08
+    n: 48
+    dt: 0.1
+    steps: 300
+  parent_ids: []
+  origin: &id001
+    kind: authored
+  bound_to:
+  - study: s1-equilibrium
+    arm: reactive
+  resolves: true
+- id: mv:b154aacc087b72b3
+  composite: viva_autopoiesis.domain.initial
+  params:
+    case: ideal
+    D: 0.4
+    k: 0
+    chi: 0
+    g: 0
+    n: 48
+    dt: 0.1
+    steps: 300
+  parent_ids: []
+  origin: *id001
+  bound_to:
+  - study: s1-equilibrium
+    arm: ideal
+  resolves: true
+- id: mv:b6613f3b0cdb976b
+  composite: viva_autopoiesis.domain.initial
+  params:
+    case: uniform
+    D: 0.4
+    k: 0.15
+    chi: 0.6
+    g: 0.08
+    n: 48
+    dt: 0.1
+    steps: 300
+  parent_ids: []
+  origin: *id001
+  bound_to:
+  - study: s1-equilibrium
+    arm: uniform
+  resolves: true
+- id: mv:5ad1300e13947f9c
+  composite: viva_autopoiesis.domain.initial
+  params:
+    case: immobile
+    D: 0
+    k: 0
+    chi: 0.6
+    g: 0.08
+    n: 48
+    dt: 0.1
+    steps: 300
+  parent_ids: []
+  origin: *id001
+  bound_to:
+  - study: s1-equilibrium
+    arm: immobile
+  resolves: true
 - id: mv:6f5e14907f5e48c4
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
@@ -23,8 +92,6 @@ model_versions:
   origin:
     kind: authored
   bound_to:
-  - study: s1-equilibrium
-    arm: passive_reference
   - study: s2-assembly
     arm: passive_reference
   - study: s3-driving
@@ -39,17 +106,14 @@ model_versions:
     arm: passive_reference
   resolves: true
 cycle_state:
-  generated_at: '2027-01-01T14:46:47+00:00'
+  generated_at: '2027-01-01T14:50:49+00:00'
   closed: false
-  frontier_size: 15
+  frontier_size: 18
   next_action:
     op: test
     kind: open_question
-    target: claim:s1-equilibrium
+    target: claim:s2-assembly
   top_opportunities:
-  - source: claim:s1-equilibrium
-    action: test
-    score: 0.12
   - source: claim:s2-assembly
     action: test
     score: 0.12
@@ -71,9 +135,12 @@ cycle_state:
   - source: investigation
     action: revise
     score: 0.03
+  - source: s1-equilibrium
+    action: revise
+    score: 0.03
   suggestions:
     ready: 0
-    awaiting_expert: 7
+    awaiting_expert: 6
   diagnosis:
     flags:
     - planner_limited
@@ -81,11 +148,6 @@ cycle_state:
     - argument_disconnected
     validator_pass_rate: 0.0
   execution_plan:
-  - source: claim:s1-equilibrium
-    action: test
-    score: 0.12
-    consequence: simulation
-    command: vivarium-workbench run study s1-equilibrium --workspace <ws>
   - source: claim:s2-assembly
     action: test
     score: 0.12
@@ -121,8 +183,13 @@ cycle_state:
     score: 0.03
     consequence: review
     command: <address the validator's recommendation>; discover resolve <inv> validation_finding investigation --rationale '…'
+  - source: s1-equilibrium
+    action: revise
+    score: 0.03
+    consequence: review
+    command: <address the validator's recommendation>; discover resolve <inv> validation_finding s1-equilibrium --rationale '…'
   validator_census:
-    failed: 15
+    failed: 16
     passed: 1
   drift:
     divergences: 0
@@ -137,14 +204,14 @@ cycle_state:
     workflow_complete: no open operational items
     evidence_sufficient: all claims rest on verified evidence
     model_adequate: no claim fails its adequacy gate
-    scientifically_resolved: no graded runs; no evaluated claim (every claim is unresolved/contested); no hypothesis or acceptance criterion (no testable claim was formed)
+    scientifically_resolved: no hypothesis or acceptance criterion (no testable claim was formed)
     discovery_active: no discovery in progress
   scientific_agenda: []
   frontier_queues:
-    scientific_agenda: 7
+    scientific_agenda: 6
     obligations: 0
-    diagnostics: 8
-    action_frontier: 0
+    diagnostics: 10
+    action_frontier: 2
   viz_appropriateness:
     misplaced: 0
     untied: 0
@@ -164,11 +231,19 @@ cycle_state:
       basis: db0cc0d0
     any_expired: false
   model_versions:
+  - mv:cefe9b9002811337
+  - mv:b154aacc087b72b3
+  - mv:b6613f3b0cdb976b
+  - mv:5ad1300e13947f9c
   - mv:6f5e14907f5e48c4
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
     by_study: {}
     model_versions:
+    - mv:cefe9b9002811337
+    - mv:b154aacc087b72b3
+    - mv:b6613f3b0cdb976b
+    - mv:5ad1300e13947f9c
     - mv:6f5e14907f5e48c4
     proposals:
       open: []
@@ -178,4 +253,69 @@ cycle_state:
       grader: 3-freshness
       resolver: '1'
     inputs_hash: 4f53cda18c2baa0c
-    computed_at: '2027-01-01T14:46:47.070087+00:00'
+    computed_at: '2027-01-01T14:50:49.368441+00:00'
+cycle_proposals:
+- id: vp:s1-equilibrium:1ed0d03d
+  status: proposed
+  study: s1-equilibrium
+  source:
+    kind: gate_uncovered
+    behavior_test: mass_error
+    observable: mass_error
+  suggested:
+    form: band_overlay
+    title: mass_error (band overlay)
+    data_source:
+      observable: mass_error
+      run_ids:
+      - reactive
+      - ideal
+      - uniform
+      - immobile
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s1-equilibrium
+  approval: review
+  history:
+  - at: '2027-01-01T14:50:47Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s1-equilibrium:329fffe8
+  status: proposed
+  study: s1-equilibrium
+  source:
+    kind: gate_uncovered
+    behavior_test: energy_rise
+    observable: energy_rise
+  suggested:
+    form: band_overlay
+    title: energy_rise (band overlay)
+    data_source:
+      observable: energy_rise
+      run_ids:
+      - reactive
+      - ideal
+      - uniform
+      - immobile
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s1-equilibrium
+  approval: review
+  history:
+  - at: '2027-01-01T14:50:47Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz

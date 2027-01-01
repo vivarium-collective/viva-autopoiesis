@@ -2,8 +2,8 @@ schema_version: 4
 name: s1-equilibrium
 investigation: autopoiesis
 title: Closed 2D reaction and diffusion
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: confirmatory
 question: Does passive transport respect the free energy balance?
 hypothesis: A periodic binary mixture dissipates its shared free energy while conserving A+B under passive diffusion and reversible isomerization.
@@ -58,7 +58,7 @@ embed_visualizations:
   kind: html
   view: decision
   path: reference.html
-  description: Passive null only. Target chemistry pending.
+  description: 2D spatial trajectories, controls and Discovery Engine grades.
 behavior_tests:
 - name: mass_error
   measure:
@@ -834,3 +834,15 @@ runs:
       graded_at: '2027-01-01T14:50:18.129884+00:00'
       inputs_hash: cc4fdfd0c9f3d159
       store: resolved
+pipeline_gate:
+  gate_evaluator:
+    result: passed
+    blocked_by: []
+    evaluated_by: code
+    diverges_from_authored: false
+findings:
+- id: s1-relaxation
+  title: Passive and reactive fields both dissipate excess energy
+  statement: At reduced time 30 the ideal mixture retains 12.4 percent of initial excess energy and the reactive mixture retains 5.47e-7 of its initial excess. The two null fields remain fixed.
+  evidence: [ideal, reactive, uniform, immobile]
+  limitations: Interaction and reaction parameters change together. No molecular calibration or emergence test.
