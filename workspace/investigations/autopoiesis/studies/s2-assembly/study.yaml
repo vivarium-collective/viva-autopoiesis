@@ -7,8 +7,7 @@ phase: Design
 kind: exploratory
 question: Does amphiphile organization generate an enclosed solvent region?
 hypothesis: Orientation stabilizes hollow structures.
-objective: Compare random mixtures with orientation disabled at matched composition.
-  Score enclosed solvent area and tracer residence across grid refinements.
+objective: Compare random mixtures with orientation disabled at matched composition. Score enclosed solvent area and tracer residence across grid refinements.
 baseline:
 - name: pair11_64
   composite: viva_autopoiesis.assembly.initial
@@ -85,3 +84,736 @@ behavior_tests:
   pass_if:
     op: min_ge
     value: 0.1
+runs:
+- name: pair11_64
+  store_path: stores/pair11_64.db
+  sim_name: pair11_64
+  model_commit: 414ba55d3a874345de32806567af776c0ce149eb
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 3.05311e-16
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=3.053e-16 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 3.05311e-16
+        meter: 0.999998473445
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.999969468900001e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-09
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-09
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    area_gain:
+      result: PASS
+      measured_value: 0.321289
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.3213 >= 0.05
+      axis:
+        id: area_gain
+        label: area_gain
+        verdict: within_tol
+        value: 0.321289
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.05
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.271289
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    retention_gain:
+      result: PASS
+      measured_value: 0.109788
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1098 >= 0.1
+      axis:
+        id: retention_gain
+        label: retention_gain
+        verdict: within_tol
+        value: 0.109788
+        meter: 0.54894
+        detail:
+        expected:
+          kind: value
+          value: 0.1
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.009787999999999991
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:04:16.064452+00:00'
+      inputs_hash: 0195c8a7bd6f6c01
+      store: resolved
+- name: pair11_96
+  store_path: stores/pair11_96.db
+  sim_name: pair11_96
+  model_commit: 414ba55d3a874345de32806567af776c0ce149eb
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 1.08524e-14
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=1.085e-14 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 1.08524e-14
+        meter: 0.9999457380000001
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.998914760000001e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-09
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-09
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    area_gain:
+      result: PASS
+      measured_value: 0.318034
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.318 >= 0.05
+      axis:
+        id: area_gain
+        label: area_gain
+        verdict: within_tol
+        value: 0.318034
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.05
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.268034
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    retention_gain:
+      result: PASS
+      measured_value: 0.120604
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1206 >= 0.1
+      axis:
+        id: retention_gain
+        label: retention_gain
+        verdict: within_tol
+        value: 0.120604
+        meter: 0.60302
+        detail:
+        expected:
+          kind: value
+          value: 0.1
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.020603999999999997
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:04:16.119198+00:00'
+      inputs_hash: fa641bf1d9d7194a
+      store: resolved
+- name: pair23_64
+  store_path: stores/pair23_64.db
+  sim_name: pair23_64
+  model_commit: 414ba55d3a874345de32806567af776c0ce149eb
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 3.60822e-16
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=3.608e-16 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 3.60822e-16
+        meter: 0.99999819589
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.999963917800001e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-09
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-09
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    area_gain:
+      result: PASS
+      measured_value: 0.330322
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.3303 >= 0.05
+      axis:
+        id: area_gain
+        label: area_gain
+        verdict: within_tol
+        value: 0.330322
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.05
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.280322
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    retention_gain:
+      result: PASS
+      measured_value: 0.110407
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1104 >= 0.1
+      axis:
+        id: retention_gain
+        label: retention_gain
+        verdict: within_tol
+        value: 0.110407
+        meter: 0.552035
+        detail:
+        expected:
+          kind: value
+          value: 0.1
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.010407
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:04:16.148859+00:00'
+      inputs_hash: 0fc40e41b5c89767
+      store: resolved
+- name: pair23_96
+  store_path: stores/pair23_96.db
+  sim_name: pair23_96
+  model_commit: 414ba55d3a874345de32806567af776c0ce149eb
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 9.88098e-15
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=9.881e-15 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 9.88098e-15
+        meter: 0.9999505951000001
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.999011902e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-09
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-09
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    area_gain:
+      result: PASS
+      measured_value: 0.327908
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.3279 >= 0.05
+      axis:
+        id: area_gain
+        label: area_gain
+        verdict: within_tol
+        value: 0.327908
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.05
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.277908
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    retention_gain:
+      result: PASS
+      measured_value: 0.120978
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.121 >= 0.1
+      axis:
+        id: retention_gain
+        label: retention_gain
+        verdict: within_tol
+        value: 0.120978
+        meter: 0.6048899999999999
+        detail:
+        expected:
+          kind: value
+          value: 0.1
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.020977999999999997
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:04:16.209632+00:00'
+      inputs_hash: cbfe6c545c52ed16
+      store: resolved
+- name: pair37_64
+  store_path: stores/pair37_64.db
+  sim_name: pair37_64
+  model_commit: 414ba55d3a874345de32806567af776c0ce149eb
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 1.38778e-16
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=1.388e-16 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 1.38778e-16
+        meter: 0.9999993061100001
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.999986122200001e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-09
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-09
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    area_gain:
+      result: PASS
+      measured_value: 0.338623
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.3386 >= 0.05
+      axis:
+        id: area_gain
+        label: area_gain
+        verdict: within_tol
+        value: 0.338623
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.05
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.288623
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    retention_gain:
+      result: PASS
+      measured_value: 0.115152
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1152 >= 0.1
+      axis:
+        id: retention_gain
+        label: retention_gain
+        verdict: within_tol
+        value: 0.115152
+        meter: 0.57576
+        detail:
+        expected:
+          kind: value
+          value: 0.1
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.015151999999999999
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:04:16.254867+00:00'
+      inputs_hash: e3ad6b56134448ae
+      store: resolved
+- name: pair37_96
+  store_path: stores/pair37_96.db
+  sim_name: pair37_96
+  model_commit: 414ba55d3a874345de32806567af776c0ce149eb
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 1.11022e-14
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=1.11e-14 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 1.11022e-14
+        meter: 0.999944489
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99888978e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-09
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-09
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    area_gain:
+      result: PASS
+      measured_value: 0.335938
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.3359 >= 0.05
+      axis:
+        id: area_gain
+        label: area_gain
+        verdict: within_tol
+        value: 0.335938
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.05
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.285938
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    retention_gain:
+      result: PASS
+      measured_value: 0.12583
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1258 >= 0.1
+      axis:
+        id: retention_gain
+        label: retention_gain
+        verdict: within_tol
+        value: 0.12583
+        meter: 0.62915
+        detail:
+        expected:
+          kind: value
+          value: 0.1
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.025829999999999992
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:04:16.302125+00:00'
+      inputs_hash: cc65390c33793fde
+      store: resolved
