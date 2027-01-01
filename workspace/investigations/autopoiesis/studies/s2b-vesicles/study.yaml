@@ -94,3 +94,850 @@ embed_visualizations:
   view: decision
   path: reference.html
   description: Paired nematic and isotropic fields
+runs:
+- name: random11
+  store_path: stores/random11.db
+  sim_name: random11
+  model_commit: 8587cbd0b2d770baea027ead67c3083d82e58247
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 2.77556e-17
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=2.776e-17 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 2.77556e-17
+        meter: 0.999999861222
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999722444e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 1e-08
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-08
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:12:19.124867+00:00'
+      inputs_hash: c4e0ed0ecd60ebb3
+      store: resolved
+- name: random23
+  store_path: stores/random23.db
+  sim_name: random23
+  model_commit: 8587cbd0b2d770baea027ead67c3083d82e58247
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 2.77556e-17
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=2.776e-17 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 2.77556e-17
+        meter: 0.999999861222
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999722444e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 1e-08
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-08
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:12:19.155444+00:00'
+      inputs_hash: 904534bd766c20c9
+      store: resolved
+- name: random37
+  store_path: stores/random37.db
+  sim_name: random37
+  model_commit: 8587cbd0b2d770baea027ead67c3083d82e58247
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 2.77556e-17
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=2.776e-17 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 2.77556e-17
+        meter: 0.999999861222
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999722444e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 1e-08
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-08
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:12:19.181304+00:00'
+      inputs_hash: 4ab41e8fd8ab67c2
+      store: resolved
+- name: arc11
+  store_path: stores/arc11.db
+  sim_name: arc11
+  model_commit: 8587cbd0b2d770baea027ead67c3083d82e58247
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 2.77556e-17
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=2.776e-17 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 2.77556e-17
+        meter: 0.999999861222
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999722444e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 1e-08
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-08
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:12:19.213482+00:00'
+      inputs_hash: 1ae6a6a03e3dc024
+      store: resolved
+- name: arc23
+  store_path: stores/arc23.db
+  sim_name: arc23
+  model_commit: 8587cbd0b2d770baea027ead67c3083d82e58247
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 2.77556e-17
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=2.776e-17 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 2.77556e-17
+        meter: 0.999999861222
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999722444e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 1e-08
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-08
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:12:19.257380+00:00'
+      inputs_hash: d9efa3372f4f545d
+      store: resolved
+- name: arc37
+  store_path: stores/arc37.db
+  sim_name: arc37
+  model_commit: 8587cbd0b2d770baea027ead67c3083d82e58247
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 2.77556e-17
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=2.776e-17 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 2.77556e-17
+        meter: 0.999999861222
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999722444e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 1e-08
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-08
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:12:19.298519+00:00'
+      inputs_hash: d3dc2c3667efe58c
+      store: resolved
+- name: ring11
+  store_path: stores/ring11.db
+  sim_name: ring11
+  model_commit: 8587cbd0b2d770baea027ead67c3083d82e58247
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 5.55112e-17
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=5.551e-17 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 5.55112e-17
+        meter: 0.999999722444
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.999994448880001e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 1e-08
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-08
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: shell
+        label: shell
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:12:19.368213+00:00'
+      inputs_hash: 93b91319445f8011
+      store: resolved
+- name: ring23
+  store_path: stores/ring23.db
+  sim_name: ring23
+  model_commit: 8587cbd0b2d770baea027ead67c3083d82e58247
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 5.55112e-17
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=5.551e-17 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 5.55112e-17
+        meter: 0.999999722444
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.999994448880001e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 1e-08
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-08
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: shell
+        label: shell
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:12:19.422988+00:00'
+      inputs_hash: 8988a77708054cc8
+      store: resolved
+- name: ring37
+  store_path: stores/ring37.db
+  sim_name: ring37
+  model_commit: 8587cbd0b2d770baea027ead67c3083d82e58247
+  computed_outcomes:
+    drift:
+      result: PASS
+      measured_value: 5.55112e-17
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=5.551e-17 < 1e-10
+      axis:
+        id: drift
+        label: drift
+        verdict: within_tol
+        value: 5.55112e-17
+        meter: 0.999999722444
+        detail:
+        expected:
+          kind: value
+          value: 1e-10
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.999994448880001e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 1e-08
+      axis:
+        id: rise
+        label: rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-08
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: shell
+        label: shell
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:12:19.482833+00:00'
+      inputs_hash: 40b61be1a1870874
+      store: resolved
