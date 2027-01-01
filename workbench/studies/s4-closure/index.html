@@ -99,7 +99,7 @@
   </button>
   <button class="study-pillar" data-kind="conclusions" onclick="_setStudyTab('conclusions')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6"/><path d="M6 12h6a4 4 0 0 0 4-4V11"/></svg>
-    <span class="pillar-label">Conclusions</span>
+    <span class="pillar-label">Decide</span>
   </button>
   <button class="study-pillar" data-kind="history" onclick="_setStudyTab('history')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>
@@ -705,13 +705,48 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Question</h2>
-      <p id="study-question-headline" class="ctr-text" data-edit-kind="study" data-edit-field="question" data-edit-value="Do retention and synthesis maintain each other?" data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">Do retention and synthesis maintain each other?</span></p>
+      <p id="study-question-headline" class="ctr-text" data-edit-kind="study" data-edit-field="question" data-edit-value="Do retention and synthesis maintain each other? Is the persistence of a driven
+boundary an operationally closed loop — selective retention of an internal
+catalyst enabling synthesis of boundary material, and that synthesis in turn
+maintaining the boundary that does the retaining — such that breaking either
+link reduces regeneration of the other?
+" data-edit-multiline data-edit-label="Question"><span class="study-question-headline-text">Do retention and synthesis maintain each other? Is the persistence of a driven
+boundary an operationally closed loop — selective retention of an internal
+catalyst enabling synthesis of boundary material, and that synthesis in turn
+maintaining the boundary that does the retaining — such that breaking either
+link reduces regeneration of the other?
+</span></p>
     </div>
     
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="" data-edit-multiline data-edit-label="Claim">Do retention and synthesis maintain each other?</p>
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="" data-edit-multiline data-edit-label="Claim">Do retention and synthesis maintain each other? Is the persistence of a driven
+boundary an operationally closed loop — selective retention of an internal
+catalyst enabling synthesis of boundary material, and that synthesis in turn
+maintaining the boundary that does the retaining — such that breaking either
+link reduces regeneration of the other?
+</p>
+      
+      <div class="ctr-context">Autopoiesis is not just a boundary that is maintained — it is a boundary and a
+metabolism that make each other. S3 showed that chemical work can hold a droplet
+through turnover, but there the amphiphile templated only itself: one link, not
+a loop. S4 closes the loop. An internal catalyst C is produced only where the
+boundary is condensed (the boundary scaffolds its synthesis) and is held in by
+that same boundary (selective retention); in return, C gates the synthesis of
+the boundary amphiphile from fuel. So the boundary retains the catalyst that
+makes the boundary — operational closure.
+
+The test is to cut each link in turn. Break RETENTION (the boundary stops
+holding C): C leaks out, the synthesis gate closes, and the droplet — no longer
+replaced — erodes. Break SYNTHESIS (C no longer gates production): boundary
+material is not remade, the droplet erodes, and as it goes it can no longer
+retain C, so retention collapses too. The intact (closed) loop, and only it,
+maintains a bounded droplet; work that is present but decoupled (sham) does not.
+The amphiphile is a Flory-Huggins volume fraction (phase-separating for chi&gt;2)
+and the synthesis gate is a saturating Michaelis-Menten factor in C, so the
+closed droplet has a homeostatic set-point size rather than runaway growth.
+</div>
       
     </div>
 
@@ -720,16 +755,42 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Background</h2>
       <div class="ctr-meta">
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Hypothesis</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="hypothesis" data-edit-value="Breaking either link reduces regeneration of the other." data-edit-multiline data-edit-label="Hypothesis">Breaking either link reduces regeneration of the other.</span></div>
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Hypothesis</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="hypothesis" data-edit-value="The driven droplet of S3 is held by a reciprocal loop: an internal catalyst C
+is retained by the condensed boundary (retention) and catalyses production of
+the boundary amphiphile A from fuel (synthesis). Breaking retention lets C leak
+out, starving synthesis; breaking synthesis stops A being replaced, so the
+boundary erodes and can no longer retain C. Either break collapses the droplet,
+whereas the intact (closed) loop and it alone persists. Work that is present
+but decoupled (sham) is not enough — it is the closed coupling that maintains.
+" data-edit-multiline data-edit-label="Hypothesis">The driven droplet of S3 is held by a reciprocal loop: an internal catalyst C
+is retained by the condensed boundary (retention) and catalyses production of
+the boundary amphiphile A from fuel (synthesis). Breaking retention lets C leak
+out, starving synthesis; breaking synthesis stops A being replaced, so the
+boundary erodes and can no longer retain C. Either break collapses the droplet,
+whereas the intact (closed) loop and it alone persists. Work that is present
+but decoupled (sham) is not enough — it is the closed coupling that maintains.
+</span></div>
       </div>
     </div>
     
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Model &amp; approach</h2>
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="objective" data-edit-value="Independently remove selectivity or synthesis versus sham and passive vesicle. Measure leakage and new boundary material." data-edit-multiline data-edit-label="Objective">Independently remove selectivity or synthesis versus sham and passive vesicle. Measure leakage and new boundary material.</p>
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="objective" data-edit-value="Contrast a closed autopoietic loop against four matched controls over equal
+windows and matched seeds: retention_broken (selectivity removed), synthesis_
+broken (catalyst no longer catalyses), sham (drive present but decoupled) and
+passive (no drive). Track input work, dissipation, synthesis flux, retained
+catalyst and boundary persistence, and test the dependency in both directions.
+" data-edit-multiline data-edit-label="Objective">Contrast a closed autopoietic loop against four matched controls over equal
+windows and matched seeds: retention_broken (selectivity removed), synthesis_
+broken (catalyst no longer catalyses), sham (drive present but decoupled) and
+passive (no drive). Track input work, dissipation, synthesis flux, retained
+catalyst and boundary persistence, and test the dependency in both directions.
+</p>
       <div class="ctr-meta">
         <div class="ctr-meta-row"><span class="ctr-meta-k">Model</span> <code>passive_reference</code><a class="ov-tablink" href="#" onclick="_setStudyTab('compose');return false;">model →</a></div>
+        
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Measures</span> <span class="ctr-meta-item">5 behavior tests</span><a class="ov-tablink" href="#" onclick="_setStudyTab('audit');return false;">see Tests →</a></div>
         
       </div>
     </div>
@@ -738,16 +799,142 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     
     
     
+    <div class="ctr-block ov-prov">
+      <h2 class="overview-label ctr-h">Provenance &amp; sources</h2>
+      <div class="ctr-meta-k" style="margin-top:12px">Sources (3)</div>
+      <div class="ov-sources">
+      
+        
+        <div class="ov-src" id="sref-physics">
+          <b class="ov-src-t">physics</b> <span class="ov-src-k">physics</span>
+          
+          
+        </div>
+      
+        
+        <div class="ov-src" id="sref-closure">
+          <b class="ov-src-t">closure</b> <span class="ov-src-k">closure</span>
+          
+          
+        </div>
+      
+        
+        <div class="ov-src" id="sref-vesicles">
+          <b class="ov-src-t">vesicles</b> <span class="ov-src-k">vesicles</span>
+          
+          
+        </div>
+      
+      </div>
+    </div>
+    
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Result</h2>
       
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="" data-edit-multiline data-edit-label="Result"></p>
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="" data-edit-multiline data-edit-label="Result">Selective retention and molecular synthesis maintain each other: only when both links are intact does a driven droplet persist. Breaking retention (the boundary no longer holds its catalyst) starves synthesis and the droplet dies; breaking synthesis (the catalyst no longer makes boundary material) collapses retention and the droplet dies. The dependency runs both ways.</p>
       
       
       
       
       
+    <div class="overview-section findings-section">
+      <h2 class="overview-label">🔬 Findings — what this study taught us</h2>
+      
+      
+      
+      
+      
+      
+      
+      
+      <div class="finding-card finding-kind-other finding-status-novel" id="finding-s4-closure-is-reciprocal">
+        <details class="finding-details">
+          <summary class="finding-row">
+            <span class="finding-status-glyph">◆</span>
+            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[s4-closure-is-reciprocal].statement" data-edit-value="Selective retention and molecular synthesis maintain each other — the maintenance loop is operationally closed, and breaking either link reduces regeneration of the other." data-edit-multiline data-edit-label="Finding s4-closure-is-reciprocal">Selective retention and molecular synthesis maintain each other — the maintenance loop is operationally closed, and breaking either link reduces regeneration of the other.</span>
+            
+          </summary>
+          <div class="finding-drawer">
+            <div class="finding-header">
+              <span class="finding-id">s4-closure-is-reciprocal</span>
+              <span class="finding-kind">other</span>
+              <span class="finding-status-text">novel literature</span>
+            </div>
+            
+            
+            <div class="finding-evidence">
+              
+              
+              
+              
+              
+              
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+          </div>
+        </details>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <div class="finding-card finding-kind-other finding-status-novel" id="finding-s4-work-must-be-coupled">
+        <details class="finding-details">
+          <summary class="finding-row">
+            <span class="finding-status-glyph">◆</span>
+            <span class="finding-claim finding-statement" data-edit-kind="study" data-edit-field="findings[s4-work-must-be-coupled].statement" data-edit-value="Chemical work alone does not close the loop — it is the coupling that maintains." data-edit-multiline data-edit-label="Finding s4-work-must-be-coupled">Chemical work alone does not close the loop — it is the coupling that maintains.</span>
+            
+          </summary>
+          <div class="finding-drawer">
+            <div class="finding-header">
+              <span class="finding-id">s4-work-must-be-coupled</span>
+              <span class="finding-kind">other</span>
+              <span class="finding-status-text">novel literature</span>
+            </div>
+            
+            
+            <div class="finding-evidence">
+              
+              
+              
+              
+              
+              
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+          </div>
+        </details>
+      </div>
+      
+      
+    </div>
+    
       
       
       
@@ -781,7 +968,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
               onload="window.__fitFigureFrame&&window.__fitFigureFrame(this)"
               ></iframe>
       
-      <p class="figure-desc muted">Passive null only. Target chemistry pending.</p>
+      <p class="figure-desc muted">Five arms (passive / sham / synthesis_broken / retention_broken / closed): droplet and catalyst snapshots, synthesis flux and retained catalyst with the two directional contrasts, and boundary mass over time.</p>
       
       <div class="figure-caption-row">
         <span class="figure-source-chip">embed</span>
@@ -809,7 +996,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   <div class="model-subtabs" role="tablist" aria-label="Model sections">
     <button type="button" class="model-subtab active" data-modelsub="composition" role="tab" aria-selected="true" onclick="_setModelSubtab('composition')">Composition</button>
     <button type="button" class="model-subtab" data-modelsub="loom" role="tab" aria-selected="false" onclick="_setModelSubtab('loom')">Loom</button>
-    <button type="button" class="model-subtab" data-modelsub="variants" role="tab" aria-selected="false" onclick="_setModelSubtab('variants')">Variants</button>
+    <button type="button" class="model-subtab" data-modelsub="variants" role="tab" aria-selected="false" onclick="_setModelSubtab('variants')">Variants <span class="model-subtab-count">4</span></button>
     <button type="button" class="model-subtab" data-modelsub="interventions" role="tab" aria-selected="false" onclick="_setModelSubtab('interventions')">Interventions</button>
     <button type="button" class="model-subtab" data-modelsub="readouts" role="tab" aria-selected="false" onclick="_setModelSubtab('readouts')">Readouts</button>
   </div>
@@ -875,6 +1062,13 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
       
       
       
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:0.8em">
+        
+        <span class="cond-pill"><span class="cond-pill-k">steps</span>=6</span>
+        
+        <span class="cond-pill"><span class="cond-pill-k">status</span>=recorded</span>
+      </div>
+      
     </div>
     
     
@@ -898,7 +1092,77 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   <div class="overview-section" id="study-variants-section">
     <p class="msub-intro">A <strong>variant</strong> is a copy of a baseline model with a few parameters changed, run and compared against the baseline. Everything else stays fixed.</p>
     
-    <div class="msub-empty">No variants yet. Add one below to perturb the baseline and compare against it.</div>
+    <div class="var-list">
+      
+      <div class="var-card">
+        <div class="var-card-main">
+          <div class="var-card-head">
+            <code class="var-name">closed</code>
+            <span class="var-base">based on the baseline</span>
+          </div>
+          
+          <div class="var-overrides">
+            <span class="var-nochange">no overrides — identical to the baseline</span>
+          </div>
+        </div>
+        <div class="var-card-actions">
+          <button type="button" class="action-btn study-variant-run" data-variant="closed" title="Run this variant">▶ Run</button>
+          <button type="button" class="icon-btn study-variant-del" data-variant="closed" title="Delete variant" aria-label="Delete variant closed">✕</button>
+        </div>
+      </div>
+      
+      <div class="var-card">
+        <div class="var-card-main">
+          <div class="var-card-head">
+            <code class="var-name">retention_broken</code>
+            <span class="var-base">based on the baseline</span>
+          </div>
+          
+          <div class="var-overrides">
+            <span class="var-nochange">no overrides — identical to the baseline</span>
+          </div>
+        </div>
+        <div class="var-card-actions">
+          <button type="button" class="action-btn study-variant-run" data-variant="retention_broken" title="Run this variant">▶ Run</button>
+          <button type="button" class="icon-btn study-variant-del" data-variant="retention_broken" title="Delete variant" aria-label="Delete variant retention_broken">✕</button>
+        </div>
+      </div>
+      
+      <div class="var-card">
+        <div class="var-card-main">
+          <div class="var-card-head">
+            <code class="var-name">synthesis_broken</code>
+            <span class="var-base">based on the baseline</span>
+          </div>
+          
+          <div class="var-overrides">
+            <span class="var-nochange">no overrides — identical to the baseline</span>
+          </div>
+        </div>
+        <div class="var-card-actions">
+          <button type="button" class="action-btn study-variant-run" data-variant="synthesis_broken" title="Run this variant">▶ Run</button>
+          <button type="button" class="icon-btn study-variant-del" data-variant="synthesis_broken" title="Delete variant" aria-label="Delete variant synthesis_broken">✕</button>
+        </div>
+      </div>
+      
+      <div class="var-card">
+        <div class="var-card-main">
+          <div class="var-card-head">
+            <code class="var-name">sham</code>
+            <span class="var-base">based on the baseline</span>
+          </div>
+          
+          <div class="var-overrides">
+            <span class="var-nochange">no overrides — identical to the baseline</span>
+          </div>
+        </div>
+        <div class="var-card-actions">
+          <button type="button" class="action-btn study-variant-run" data-variant="sham" title="Run this variant">▶ Run</button>
+          <button type="button" class="icon-btn study-variant-del" data-variant="sham" title="Delete variant" aria-label="Delete variant sham">✕</button>
+        </div>
+      </div>
+      
+    </div>
     
     
     <form class="study-variant-add-form msub-addcard" onsubmit="return _submitStudyVariantAdd(this)">
@@ -956,7 +1220,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
           <span class="msub-lbl">Runs via variant</span>
           <select name="variant" class="msub-input">
             <option value="">— none (documented only) —</option>
-            
+            <option value="closed">closed</option><option value="retention_broken">retention_broken</option><option value="synthesis_broken">synthesis_broken</option><option value="sham">sham</option>
           </select>
           <span class="msub-hint">a variant makes it runnable</span>
         </label>
@@ -1108,6 +1372,44 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 
   
   
+  
+  <div class="overview-section expectations-band" id="expectations-band">
+    <h3 class="section-title">Expectations
+      <span class="muted" style="font-size:0.85em;font-weight:normal">— from literature, mapped to the model observable that measures each</span>
+    </h3>
+    <ul class="literature-anchor-list" style="list-style:none;padding-left:0">
+    
+      
+      <li class="literature-anchor-card expectation-item">
+        <div class="anchor-expectation" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span>Operational closure — components and boundary mutually regenerate; breaking a constitutive link degrades the whole.</span>
+          
+        </div>
+        <div class="anchor-observable">
+          <em>Model observable:</em> <code>synthesis_advantage_closed_over_retention_broken, retention_advantage_closed_over_synthesis_broken, boundary_persistence</code>
+        </div>
+        
+        <div class="anchor-source"><em>Source:</em> Constraints vs transformations in closure (doi 10.1016/j.jtbi.2015.02.029)</div>
+        
+      </li>
+    
+      
+      <li class="literature-anchor-card expectation-item">
+        <div class="anchor-expectation" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span>A driven chemical system does positive work and dissipates continuously.</span>
+          
+        </div>
+        <div class="anchor-observable">
+          <em>Model observable:</em> <code>input_work, dissipation</code>
+        </div>
+        
+        <div class="anchor-source"><em>Source:</em> Nonideal chemical potentials and external work (doi 10.1063/5.0231520)</div>
+        
+      </li>
+    
+    </ul>
+  </div>
+  
 
   
   
@@ -1137,11 +1439,508 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   
   
   
-  <ul class="tests-list" id="tests-list" style="margin-top: 12px;">
-    <li class="placeholder">No <code>expected_behavior:</code> entries declared in study.yaml yet.
-      Add some to see them appear here as test rows. Click "Run tests" to discover and
-      execute additional <code>studies/&lt;slug&gt;/tests/test_*.py</code> files alongside
-      the auto-generated assertions.</li>
+  <ul class="expected-behavior-list" id="tests-list" style="list-style:none; padding-left:0; margin-top: 12px;">
+    
+    
+    
+    
+    
+    
+    
+    
+    <li class="expected-behavior-item" id="bt-closed-does-work"
+        data-test-kind="behavioral"
+        
+        data-pytest-node="closed-does-work"
+        data-classification="primary"
+        data-result="PASS"
+        style="margin: 0 0 10px 0; padding: 10px 12px; border-left: 4px solid #10b981; background: #f8fafc; border-radius: 4px;">
+      
+        
+      <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
+        <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #d1fae5; color: #065f46">✓ PASS</span>
+        <span class="classification-pill classification-primary">primary</span>
+        <strong style="font-size: 0.9em;">closed-does-work</strong>
+        
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="closed-does-work" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+      </div>
+      <div style="margin-top: 6px; font-size: 0.95em;"></div>
+      
+      <div style="margin-top:6px;font-size:0.85em;padding:6px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:3px">
+        <strong>Latest result:</strong>
+        
+        
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 3927.38</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: snapshot_window/min_gt</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: min=3927 &gt; 0.0</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">axis: {&#39;id&#39;: &#39;closed-does-work&#39;, &#39;label&#39;: &#39;closed-does-work&#39;, &#39;verdict&#39;: &#39;within_tol&#39;, &#39;value&#39;: 3927.38, &#39;meter&#39;: 1.0, &#39;detail&#39;: None, &#39;expected&#39;: {&#39;kind&#39;: &#39;value&#39;, &#39;value&#39;: 0.0, &#39;low&#39;: None, &#39;high&#39;: None, &#39;op&#39;: &#39;&gt;&#39;, &#39;tol&#39;: 0.05, &#39;statement&#39;: None, &#39;units&#39;: None}, &#39;margin&#39;: 3927.38, &#39;severity&#39;: &#39;hard&#39;, &#39;units&#39;: None, &#39;knob&#39;: None, &#39;citation&#39;: &#39;physics&#39;}</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: no_authored</code>
+          
+        
+      </div>
+      
+      
+      <details style="margin-top: 6px; font-size: 0.82em;">
+        <summary class="muted" style="cursor: pointer;">Assertion</summary>
+        
+        <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"kind": "snapshot_window", "path": "input_work"}
+pass_if: {"op": "min_gt", "provenance": {"kind": "theory", "note": "A driven system held from equilibrium does strictly positive work."}, "value": 0.0}
+cites:   ["physics"]</pre>
+      </details>
+      
+      
+      
+      
+      <details class="study-bt-grading" data-test-name="closed-does-work" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="closed-does-work"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
+    </li>
+    
+    
+    
+    
+    
+    
+    
+    
+    <li class="expected-behavior-item" id="bt-dissipation-nonneg"
+        data-test-kind="behavioral"
+        
+        data-pytest-node="dissipation-nonneg"
+        data-classification="primary"
+        data-result="PASS"
+        style="margin: 0 0 10px 0; padding: 10px 12px; border-left: 4px solid #10b981; background: #f8fafc; border-radius: 4px;">
+      
+        
+      <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
+        <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #d1fae5; color: #065f46">✓ PASS</span>
+        <span class="classification-pill classification-primary">primary</span>
+        <strong style="font-size: 0.9em;">dissipation-nonneg</strong>
+        
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="dissipation-nonneg" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+      </div>
+      <div style="margin-top: 6px; font-size: 0.95em;"></div>
+      
+      <div style="margin-top:6px;font-size:0.85em;padding:6px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:3px">
+        <strong>Latest result:</strong>
+        
+        
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 0.146158</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: snapshot_window/min_ge</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: min=0.1462 &gt;= -1e-09</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">axis: {&#39;id&#39;: &#39;dissipation-nonneg&#39;, &#39;label&#39;: &#39;dissipation-nonneg&#39;, &#39;verdict&#39;: &#39;within_tol&#39;, &#39;value&#39;: 0.146158, &#39;meter&#39;: 1.0, &#39;detail&#39;: None, &#39;expected&#39;: {&#39;kind&#39;: &#39;value&#39;, &#39;value&#39;: &#39;-1e-09&#39;, &#39;low&#39;: None, &#39;high&#39;: None, &#39;op&#39;: &#39;&gt;=&#39;, &#39;tol&#39;: 0.05, &#39;statement&#39;: None, &#39;units&#39;: None}, &#39;margin&#39;: 0.146158001, &#39;severity&#39;: &#39;hard&#39;, &#39;units&#39;: None, &#39;knob&#39;: None, &#39;citation&#39;: &#39;physics&#39;}</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: no_authored</code>
+          
+        
+      </div>
+      
+      
+      <details style="margin-top: 6px; font-size: 0.82em;">
+        <summary class="muted" style="cursor: pointer;">Assertion</summary>
+        
+        <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"kind": "snapshot_window", "path": "dissipation"}
+pass_if: {"op": "min_ge", "provenance": {"kind": "theory", "note": "Entropy production is non-negative; allow machine-epsilon slack only."}, "value": -1e-09}
+cites:   ["physics"]</pre>
+      </details>
+      
+      
+      
+      
+      <details class="study-bt-grading" data-test-name="dissipation-nonneg" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="dissipation-nonneg"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
+    </li>
+    
+    
+    
+    
+    
+    
+    
+    
+    <li class="expected-behavior-item" id="bt-synthesis-requires-retention"
+        data-test-kind="behavioral"
+        
+        data-pytest-node="synthesis-requires-retention"
+        data-classification="primary"
+        data-result="PASS"
+        style="margin: 0 0 10px 0; padding: 10px 12px; border-left: 4px solid #10b981; background: #f8fafc; border-radius: 4px;">
+      
+        
+      <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
+        <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #d1fae5; color: #065f46">✓ PASS</span>
+        <span class="classification-pill classification-primary">primary</span>
+        <strong style="font-size: 0.9em;">synthesis-requires-retention</strong>
+        
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="synthesis-requires-retention" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+      </div>
+      <div style="margin-top: 6px; font-size: 0.95em;"></div>
+      
+      <div style="margin-top:6px;font-size:0.85em;padding:6px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:3px">
+        <strong>Latest result:</strong>
+        
+        
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 0.0101519</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: snapshot_window/min_gt</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: min=0.01015 &gt; 0.002</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">axis: {&#39;id&#39;: &#39;synthesis-requires-retention&#39;, &#39;label&#39;: &#39;synthesis-requires-retention&#39;, &#39;verdict&#39;: &#39;within_tol&#39;, &#39;value&#39;: 0.0101519, &#39;meter&#39;: 1.0, &#39;detail&#39;: None, &#39;expected&#39;: {&#39;kind&#39;: &#39;value&#39;, &#39;value&#39;: 0.002, &#39;low&#39;: None, &#39;high&#39;: None, &#39;op&#39;: &#39;&gt;&#39;, &#39;tol&#39;: 0.05, &#39;statement&#39;: None, &#39;units&#39;: None}, &#39;margin&#39;: 0.0081519, &#39;severity&#39;: &#39;hard&#39;, &#39;units&#39;: None, &#39;knob&#39;: None, &#39;citation&#39;: &#39;closure&#39;}</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: no_authored</code>
+          
+        
+      </div>
+      
+      
+      <details style="margin-top: 6px; font-size: 0.82em;">
+        <summary class="muted" style="cursor: pointer;">Assertion</summary>
+        
+        <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"kind": "snapshot_window", "path": "synthesis_advantage_closed_over_retention_broken"}
+pass_if: {"op": "min_gt", "provenance": {"kind": "calibration", "note": "SPIKE (240-step probe, 3 seeds) measured closed\u2212retention_broken synthesis advantage \u2248 +0.0066, rock-steady; threshold 0.002 captures the positive dependency with margin."}, "value": 0.002}
+cites:   ["closure"]</pre>
+      </details>
+      
+      
+      
+      
+      <details class="study-bt-grading" data-test-name="synthesis-requires-retention" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="synthesis-requires-retention"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
+    </li>
+    
+    
+    
+    
+    
+    
+    
+    
+    <li class="expected-behavior-item" id="bt-retention-requires-synthesis"
+        data-test-kind="behavioral"
+        
+        data-pytest-node="retention-requires-synthesis"
+        data-classification="primary"
+        data-result="PASS"
+        style="margin: 0 0 10px 0; padding: 10px 12px; border-left: 4px solid #10b981; background: #f8fafc; border-radius: 4px;">
+      
+        
+      <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
+        <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #d1fae5; color: #065f46">✓ PASS</span>
+        <span class="classification-pill classification-primary">primary</span>
+        <strong style="font-size: 0.9em;">retention-requires-synthesis</strong>
+        
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="retention-requires-synthesis" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+      </div>
+      <div style="margin-top: 6px; font-size: 0.95em;"></div>
+      
+      <div style="margin-top:6px;font-size:0.85em;padding:6px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:3px">
+        <strong>Latest result:</strong>
+        
+        
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 186.018</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: snapshot_window/min_gt</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: min=186 &gt; 20.0</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">axis: {&#39;id&#39;: &#39;retention-requires-synthesis&#39;, &#39;label&#39;: &#39;retention-requires-synthesis&#39;, &#39;verdict&#39;: &#39;within_tol&#39;, &#39;value&#39;: 186.018, &#39;meter&#39;: 1.0, &#39;detail&#39;: None, &#39;expected&#39;: {&#39;kind&#39;: &#39;value&#39;, &#39;value&#39;: 20.0, &#39;low&#39;: None, &#39;high&#39;: None, &#39;op&#39;: &#39;&gt;&#39;, &#39;tol&#39;: 0.05, &#39;statement&#39;: None, &#39;units&#39;: None}, &#39;margin&#39;: 166.018, &#39;severity&#39;: &#39;hard&#39;, &#39;units&#39;: None, &#39;knob&#39;: None, &#39;citation&#39;: &#39;closure&#39;}</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: no_authored</code>
+          
+        
+      </div>
+      
+      
+      <details style="margin-top: 6px; font-size: 0.82em;">
+        <summary class="muted" style="cursor: pointer;">Assertion</summary>
+        
+        <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"kind": "snapshot_window", "path": "retention_advantage_closed_over_synthesis_broken"}
+pass_if: {"op": "min_gt", "provenance": {"kind": "calibration", "note": "SPIKE measured closed\u2212synthesis_broken retained-catalyst advantage \u2248 +220 (\u00b10 across seeds); synthesis_broken retains none. Threshold 20 captures the robust collapse with wide margin."}, "value": 20.0}
+cites:   ["closure"]</pre>
+      </details>
+      
+      
+      
+      
+      <details class="study-bt-grading" data-test-name="retention-requires-synthesis" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="retention-requires-synthesis"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
+    </li>
+    
+    
+    
+    
+    
+    
+    
+    
+    <li class="expected-behavior-item" id="bt-closed-loop-persists"
+        data-test-kind="behavioral"
+        
+        data-pytest-node="closed-loop-persists"
+        data-classification="supporting"
+        data-result="PASS"
+        style="margin: 0 0 10px 0; padding: 10px 12px; border-left: 4px solid #3b82f6; background: #f8fafc; border-radius: 4px;">
+      
+        
+      <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
+        <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #d1fae5; color: #065f46">✓ PASS</span>
+        <span class="classification-pill classification-supporting">supporting</span>
+        <strong style="font-size: 0.9em;">closed-loop-persists</strong>
+        
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="closed-loop-persists" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+      </div>
+      <div style="margin-top: 6px; font-size: 0.95em;"></div>
+      
+      <div style="margin-top:6px;font-size:0.85em;padding:6px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:3px">
+        <strong>Latest result:</strong>
+        
+        
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">measured_value: 1.0</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">evaluated_by: code</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">operator: snapshot_window/min_ge</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">detail: min=1 &gt;= 1.0</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">axis: {&#39;id&#39;: &#39;closed-loop-persists&#39;, &#39;label&#39;: &#39;closed-loop-persists&#39;, &#39;verdict&#39;: &#39;within_tol&#39;, &#39;value&#39;: 1.0, &#39;meter&#39;: 0.5, &#39;detail&#39;: None, &#39;expected&#39;: {&#39;kind&#39;: &#39;value&#39;, &#39;value&#39;: 1.0, &#39;low&#39;: None, &#39;high&#39;: None, &#39;op&#39;: &#39;&gt;=&#39;, &#39;tol&#39;: 0.05, &#39;statement&#39;: None, &#39;units&#39;: None}, &#39;margin&#39;: 0.0, &#39;severity&#39;: &#39;hard&#39;, &#39;units&#39;: None, &#39;knob&#39;: None, &#39;citation&#39;: &#39;vesicles&#39;}</code>
+          
+          <code style="font-family:ui-monospace,monospace;color:#475569;margin-right:8px">reconcile: no_authored</code>
+          
+        
+      </div>
+      
+      
+      <details style="margin-top: 6px; font-size: 0.82em;">
+        <summary class="muted" style="cursor: pointer;">Assertion</summary>
+        
+        <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"kind": "snapshot_window", "path": "boundary_persistence"}
+pass_if: {"op": "min_ge", "provenance": {"kind": "theory", "note": "Operational closure is demonstrated only if the intact loop maintains a boundary that each single-link break fails to maintain."}, "value": 1.0}
+cites:   ["vesicles"]</pre>
+      </details>
+      
+      
+      
+      
+      <details class="study-bt-grading" data-test-name="closed-loop-persists" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="closed-loop-persists"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
+    </li>
+    
   </ul>
   
 
@@ -1224,7 +2023,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
         
       </span>
       
-      <span class="status-step  gate-status-not-assessed">
+      <span class="status-step set gate-status-passed">
         <span class="dot"></span>5 · Decision
         
         
@@ -1319,19 +2118,59 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
         evaluator's result from the behavior-test outcomes — the evaluation the
         conclusion rests on.</p>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span class="gate-status-not_started" style="padding:2px 12px;border-radius:9999px;font-weight:700;font-size:0.85em">not_started</span>
+        <span class="gate-status-passed" style="padding:2px 12px;border-radius:9999px;font-weight:700;font-size:0.85em">passed</span>
         <span class="muted small">evaluated by code</span>
-        <span class="muted small">0/0 passed</span>
+        <span class="muted small">5/5 passed</span>
       </div>
       
     </div>
     
 
     
+    
+    
+
+    
+    
+    
 
   </div>
 
   
+  
+  <div class="overview-section"><h2 class="overview-label">Plan &amp; assumptions</h2>
+
+    
+    <div class="overview-section">
+      <h3 class="overview-label">Pipeline gate</h3>
+      <p class="muted" style="margin: 0 0 8px 0;font-size:0.88em">
+        Each study is a model-building gate: it answers <em>"Can we safely build the next layer?"</em>
+      </p>
+      
+      <div style="margin-bottom:6px"><strong>Prerequisites:</strong>
+        <code>{&#39;study&#39;: &#39;s3-driving&#39;, &#39;condition&#39;: &#39;tests-passed&#39;, &#39;relation&#39;: &#39;builds-on&#39;, &#39;outputs_used&#39;: [&#39;driven-production-composite&#39;, &#39;boundary-geometry-detector&#39;]}</code>
+      </div>
+      
+      
+      <div style="margin-bottom:6px"><strong>Enables:</strong>
+        <code>s5-individuality</code>
+      </div>
+      
+      
+      <div><strong>Proceed when:</strong> <span class="muted">The closed loop persists (bounded droplet over the window) while each
+single-link break erodes it, and both directional dependencies are positive
+over ≥3 matched seeds (breaking retention reduces synthesis; breaking
+synthesis reduces retained catalyst); otherwise report an honest OPEN negative.
+</span></div>
+      
+    </div>
+    
+
+    
+
+    
+
+  </div>
   
 
   
@@ -1339,22 +2178,29 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 
     
     
-    <p class="muted" style="margin:0 0 10px 0;font-size:0.85em">
-      Synthesised read-only from canonical fields — edit <code>findings</code>,
-      <code>limitations</code>, and <code>discovery_implications</code> to change
-      this (and the generated report) together.
-    </p>
-    <div class="conclusions-grid conclusions-synthesis">
-      <div class="conclusion-field">
-        <h3>Claims <span class="muted small">(from findings)</span></h3>
-        <p class="muted">No findings recorded yet.</p>
+    
+    
+    <div class="decide-section">
+      <h3 class="overview-label">Latest run outcomes</h3>
+      <div style="font-size:0.88em;color:#64748b;margin-bottom:8px">
+        baseline · seed ? ·
+        ?s simulated ·
+        ? history rows ·
+        started 1798843146.259163
       </div>
-      <div class="conclusion-field">
-        <h3>Evidence <span class="muted small">(from findings)</span></h3>
-        
-        <p class="muted">No evidence recorded on findings yet.</p>
-      </div>
+      
+      
+      
+      <p class="muted" style="margin:0;font-size:0.9em">
+        <strong>5</strong> test outcomes
+        — <span style="color:#065f46;font-weight:600">5 PASS</span> ·
+        <span style="color:#991b1b;font-weight:600">0 FAIL</span>.
+        Per-test outcomes (measured value · evaluator · band) are canonical on the
+        <a onclick="_setStudyTab('audit')" style="cursor:pointer;color:#3b82f6;text-decoration:underline">Tests (in Audit) →</a>.
+      </p>
+      
     </div>
+    
     
 
   </div>
@@ -1362,6 +2208,20 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
   
   <div class="overview-section" id="study-findings-authoring">
     <h2 class="overview-label">Record a finding</h2>
+    
+    <ul class="synthesis-list" style="margin:0 0 12px">
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        <button type="button" class="action-btn study-finding-del" data-id="s4-closure-is-reciprocal" title="Delete finding" style="font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+        <span>Selective retention and molecular synthesis maintain each other — the maintenance loop is operationally closed, and breaking either link reduces regeneration of the other. <span class="muted small">(novel)</span></span>
+      </li>
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        <button type="button" class="action-btn study-finding-del" data-id="s4-work-must-be-coupled" title="Delete finding" style="font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+        <span>Chemical work alone does not close the loop — it is the coupling that maintains. <span class="muted small">(novel)</span></span>
+      </li>
+      
+    </ul>
     
     <form class="study-finding-add-form" onsubmit="return _submitStudyFindingAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
       <textarea name="statement" required rows="2" placeholder="What did this study show? (one sentence)"
@@ -1392,24 +2252,13 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     
 
     
+    
+    
+    
 
   </div>
 
   
-  
-  <details class="overview-section"><summary class="overview-label">Limitations &amp; provenance</summary>
-
-    
-    
-    
-    <div class="conclusions-grid conclusions-synthesis">
-      <div class="conclusion-field">
-        <h3>Next steps <span class="muted small">(from discovery implications)</span></h3>
-        <p class="muted">No follow-up proposals recorded yet.</p>
-      </div>
-    </div>
-
-  </details>
   
 
 </section>
@@ -1428,7 +2277,7 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-autopoiesis", basePath: "/viva-autopoiesis/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-autopoiesis/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-autopoiesis", "repo_url": "https://github.com/vivarium-collective/viva-autopoiesis", "commit": "45f2ad51c1c54300865ef94d83e376ced0f6fe7a", "commit_url": "https://github.com/vivarium-collective/viva-autopoiesis/commit/45f2ad51c1c54300865ef94d83e376ced0f6fe7a", "branch": "main", "lockfile": "uv.lock@8c52aa9ba928", "generated_at": "2027-01-01 22:27 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-autopoiesis", basePath: "/viva-autopoiesis/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-autopoiesis/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-autopoiesis", "repo_url": "https://github.com/vivarium-collective/viva-autopoiesis", "commit": "4be4e78b926972fc3ee85358ca9728456aeb5154", "commit_url": "https://github.com/vivarium-collective/viva-autopoiesis/commit/4be4e78b926972fc3ee85358ca9728456aeb5154", "branch": "main", "lockfile": "uv.lock@8c52aa9ba928", "generated_at": "2027-01-01 23:19 UTC"} };</script>
 <script src="/viva-autopoiesis/workbench/assets/data-source.js"></script>
 <script src="/viva-autopoiesis/workbench/assets/backend-features.js"></script>
 <script src="/viva-autopoiesis/workbench/assets/rerun-link.js"></script>
