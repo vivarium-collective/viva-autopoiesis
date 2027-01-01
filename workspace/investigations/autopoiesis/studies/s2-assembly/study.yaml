@@ -10,14 +10,78 @@ hypothesis: Orientation stabilizes hollow structures.
 objective: Compare random mixtures with orientation disabled at matched composition.
   Score enclosed solvent area and tracer residence across grid refinements.
 baseline:
-- name: passive_reference
-  composite: viva_autopoiesis.equilibrium.passive_reference
+- name: pair11_64
+  composite: viva_autopoiesis.assembly.initial
   params:
-    amplitude: 0.5
-    mobility: 0.2
+    seed: 11
+    n: 64
+    steps: 60
+- name: pair11_96
+  composite: viva_autopoiesis.assembly.initial
+  params:
+    seed: 11
+    n: 96
+    steps: 60
+- name: pair23_64
+  composite: viva_autopoiesis.assembly.initial
+  params:
+    seed: 23
+    n: 64
+    steps: 60
+- name: pair23_96
+  composite: viva_autopoiesis.assembly.initial
+  params:
+    seed: 23
+    n: 96
+    steps: 60
+- name: pair37_64
+  composite: viva_autopoiesis.assembly.initial
+  params:
+    seed: 37
+    n: 64
+    steps: 60
+- name: pair37_96
+  composite: viva_autopoiesis.assembly.initial
+  params:
+    seed: 37
+    n: 96
+    steps: 60
 embed_visualizations:
 - name: s2-assembly-reference
   kind: html
   view: decision
   path: reference.html
-  description: Passive null only. Target chemistry pending.
+  description: Paired assembly trajectories
+behavior_tests:
+- name: drift
+  gate_class: regression
+  measure:
+    kind: snapshot_window
+    path: drift
+  pass_if:
+    op: max_lt
+    value: 1.0e-10
+- name: rise
+  gate_class: regression
+  measure:
+    kind: snapshot_window
+    path: rise
+  pass_if:
+    op: max_lt
+    value: 1.0e-09
+- name: area_gain
+  gate_class: regression
+  measure:
+    kind: snapshot_window
+    path: area_gain
+  pass_if:
+    op: min_ge
+    value: 0.05
+- name: retention_gain
+  gate_class: regression
+  measure:
+    kind: snapshot_window
+    path: retention_gain
+  pass_if:
+    op: min_ge
+    value: 0.1

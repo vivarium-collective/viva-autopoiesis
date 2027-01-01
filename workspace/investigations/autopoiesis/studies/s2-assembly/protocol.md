@@ -1,0 +1,8 @@
+# S2 | exploratory mechanism screen
+A new mesoscale model, not the calibrated chemistry of a bilayer. Signed composition u (positive amphiphile excess, negative solvent excess) is conserved on a periodic square L=48. Start from mean 0.16 plus seeded smooth disorder (same Fourier modes per pair and grid). No seed compartment.
+
+Reduced free-energy density is 0.3u² + u⁴/4 + |grad u|²/2 + (lap u)²/2 + |p|²/2 - b p·grad u. Fast polarization p=b grad u minimizes it locally. Compare b²=3 vs 0. This changes effective gradient stiffness from +1 to -2. It tests finite-wavelength selection, not independent orientational dynamics. Conserved gradient descent, semi-implicit Fourier step 0.1, record every unit until 60.
+
+At each frame, label four-connected solvent (u<0) excluding periodic winding clusters, area below 3 or above 80. Require a core below -0.15. Persistence proxy is area fraction of sites in qualifying regions throughout t=50..60. On that mask at t=60 release a uniform tracer. Measure fraction inside after 3 time units with frozen diffusivity exp(-6 max(u,0)) versus constant 1 on the same geometry. Missing masks score zero. Compare this retention advantage across paired conditions. This is a permeability assumption, not independent evidence of a membrane.
+
+Grade each pair on mean drift and positive energy increments across saved frames, persistent area gain ≥0.05 and retention advantage gain ≥0.10. Endpoint metrics recorded at endpoint only by repeating each final scalar as a constant summary. Require all six pairs. Report any disagreement across resolutions and seeds. No survival or individuality inference.
