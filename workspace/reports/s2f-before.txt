@@ -1,0 +1,13 @@
+closure: OPEN  (unaddressed criteria 0, open gaps 0, open challenges 0, frontier 51)  — no hypothesis or acceptance criterion (no testable claim was formed)
+states: ✓ workflow complete · ✓ evidence sufficient · ✓ model adequate · ✗ scientifically resolved · ✗ discovery active
+next: [test] open_question on claim:s2f-isolation  — Isolation
+suggested studies: 6 (0 ready, 6 awaiting expert input) — run `discover suggest`
+top frontier:
+   45  [    revise] validation_finding     claim:s1-equilibrium/s1-relaxation
+   45  [    revise] validation_finding     claim:s2-assembly/s2-pockets
+   45  [    revise] validation_finding     claim:s2b-vesicles/seeded-only
+   45  [    revise] validation_finding     claim:s2c-polar/no-lumen
+   45  [    revise] validation_finding     claim:s2d-particles/extended-networks
+   45  [    revise] validation_finding     claim:s2e-phase/transient
+   45  [    revise] validation_finding     investigation
+   45  [    revise] validation_finding     s1-equilibrium
