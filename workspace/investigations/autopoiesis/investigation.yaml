@@ -13,9 +13,33 @@ studies:
 - s5-individuality
 - s6-disintegration
 - s7-adaptation
-model_versions: []
+model_versions:
+- id: mv:6f5e14907f5e48c4
+  composite: viva_autopoiesis.equilibrium.passive_reference
+  params:
+    amplitude: 0.5
+    mobility: 0.2
+  parent_ids: []
+  origin:
+    kind: authored
+  bound_to:
+  - study: s1-equilibrium
+    arm: passive_reference
+  - study: s2-assembly
+    arm: passive_reference
+  - study: s3-driving
+    arm: passive_reference
+  - study: s4-closure
+    arm: passive_reference
+  - study: s5-individuality
+    arm: passive_reference
+  - study: s6-disintegration
+    arm: passive_reference
+  - study: s7-adaptation
+    arm: passive_reference
+  resolves: true
 cycle_state:
-  generated_at: '2027-01-01T14:44:41+00:00'
+  generated_at: '2027-01-01T14:46:47+00:00'
   closed: false
   frontier_size: 15
   next_action:
@@ -139,11 +163,13 @@ cycle_state:
       state: unstamped
       basis: db0cc0d0
     any_expired: false
-  model_versions: []
+  model_versions:
+  - mv:6f5e14907f5e48c4
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
     by_study: {}
-    model_versions: []
+    model_versions:
+    - mv:6f5e14907f5e48c4
     proposals:
       open: []
       applied: []
@@ -152,4 +178,4 @@ cycle_state:
       grader: 3-freshness
       resolver: '1'
     inputs_hash: 4f53cda18c2baa0c
-    computed_at: '2027-01-01T14:44:41.845714+00:00'
+    computed_at: '2027-01-01T14:46:47.070087+00:00'

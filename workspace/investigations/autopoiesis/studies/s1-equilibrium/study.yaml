@@ -9,3 +9,15 @@ question: Does passive transport respect the free energy balance?
 hypothesis: A sealed ideal mixture conserves mass and dissipates free energy.
 objective: Compare a sinusoidal profile with uniform and immobile controls. Require
   relative mass drift and upward energy steps below 1e-12.
+baseline:
+- name: passive_reference
+  composite: viva_autopoiesis.equilibrium.passive_reference
+  params:
+    amplitude: 0.5
+    mobility: 0.2
+embed_visualizations:
+- name: s1-equilibrium-reference
+  kind: html
+  view: decision
+  path: reference.html
+  description: Passive null only. Target chemistry pending.

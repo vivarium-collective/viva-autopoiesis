@@ -10,3 +10,15 @@ hypothesis: Survival depends on the duration of resource withdrawal.
 objective: Pair depletion pulses with sham histories. Measure time to persistent loss
   of enclosure and renewal after restoration. Censor survivors and distinguish new
   individuals.
+baseline:
+- name: passive_reference
+  composite: viva_autopoiesis.equilibrium.passive_reference
+  params:
+    amplitude: 0.5
+    mobility: 0.2
+embed_visualizations:
+- name: s6-disintegration-reference
+  kind: html
+  view: decision
+  path: reference.html
+  description: Passive null only. Target chemistry pending.

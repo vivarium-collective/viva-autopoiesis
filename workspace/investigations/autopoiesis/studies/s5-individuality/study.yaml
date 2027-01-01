@@ -9,3 +9,15 @@ question: Can a spatial individual arise without a seed?
 hypothesis: Unseeded mixtures produce persistent enclosed regions with local renewal.
 objective: Compare randomized fields to seeded and passive controls. Track enclosure,
   retention and replacement along each lineage with a read-only detector.
+baseline:
+- name: passive_reference
+  composite: viva_autopoiesis.equilibrium.passive_reference
+  params:
+    amplitude: 0.5
+    mobility: 0.2
+embed_visualizations:
+- name: s5-individuality-reference
+  kind: html
+  view: decision
+  path: reference.html
+  description: Passive null only. Target chemistry pending.

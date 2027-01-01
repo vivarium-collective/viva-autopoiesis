@@ -27,12 +27,9 @@ class Diffusion(Process):
 def benchmark():
     core = allocate_core()
     core.register_link('PassiveDiffusion', Diffusion)
-    wires = {k:[k] for k in KEYS}
     for case, amplitude, mobility in [('wave', .5, .2), ('uniform', 0., .2), ('immobile', .5, 0.)]:
         wave = [math.sin(2*math.pi*i/N) for i in range(N)]
-        state = {k:1 + amplitude*w for k,w in zip(KEYS,wave)}
-        state['diffusion'] = {'_type':'process','address':'local:PassiveDiffusion',
-                              'config':{'mobility':mobility},'inputs':wires,'outputs':wires}
+        state = passive_reference(amplitude,mobility)
         sim = Composite({'state':state}, core=core)
         prev = math.inf
         for t in range(101):
@@ -48,6 +45,14 @@ def benchmark():
                 sim.run(1)
 
 
+def passive_reference(amplitude=0.5, mobility=0.2):
+    """Initial state for the shared no-reaction reference. Register PassiveDiffusion first."""
+    wires = {k:[k] for k in KEYS}
+    return {**{k:1 + amplitude*math.sin(2*math.pi*i/N) for i,k in enumerate(KEYS)},
+            'diffusion': {'_type':'process','address':'local:PassiveDiffusion',
+                          'config':{'mobility':mobility},'inputs':wires,'outputs':wires}}
+
+
 if __name__ == '__main__':
     rows = list(benchmark())
     with Path('workspace/reports/s1-check.csv').open('w') as out:
@@ -55,3 +60,5 @@ if __name__ == '__main__':
         writer.writerow(['case','step','mass','free_energy','max_error',*KEYS])
         writer.writerows(rows)
     print('Validated', len(rows), 'states')
+
+

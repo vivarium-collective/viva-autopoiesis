@@ -9,3 +9,15 @@ question: Does chemical work sustain turnover?
 hypothesis: Withdrawing driving reduces replacement flux.
 objective: Switch off reservoir affinity versus sham. Track input work, dissipation
   and labeled replacement over equal windows.
+baseline:
+- name: passive_reference
+  composite: viva_autopoiesis.equilibrium.passive_reference
+  params:
+    amplitude: 0.5
+    mobility: 0.2
+embed_visualizations:
+- name: s3-driving-reference
+  kind: html
+  view: decision
+  path: reference.html
+  description: Passive null only. Target chemistry pending.

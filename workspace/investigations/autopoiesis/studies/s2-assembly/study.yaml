@@ -9,3 +9,15 @@ question: Does amphiphile organization generate an enclosed solvent region?
 hypothesis: Orientation stabilizes hollow structures.
 objective: Compare random mixtures with orientation disabled at matched composition.
   Score enclosed solvent area and tracer residence across grid refinements.
+baseline:
+- name: passive_reference
+  composite: viva_autopoiesis.equilibrium.passive_reference
+  params:
+    amplitude: 0.5
+    mobility: 0.2
+embed_visualizations:
+- name: s2-assembly-reference
+  kind: html
+  view: decision
+  path: reference.html
+  description: Passive null only. Target chemistry pending.
