@@ -19,10 +19,10 @@ def init(start,seed):
     m+=total-m.mean()
     return np.stack((m,rng.uniform(0,np.pi,m.shape)))
 
-def rhs(m,t,on,measure=False):
+def rhs(m,t,on,measure=False,anisotropy=.8):
     # Angular modulation of the gradient penalty. Axis parallel to gradient
     # has lower cost. Positive coefficients keep the energy bounded.
-    chi,K,B,J=3.6,1.7,.8*on,.02*on
+    chi,K,B,J=3.6,1.7,anisotropy*on,.02*on
     c,s=np.cos(2*t),np.sin(2*t)
     C,S=neighbors(m*c),neighbors(m*s)
     coupling=c*C+s*S
