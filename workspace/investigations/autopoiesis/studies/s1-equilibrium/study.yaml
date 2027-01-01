@@ -6,10 +6,8 @@ status: planned
 phase: Design
 kind: confirmatory
 question: Does passive transport respect the free energy balance?
-hypothesis: A periodic binary mixture dissipates its shared free energy while conserving
-  A+B under passive diffusion and reversible isomerization.
-objective: Verify the discrete ideal mode, stationary nulls, and relaxation of a nonideal
-  reactive mixture. Require every case to pass.
+hypothesis: A periodic binary mixture dissipates its shared free energy while conserving A+B under passive diffusion and reversible isomerization.
+objective: Verify the discrete ideal mode, stationary nulls, and relaxation of a nonideal reactive mixture. Require every case to pass.
 baseline:
 - name: reactive
   composite: viva_autopoiesis.domain.initial
@@ -123,3 +121,716 @@ readouts:
 - name: endpoint_ratio
   path: endpoint_ratio
   units: reduced
+runs:
+- name: reactive
+  store_path: stores/reactive.db
+  sim_name: reactive
+  model_commit: 05e00818fdcd73c5d59c5c0a2c9cb2a32b0a12c7
+  computed_outcomes:
+    mass_error:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-12
+      axis:
+        id: mass_error
+        label: mass_error
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-12
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    energy_rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-12
+      axis:
+        id: energy_rise
+        label: energy_rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-12
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    minimum:
+      result: PASS
+      measured_value: 0.18
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.18 > 0.0
+      axis:
+        id: minimum
+        label: minimum
+        verdict: within_tol
+        value: 0.18
+        meter: 0.59
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.18
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    dissipation:
+      result: PASS
+      measured_value: 4.16696e-06
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=4.167e-06 >= -1e-12
+      axis:
+        id: dissipation
+        label: dissipation
+        verdict: within_tol
+        value: 4.16696e-06
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-12
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 4.166961e-06
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    reference_error:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-11
+      axis:
+        id: reference_error
+        label: reference_error
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-11
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    endpoint_ratio:
+      result: PASS
+      measured_value: 5.47217e-07
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=5.472e-07 <= 0.85
+      axis:
+        id: endpoint_ratio
+        label: endpoint_ratio
+        verdict: within_tol
+        value: 5.47217e-07
+        meter: 0.999999678107647
+        detail:
+        expected:
+          kind: value
+          value: 0.85
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.8499994527829999
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T14:50:17.733532+00:00'
+      inputs_hash: 90e01109fe225f91
+      store: resolved
+- name: ideal
+  store_path: stores/ideal.db
+  sim_name: ideal
+  model_commit: 05e00818fdcd73c5d59c5c0a2c9cb2a32b0a12c7
+  computed_outcomes:
+    mass_error:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-12
+      axis:
+        id: mass_error
+        label: mass_error
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-12
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    energy_rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-12
+      axis:
+        id: energy_rise
+        label: energy_rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-12
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    minimum:
+      result: PASS
+      measured_value: 0.18
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.18 > 0.0
+      axis:
+        id: minimum
+        label: minimum
+        verdict: within_tol
+        value: 0.18
+        meter: 0.59
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.18
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    dissipation:
+      result: PASS
+      measured_value: 1.04659
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1.047 >= -1e-12
+      axis:
+        id: dissipation
+        label: dissipation
+        verdict: within_tol
+        value: 1.04659
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-12
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 1.046590000001
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    reference_error:
+      result: PASS
+      measured_value: 8.88178e-16
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=8.882e-16 < 1e-11
+      axis:
+        id: reference_error
+        label: reference_error
+        verdict: within_tol
+        value: 8.88178e-16
+        meter: 0.9999555911
+        detail:
+        expected:
+          kind: value
+          value: 1e-11
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.999111822e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    endpoint_ratio:
+      result: PASS
+      measured_value: 0.124
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.124 <= 0.85
+      axis:
+        id: endpoint_ratio
+        label: endpoint_ratio
+        verdict: within_tol
+        value: 0.124
+        meter: 0.9270588235294117
+        detail:
+        expected:
+          kind: value
+          value: 0.85
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.726
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T14:50:17.872048+00:00'
+      inputs_hash: 84e89a2d04899c5d
+      store: resolved
+- name: uniform
+  store_path: stores/uniform.db
+  sim_name: uniform
+  model_commit: 05e00818fdcd73c5d59c5c0a2c9cb2a32b0a12c7
+  computed_outcomes:
+    mass_error:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-12
+      axis:
+        id: mass_error
+        label: mass_error
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-12
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    energy_rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-12
+      axis:
+        id: energy_rise
+        label: energy_rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-12
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    minimum:
+      result: PASS
+      measured_value: 0.5
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.5 > 0.0
+      axis:
+        id: minimum
+        label: minimum
+        verdict: within_tol
+        value: 0.5
+        meter: 0.75
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.5
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    dissipation:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= -1e-12
+      axis:
+        id: dissipation
+        label: dissipation
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-12
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    reference_error:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-11
+      axis:
+        id: reference_error
+        label: reference_error
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-11
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    endpoint_ratio:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 0.85
+      axis:
+        id: endpoint_ratio
+        label: endpoint_ratio
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.85
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.85
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T14:50:18.007063+00:00'
+      inputs_hash: 9498bab3b9ebfa4c
+      store: resolved
+- name: immobile
+  store_path: stores/immobile.db
+  sim_name: immobile
+  model_commit: 05e00818fdcd73c5d59c5c0a2c9cb2a32b0a12c7
+  computed_outcomes:
+    mass_error:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-12
+      axis:
+        id: mass_error
+        label: mass_error
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-12
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    energy_rise:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-12
+      axis:
+        id: energy_rise
+        label: energy_rise
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-12
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    minimum:
+      result: PASS
+      measured_value: 0.18
+      evaluated_by: code
+      operator: snapshot_window/min_gt
+      detail: min=0.18 > 0.0
+      axis:
+        id: minimum
+        label: minimum
+        verdict: within_tol
+        value: 0.18
+        meter: 0.59
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: '>'
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.18
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    dissipation:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= -1e-12
+      axis:
+        id: dissipation
+        label: dissipation
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-12
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-12
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    reference_error:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_lt
+      detail: max=0 < 1e-11
+      axis:
+        id: reference_error
+        label: reference_error
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 1e-11
+          low:
+          high:
+          op: <
+          tol: 0.05
+          statement:
+          units:
+        margin: 1e-11
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    endpoint_ratio:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 0.85
+      axis:
+        id: endpoint_ratio
+        label: endpoint_ratio
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.85
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.85
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T14:50:18.129884+00:00'
+      inputs_hash: cc4fdfd0c9f3d159
+      store: resolved
