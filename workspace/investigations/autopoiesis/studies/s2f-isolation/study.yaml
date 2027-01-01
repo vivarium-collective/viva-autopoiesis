@@ -1,0 +1,207 @@
+schema_version: 4
+name: s2f-isolation
+investigation: autopoiesis
+title: Isolation
+status: planned
+phase: Design
+kind: exploratory
+question: Can flexibility and contact energies produce detached vesicles?
+hypothesis: A deformable double tail supports spontaneous isolated closure.
+objective: Screen elasticity and cohesion and extend matched controls.
+baseline:
+- name: p000s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 0
+    strong: 0
+    bend: 0
+- name: p000s41
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 41
+    flex: 0
+    strong: 0
+    bend: 0
+- name: p000s53
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    flex: 0
+    strong: 0
+    bend: 0
+- name: p001s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 0
+    strong: 0
+    bend: 1
+- name: p001s41
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 41
+    flex: 0
+    strong: 0
+    bend: 1
+- name: p001s53
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    flex: 0
+    strong: 0
+    bend: 1
+- name: p010s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 0
+    strong: 1
+    bend: 0
+- name: p010s41
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 41
+    flex: 0
+    strong: 1
+    bend: 0
+- name: p010s53
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    flex: 0
+    strong: 1
+    bend: 0
+- name: p011s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 0
+    strong: 1
+    bend: 1
+- name: p011s41
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 41
+    flex: 0
+    strong: 1
+    bend: 1
+- name: p011s53
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    flex: 0
+    strong: 1
+    bend: 1
+- name: p100s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 1
+    strong: 0
+    bend: 0
+- name: p100s41
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 41
+    flex: 1
+    strong: 0
+    bend: 0
+- name: p100s53
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    flex: 1
+    strong: 0
+    bend: 0
+- name: p101s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 1
+    strong: 0
+    bend: 1
+- name: p101s41
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 41
+    flex: 1
+    strong: 0
+    bend: 1
+- name: p101s53
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    flex: 1
+    strong: 0
+    bend: 1
+- name: p110s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 1
+    strong: 1
+    bend: 0
+- name: p110s41
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 41
+    flex: 1
+    strong: 1
+    bend: 0
+- name: p110s53
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    flex: 1
+    strong: 1
+    bend: 0
+- name: p111s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 1
+    strong: 1
+    bend: 1
+- name: p111s41
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 41
+    flex: 1
+    strong: 1
+    bend: 1
+- name: p111s53
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    flex: 1
+    strong: 1
+    bend: 1
+- name: ext120s53
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    d: 120
+- name: ext120s41
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 41
+    d: 120
+- name: ext120s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    d: 120
+- name: ext96s11
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    d: 96
+behavior_tests:
+- name: isolated
+  measure:
+    kind: snapshot_window
+    path: isolated
+  pass_if:
+    op: min_ge
+    value: 1
