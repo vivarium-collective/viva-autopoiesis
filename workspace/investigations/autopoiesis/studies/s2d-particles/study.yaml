@@ -1,0 +1,85 @@
+schema_version: 4
+name: s2d-particles
+investigation: autopoiesis
+title: Connected amphiphiles
+status: planned
+phase: Design
+kind: exploratory
+question: Do connected amphiphiles spontaneously form isolated bilayers?
+hypothesis: Changing molecular geometry can permit closure from disorder.
+objective: Compare dimers, extended tails and forked tails at equal molecule count.
+baseline:
+- name: short11
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: short
+    seed: 11
+    steps: 60
+- name: long11
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: long
+    seed: 11
+    steps: 60
+- name: fork11
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: fork
+    seed: 11
+    steps: 60
+- name: short23
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: short
+    seed: 23
+    steps: 60
+- name: long23
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: long
+    seed: 23
+    steps: 60
+- name: fork23
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: fork
+    seed: 23
+    steps: 60
+- name: short37
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: short
+    seed: 37
+    steps: 60
+- name: long37
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: long
+    seed: 37
+    steps: 60
+- name: fork37
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: fork
+    seed: 37
+    steps: 60
+behavior_tests:
+- name: bond_error
+  measure:
+    kind: snapshot_window
+    path: bond_error
+  pass_if:
+    op: max_le
+    value: 1.0e-08
+- name: shell
+  measure:
+    kind: snapshot_window
+    path: shell
+  pass_if:
+    op: min_ge
+    value: 1
+embed_visualizations:
+- name: particles
+  kind: html
+  path: reference.html
+  description: Matched particle replay
