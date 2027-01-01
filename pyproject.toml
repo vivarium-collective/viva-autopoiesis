@@ -1,6 +1,6 @@
 [project]
 name = "viva-autopoiesis"
-version = "0.3.3"
+version = "0.3.4"
 requires-python = ">=3.12"
 dependencies = ["viva-discovery-engine==0.9.11","process-bigraph>=1.11.2","viva-workspace","pyyaml","numpy","scipy"]
 

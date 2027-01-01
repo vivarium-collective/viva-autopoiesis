@@ -1,3 +1,11 @@
+# S2e · finite-time vesicle map · 0.3.4
+[Interactive replay](workspace/investigations/autopoiesis/studies/s2e-phase/reference.html) · [Protocol](workspace/investigations/autopoiesis/studies/s2e-phase/protocol.md)
+
+Viva Chat invoked Discovery Engine crank to select S2e. A project-local parallel sweep ran the compiled S2d kernel directly. The engine graded six terminal observations per run, recorded in SQLite (registration times, not simulation duration). Each JSON contains all 61 frames of largest cluster fraction, largest bounded area and best ray score. The adjacent NPZ contains all bead positions. The engine rejected all 48 primary runs. Top two settings selected by terminal minimum then peak received three new seeds each, independently rescored by the same geometric function. None met the sustained gate. Seed 53 at contact 1.20 had a bounded cavity at every sample 49–60 and a connected extension, with terminal scores 11,10,11,11,10,13. No demonstrated isolated vesicle. This is a sparse kinetic screen, not a thermodynamic phase boundary.
+
+Map summaries exclude follow-ups. Cluster is the mean over three seeds and six terminal frames. Scores use the best primary seed. Periodic display origin shifted by (18,3) to center the follow-up cavity. Replay uses quantized head coordinates and rotation. Grades use full precision. All times reduced.
+
+Reproduce the primary sweep with g++ in a fresh worktree at s2e-model using uv run python -m viva_autopoiesis.phase. For grading copy grade_phase.py from this release and run uv run python -m viva_autopoiesis.grade_phase once there. For exploratory runs see replicate_e.py. Detector assumptions and soft-overlap caveats carry over from S2d. No S3 runs.
 # S2d · Connected particles · 0.3.3
 
 [Replay](workspace/investigations/autopoiesis/studies/s2d-particles/reference.html) · [Study](workspace/investigations/autopoiesis/studies/s2d-particles/study.yaml) · [Protocol](workspace/investigations/autopoiesis/studies/s2d-particles/protocol.md)

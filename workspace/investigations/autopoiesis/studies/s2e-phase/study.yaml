@@ -2,8 +2,8 @@ schema_version: 4
 name: s2e-phase
 investigation: autopoiesis
 title: Vesicle phase map
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
 question: Can density and head contact enable sustained closure?
 hypothesis: Intermediate density supports isolated bilayers.
@@ -2135,3 +2135,14 @@ runs:
       graded_at: '2027-01-01T15:48:45.960226+00:00'
       inputs_hash: e2084f70cbda29c5
       store: resolved
+findings:
+- id: transient
+  statement: No six-frame passes among 48 runs. Seven transient threshold crossings occurred in three seed-11 runs at N=132. No winding tail clusters were detected in those seven frames.
+  limitations: Radial proxy, soft particle overlap, small seed sample and finite time. Lack of winding does not establish isolation.
+pipeline_gate:
+  gate_evaluator:
+    result: failed
+    blocked_by:
+    - floor_hits
+    evaluated_by: code
+    diverges_from_authored: false

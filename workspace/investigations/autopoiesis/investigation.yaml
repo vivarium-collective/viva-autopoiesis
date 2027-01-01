@@ -251,6 +251,263 @@ model_versions:
   - study: s2d-particles
     arm: fork37
   resolves: true
+- id: mv:0914e1db54345d2a
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 96
+    seed: 11
+  parent_ids: []
+  origin: &id006
+    kind: authored
+  bound_to:
+  - study: s2e-phase
+    arm: n60d96s11
+  - study: s2e-phase
+    arm: n60d96s23
+  - study: s2e-phase
+    arm: n60d96s37
+  resolves: true
+- id: mv:feccdefe5dfd0d21
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 108
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n60d108s11
+  - study: s2e-phase
+    arm: n60d108s23
+  - study: s2e-phase
+    arm: n60d108s37
+  resolves: true
+- id: mv:adf8305a21bbf58e
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 120
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n60d120s11
+  - study: s2e-phase
+    arm: n60d120s23
+  - study: s2e-phase
+    arm: n60d120s37
+  resolves: true
+- id: mv:3173d305bd042798
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 60
+    d: 132
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n60d132s11
+  - study: s2e-phase
+    arm: n60d132s23
+  - study: s2e-phase
+    arm: n60d132s37
+  resolves: true
+- id: mv:b65993d777720766
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 96
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n84d96s11
+  - study: s2e-phase
+    arm: n84d96s23
+  - study: s2e-phase
+    arm: n84d96s37
+  resolves: true
+- id: mv:069617241c5bc951
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 108
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n84d108s11
+  - study: s2e-phase
+    arm: n84d108s23
+  - study: s2e-phase
+    arm: n84d108s37
+  resolves: true
+- id: mv:7ad64e37e25794cd
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 120
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n84d120s11
+  - study: s2e-phase
+    arm: n84d120s23
+  - study: s2e-phase
+    arm: n84d120s37
+  resolves: true
+- id: mv:6aa77324cf0cdd21
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 84
+    d: 132
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n84d132s11
+  - study: s2e-phase
+    arm: n84d132s23
+  - study: s2e-phase
+    arm: n84d132s37
+  resolves: true
+- id: mv:f9a739b1634a08cf
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 96
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n108d96s11
+  - study: s2e-phase
+    arm: n108d96s23
+  - study: s2e-phase
+    arm: n108d96s37
+  resolves: true
+- id: mv:a85dba0fa1c1ec66
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 108
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n108d108s11
+  - study: s2e-phase
+    arm: n108d108s23
+  - study: s2e-phase
+    arm: n108d108s37
+  resolves: true
+- id: mv:564f3b66dcdeb2b7
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 120
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n108d120s11
+  - study: s2e-phase
+    arm: n108d120s23
+  - study: s2e-phase
+    arm: n108d120s37
+  resolves: true
+- id: mv:653b4bdfc4ba5cdd
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 108
+    d: 132
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n108d132s11
+  - study: s2e-phase
+    arm: n108d132s23
+  - study: s2e-phase
+    arm: n108d132s37
+  resolves: true
+- id: mv:8fad60260b93a43b
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 96
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n132d96s11
+  - study: s2e-phase
+    arm: n132d96s23
+  - study: s2e-phase
+    arm: n132d96s37
+  resolves: true
+- id: mv:5cb204df5e6806c7
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 108
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n132d108s11
+  - study: s2e-phase
+    arm: n132d108s23
+  - study: s2e-phase
+    arm: n132d108s37
+  resolves: true
+- id: mv:9af5fdb7b5c5a0c9
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 120
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n132d120s11
+  - study: s2e-phase
+    arm: n132d120s23
+  - study: s2e-phase
+    arm: n132d120s37
+  resolves: true
+- id: mv:9b6ddf20ad0be5a7
+  composite: viva_autopoiesis.phase.initial
+  params:
+    n: 132
+    d: 132
+    seed: 11
+  parent_ids: []
+  origin: *id006
+  bound_to:
+  - study: s2e-phase
+    arm: n132d132s11
+  - study: s2e-phase
+    arm: n132d132s23
+  - study: s2e-phase
+    arm: n132d132s37
+  resolves: true
 - id: mv:6f5e14907f5e48c4
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
@@ -272,9 +529,9 @@ model_versions:
     arm: passive_reference
   resolves: true
 cycle_state:
-  generated_at: '2027-01-01T15:44:32+00:00'
+  generated_at: '2027-01-01T15:50:05+00:00'
   closed: false
-  frontier_size: 42
+  frontier_size: 47
   next_action:
     op: test
     kind: open_question
@@ -355,7 +612,7 @@ cycle_state:
     consequence: review
     command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2b-vesicles/seeded-only --rationale '…'
   validator_census:
-    failed: 31
+    failed: 35
     passed: 1
   drift:
     divergences: 0
@@ -376,8 +633,8 @@ cycle_state:
   frontier_queues:
     scientific_agenda: 5
     obligations: 0
-    diagnostics: 26
-    action_frontier: 11
+    diagnostics: 29
+    action_frontier: 13
   viz_appropriateness:
     misplaced: 0
     untied: 0
@@ -394,7 +651,7 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: 304fb388
+      basis: e899eb72
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
@@ -411,6 +668,22 @@ cycle_state:
   - mv:11b66ea34baf5758
   - mv:59f6c914bc9e98e9
   - mv:b858bfdb42f0fe12
+  - mv:0914e1db54345d2a
+  - mv:feccdefe5dfd0d21
+  - mv:adf8305a21bbf58e
+  - mv:3173d305bd042798
+  - mv:b65993d777720766
+  - mv:069617241c5bc951
+  - mv:7ad64e37e25794cd
+  - mv:6aa77324cf0cdd21
+  - mv:f9a739b1634a08cf
+  - mv:a85dba0fa1c1ec66
+  - mv:564f3b66dcdeb2b7
+  - mv:653b4bdfc4ba5cdd
+  - mv:8fad60260b93a43b
+  - mv:5cb204df5e6806c7
+  - mv:9af5fdb7b5c5a0c9
+  - mv:9b6ddf20ad0be5a7
   - mv:6f5e14907f5e48c4
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
@@ -430,6 +703,22 @@ cycle_state:
     - mv:11b66ea34baf5758
     - mv:59f6c914bc9e98e9
     - mv:b858bfdb42f0fe12
+    - mv:0914e1db54345d2a
+    - mv:feccdefe5dfd0d21
+    - mv:adf8305a21bbf58e
+    - mv:3173d305bd042798
+    - mv:b65993d777720766
+    - mv:069617241c5bc951
+    - mv:7ad64e37e25794cd
+    - mv:6aa77324cf0cdd21
+    - mv:f9a739b1634a08cf
+    - mv:a85dba0fa1c1ec66
+    - mv:564f3b66dcdeb2b7
+    - mv:653b4bdfc4ba5cdd
+    - mv:8fad60260b93a43b
+    - mv:5cb204df5e6806c7
+    - mv:9af5fdb7b5c5a0c9
+    - mv:9b6ddf20ad0be5a7
     - mv:6f5e14907f5e48c4
     proposals:
       open: []
@@ -438,8 +727,8 @@ cycle_state:
     versions:
       grader: 3-freshness
       resolver: '1'
-    inputs_hash: be04ebb4c4cf7bbe
-    computed_at: '2027-01-01T15:44:32.950762+00:00'
+    inputs_hash: 3f5463a12074fb4e
+    computed_at: '2027-01-01T15:50:05.556190+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -784,6 +1073,82 @@ cycle_proposals:
   approval: review
   history:
   - at: '2027-01-01T15:44:30Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2e-phase:16c8016c
+  status: proposed
+  study: s2e-phase
+  source:
+    kind: gate_uncovered
+    behavior_test: floor_hits
+    observable: hits
+  suggested:
+    form: band_overlay
+    title: hits (band overlay)
+    data_source:
+      observable: hits
+      run_ids:
+      - n60d96s11
+      - n60d96s23
+      - n60d96s37
+      - n60d108s11
+      - n60d108s23
+      - n60d108s37
+      - n60d120s11
+      - n60d120s23
+      - n60d120s37
+      - n60d132s11
+      - n60d132s23
+      - n60d132s37
+      - n84d96s11
+      - n84d96s23
+      - n84d96s37
+      - n84d108s11
+      - n84d108s23
+      - n84d108s37
+      - n84d120s11
+      - n84d120s23
+      - n84d120s37
+      - n84d132s11
+      - n84d132s23
+      - n84d132s37
+      - n108d96s11
+      - n108d96s23
+      - n108d96s37
+      - n108d108s11
+      - n108d108s23
+      - n108d108s37
+      - n108d120s11
+      - n108d120s23
+      - n108d120s37
+      - n108d132s11
+      - n108d132s23
+      - n108d132s37
+      - n132d96s11
+      - n132d96s23
+      - n132d96s37
+      - n132d108s11
+      - n132d108s23
+      - n132d108s37
+      - n132d120s11
+      - n132d120s23
+      - n132d120s37
+      - n132d132s11
+      - n132d132s23
+      - n132d132s37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2e-phase
+  approval: review
+  history:
+  - at: '2027-01-01T15:50:03Z'
     event: proposed
     by: engine
   built:
