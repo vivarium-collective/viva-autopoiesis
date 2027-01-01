@@ -1,3 +1,10 @@
+# S2g · 2D reference · 0.3.6
+
+[Replay](workspace/investigations/autopoiesis/studies/s2g-reference/reference.html) · [Protocol](workspace/investigations/autopoiesis/studies/s2g-reference/protocol.md)
+
+A Cooke–Deserno implicit-solvent force-law adaptation in two dimensions. Cold: reduced temperature 0.15 and angular gap 0.16 radians. Baseline: 0.70 and 0.44. Both width 1.6. Seed 23 and 37 cold arcs close, seed 11 does not. Every cold ring passes at the end, while no dispersed or attraction-off case does. Cold and baseline arcs differ in two parameters. The original 5-unit head proximity test rejects even the designed initial annulus. The 7-unit test was specified in advance for longer lipids. Neither successful cold arc passes at 5. No nucleation demonstrated. Static geometry does not measure permeability.
+
+Use a fresh worktree at s2g-model with g++ and uv run python -m viva_autopoiesis.reference then uv run python -m viva_autopoiesis.grade_reference to reproduce the engine-graded primary runs. The recorded 12 primary outcomes are all negative. Emitter records use the last six frames only. Each stores JSON has all frames as cluster fraction, bounded area, ray count, isolation streak, original-cutoff flag. Particle NPZ arrays are time × molecule × bead × coordinate. For follow-ups run modules reference_sweep, repair, calcheck from release in a disposable copy. They overwrite derived calibration data. The 12-point seed-11 sweep includes one duplicate cold ring with the three-seed check. Summary JSON holds initial and last six observations. Post hoc runs were checked separately, not promoted to engine claims. S3 has not run.
 # S2f · Isolation · 0.3.5
 [Replay](workspace/investigations/autopoiesis/studies/s2f-isolation/reference.html) · [Design](workspace/investigations/autopoiesis/studies/s2f-isolation/protocol.md)
 

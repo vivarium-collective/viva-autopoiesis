@@ -2,8 +2,8 @@ schema_version: 4
 name: s2g-reference
 investigation: autopoiesis
 title: Reference lipids
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
 question: Can extended implicit-solvent lipids close an isolated bilayer?
 hypothesis: A curved patch closes under broad tail attraction.
@@ -82,3 +82,471 @@ embed_visualizations:
   kind: html
   path: reference.html
   description: Lipids
+runs:
+- name: open11
+  store_path: stores/open11.db
+  sim_name: open11
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.687728+00:00'
+      inputs_hash: aa947341cc641c45
+      store: resolved
+- name: open23
+  store_path: stores/open23.db
+  sim_name: open23
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.695375+00:00'
+      inputs_hash: 50ee1a9013efa15e
+      store: resolved
+- name: open37
+  store_path: stores/open37.db
+  sim_name: open37
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.700913+00:00'
+      inputs_hash: 5a41862f42c6e3b8
+      store: resolved
+- name: ring11
+  store_path: stores/ring11.db
+  sim_name: ring11
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.709851+00:00'
+      inputs_hash: a8f69090f60a267d
+      store: resolved
+- name: ring23
+  store_path: stores/ring23.db
+  sim_name: ring23
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.715985+00:00'
+      inputs_hash: 1720f3e2c982711d
+      store: resolved
+- name: ring37
+  store_path: stores/ring37.db
+  sim_name: ring37
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.722085+00:00'
+      inputs_hash: 02a0e204bfac62a6
+      store: resolved
+- name: dispersed11
+  store_path: stores/dispersed11.db
+  sim_name: dispersed11
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.727369+00:00'
+      inputs_hash: bb045f54d1e9a2a1
+      store: resolved
+- name: dispersed23
+  store_path: stores/dispersed23.db
+  sim_name: dispersed23
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.734345+00:00'
+      inputs_hash: 10b447a842accb09
+      store: resolved
+- name: dispersed37
+  store_path: stores/dispersed37.db
+  sim_name: dispersed37
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.740596+00:00'
+      inputs_hash: fa311c8fb2720cc7
+      store: resolved
+- name: off11
+  store_path: stores/off11.db
+  sim_name: off11
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.746531+00:00'
+      inputs_hash: 6c99f35691498837
+      store: resolved
+- name: off23
+  store_path: stores/off23.db
+  sim_name: off23
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.751801+00:00'
+      inputs_hash: 9671c1f419597d14
+      store: resolved
+- name: off37
+  store_path: stores/off37.db
+  sim_name: off37
+  model_commit: 3fbf9d40bcff762b1ae2ffad28ee03c9772de53e
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T16:08:58.759749+00:00'
+      inputs_hash: 1955057cf8f31686
+      store: resolved
+findings:
+- id: baseline-instability
+  statement: No primary condition met the terminal isolation criterion. Even the closed reference lost its initial cavity.
+  limitations: Two-dimensional implicit solvent and one primary temperature. Separate post hoc calibration is not part of this verdict.
+pipeline_gate:
+  gate_evaluator:
+    result: failed
+    blocked_by:
+    - isolated
+    evaluated_by: code
+    diverges_from_authored: false

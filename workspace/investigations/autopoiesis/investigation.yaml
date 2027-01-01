@@ -673,6 +673,67 @@ model_versions:
   - study: s2f-isolation
     arm: ext96s11
   resolves: true
+- id: mv:e1bf5991b66c8b7a
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: open
+    seed: 11
+  parent_ids: []
+  origin: &id008
+    kind: authored
+  bound_to:
+  - study: s2g-reference
+    arm: open11
+  - study: s2g-reference
+    arm: open23
+  - study: s2g-reference
+    arm: open37
+  resolves: true
+- id: mv:29c260ddb75bf358
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: ring
+    seed: 11
+  parent_ids: []
+  origin: *id008
+  bound_to:
+  - study: s2g-reference
+    arm: ring11
+  - study: s2g-reference
+    arm: ring23
+  - study: s2g-reference
+    arm: ring37
+  resolves: true
+- id: mv:f25b98fe7500eaef
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: dispersed
+    seed: 11
+  parent_ids: []
+  origin: *id008
+  bound_to:
+  - study: s2g-reference
+    arm: dispersed11
+  - study: s2g-reference
+    arm: dispersed23
+  - study: s2g-reference
+    arm: dispersed37
+  resolves: true
+- id: mv:a259e1922fe880af
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: 'off'
+    seed: 11
+  parent_ids: []
+  origin: *id008
+  bound_to:
+  - study: s2g-reference
+    arm: off11
+  - study: s2g-reference
+    arm: off23
+  - study: s2g-reference
+    arm: off37
+  resolves: true
 - id: mv:6f5e14907f5e48c4
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
@@ -694,9 +755,9 @@ model_versions:
     arm: passive_reference
   resolves: true
 cycle_state:
-  generated_at: '2027-01-01T15:57:13+00:00'
+  generated_at: '2027-01-01T16:09:44+00:00'
   closed: false
-  frontier_size: 52
+  frontier_size: 57
   next_action:
     op: test
     kind: open_question
@@ -777,7 +838,7 @@ cycle_state:
     consequence: review
     command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2b-vesicles/seeded-only --rationale '…'
   validator_census:
-    failed: 39
+    failed: 43
     passed: 1
   drift:
     divergences: 0
@@ -798,8 +859,8 @@ cycle_state:
   frontier_queues:
     scientific_agenda: 5
     obligations: 0
-    diagnostics: 32
-    action_frontier: 15
+    diagnostics: 35
+    action_frontier: 17
   viz_appropriateness:
     misplaced: 0
     untied: 0
@@ -816,7 +877,7 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: aab37430
+      basis: 6ef7fcc8
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
@@ -859,6 +920,10 @@ cycle_state:
   - mv:f0c47e2324611141
   - mv:a5caae8d6b592b6b
   - mv:53e6cccb6e5644d5
+  - mv:e1bf5991b66c8b7a
+  - mv:29c260ddb75bf358
+  - mv:f25b98fe7500eaef
+  - mv:a259e1922fe880af
   - mv:6f5e14907f5e48c4
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
@@ -904,6 +969,10 @@ cycle_state:
     - mv:f0c47e2324611141
     - mv:a5caae8d6b592b6b
     - mv:53e6cccb6e5644d5
+    - mv:e1bf5991b66c8b7a
+    - mv:29c260ddb75bf358
+    - mv:f25b98fe7500eaef
+    - mv:a259e1922fe880af
     - mv:6f5e14907f5e48c4
     proposals:
       open: []
@@ -912,8 +981,8 @@ cycle_state:
     versions:
       grader: 3-freshness
       resolver: '1'
-    inputs_hash: 53787505e3deb3be
-    computed_at: '2027-01-01T15:57:13.303786+00:00'
+    inputs_hash: 16ab7c00e721896b
+    computed_at: '2027-01-01T16:09:44.418398+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -1390,6 +1459,46 @@ cycle_proposals:
   approval: review
   history:
   - at: '2027-01-01T15:57:10Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2g-reference:22e9cbf2
+  status: proposed
+  study: s2g-reference
+  source:
+    kind: gate_uncovered
+    behavior_test: isolated
+    observable: isolated
+  suggested:
+    form: band_overlay
+    title: isolated (band overlay)
+    data_source:
+      observable: isolated
+      run_ids:
+      - open11
+      - open23
+      - open37
+      - ring11
+      - ring23
+      - ring37
+      - dispersed11
+      - dispersed23
+      - dispersed37
+      - off11
+      - off23
+      - off37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2g-reference
+  approval: review
+  history:
+  - at: '2027-01-01T16:09:40Z'
     event: proposed
     by: engine
   built:
