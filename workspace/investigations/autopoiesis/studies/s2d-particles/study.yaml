@@ -2,8 +2,8 @@ schema_version: 4
 name: s2d-particles
 investigation: autopoiesis
 title: Connected amphiphiles
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
 question: Do connected amphiphiles spontaneously form isolated bilayers?
 hypothesis: Changing molecular geometry can permit closure from disorder.
@@ -177,7 +177,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999992006390001e-09
+        margin: 9.999992006390000e-09
         severity: hard
         units:
         knob:
@@ -678,3 +678,14 @@ runs:
       graded_at: '2027-01-01T15:43:39.457217+00:00'
       inputs_hash: 93222940711a4bd8
       store: resolved
+findings:
+- id: extended-networks
+  statement: Forks formed connected networks. No primary run met the six-frame shell criterion.
+  limitations: Implicit solvent, soft overlaps, three seeds per architecture and finite observation window.
+pipeline_gate:
+  gate_evaluator:
+    result: failed
+    blocked_by:
+    - shell
+    evaluated_by: code
+    diverges_from_authored: false

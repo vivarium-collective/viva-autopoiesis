@@ -1,3 +1,12 @@
+# S2d · Connected particles · 0.3.3
+
+[Replay](workspace/investigations/autopoiesis/studies/s2d-particles/reference.html) · [Study](workspace/investigations/autopoiesis/studies/s2d-particles/study.yaml) · [Protocol](workspace/investigations/autopoiesis/studies/s2d-particles/protocol.md)
+
+No sustained shell in nine primary runs. Summary columns are name, saved frames, mean largest cluster fraction over last six frames, maximum bounded area, maximum radial hits, and minimum bead separation over final six frames. Short, linear and forked geometries averaged 12.3%, 23.0% and 99.8% in the largest cluster. Soft interactions allow overlaps, particularly for linear and short molecules. Initial positions are uniform random and can overlap. Network loops are not vesicles. Nine exploratory 48-fork repeats also failed the closure criterion. They are separate from engine verdicts.
+
+One process-bigraph batch invokes a C++17 periodic rigid-body solver. dt 0.002, 500 steps per saved interval. Unit translation and rotation mobilities. Contact spring 100 with cutoff 1.08 for head contacts or 1 for tail pairs. Tail attraction force magnitude 2.2 sin(π(r−1)) from 1 to 2. Implicit solvent. HT and HTT bond length 1. Fork displacements (0.9, ±0.48). Matched random centers, orientations and Brownian increments. NPZ coordinates ordered time, molecule, bead, xy. Display coordinates quantized to 1/8 unit. No transport claim.
+
+Reproduce in a new worktree at s2d-model with g++ available and uv run python -m viva_autopoiesis.s2d. Run uv run python -m viva_autopoiesis.test_shell at the release to check detector fixtures. To repeat the separate dilute screen use a fresh worktree at the commit introducing dilute.py. Replay builder view_d.py needs viva-chat 0.2.3 on PYTHONPATH.
 # Viva Autopoiesis 0.3.2 · S2c
 [Replay](workspace/investigations/autopoiesis/studies/s2c-polar/reference.html) · [Protocol](workspace/investigations/autopoiesis/studies/s2c-polar/protocol.md)
 

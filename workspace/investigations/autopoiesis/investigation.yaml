@@ -201,6 +201,55 @@ model_versions:
   - study: s2c-polar
     arm: m30seed37
   resolves: true
+- id: mv:11b66ea34baf5758
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: short
+    seed: 11
+    steps: 60
+  parent_ids: []
+  origin: &id005
+    kind: authored
+  bound_to:
+  - study: s2d-particles
+    arm: short11
+  - study: s2d-particles
+    arm: short23
+  - study: s2d-particles
+    arm: short37
+  resolves: true
+- id: mv:59f6c914bc9e98e9
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: long
+    seed: 11
+    steps: 60
+  parent_ids: []
+  origin: *id005
+  bound_to:
+  - study: s2d-particles
+    arm: long11
+  - study: s2d-particles
+    arm: long23
+  - study: s2d-particles
+    arm: long37
+  resolves: true
+- id: mv:b858bfdb42f0fe12
+  composite: viva_autopoiesis.particles.initial
+  params:
+    kind: fork
+    seed: 11
+    steps: 60
+  parent_ids: []
+  origin: *id005
+  bound_to:
+  - study: s2d-particles
+    arm: fork11
+  - study: s2d-particles
+    arm: fork23
+  - study: s2d-particles
+    arm: fork37
+  resolves: true
 - id: mv:6f5e14907f5e48c4
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
@@ -222,9 +271,9 @@ model_versions:
     arm: passive_reference
   resolves: true
 cycle_state:
-  generated_at: '2027-01-01T15:38:49+00:00'
+  generated_at: '2027-01-01T15:44:32+00:00'
   closed: false
-  frontier_size: 36
+  frontier_size: 42
   next_action:
     op: test
     kind: open_question
@@ -305,7 +354,7 @@ cycle_state:
     consequence: review
     command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2b-vesicles/seeded-only --rationale '…'
   validator_census:
-    failed: 27
+    failed: 31
     passed: 1
   drift:
     divergences: 0
@@ -326,8 +375,8 @@ cycle_state:
   frontier_queues:
     scientific_agenda: 5
     obligations: 0
-    diagnostics: 22
-    action_frontier: 9
+    diagnostics: 26
+    action_frontier: 11
   viz_appropriateness:
     misplaced: 0
     untied: 0
@@ -344,7 +393,7 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: d8c68013
+      basis: 304fb388
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
@@ -358,6 +407,9 @@ cycle_state:
   - mv:1dd12b2eed98e981
   - mv:829c431aa6b9c451
   - mv:2a83031175090e72
+  - mv:11b66ea34baf5758
+  - mv:59f6c914bc9e98e9
+  - mv:b858bfdb42f0fe12
   - mv:6f5e14907f5e48c4
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
@@ -374,6 +426,9 @@ cycle_state:
     - mv:1dd12b2eed98e981
     - mv:829c431aa6b9c451
     - mv:2a83031175090e72
+    - mv:11b66ea34baf5758
+    - mv:59f6c914bc9e98e9
+    - mv:b858bfdb42f0fe12
     - mv:6f5e14907f5e48c4
     proposals:
       open: []
@@ -382,8 +437,8 @@ cycle_state:
     versions:
       grader: 3-freshness
       resolver: '1'
-    inputs_hash: 647ad219328717c6
-    computed_at: '2027-01-01T15:38:49.531094+00:00'
+    inputs_hash: be04ebb4c4cf7bbe
+    computed_at: '2027-01-01T15:44:32.950762+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -654,6 +709,80 @@ cycle_proposals:
   approval: review
   history:
   - at: '2027-01-01T15:38:47Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2d-particles:361c98f8
+  status: proposed
+  study: s2d-particles
+  source:
+    kind: gate_uncovered
+    behavior_test: bond_error
+    observable: bond_error
+  suggested:
+    form: band_overlay
+    title: bond_error (band overlay)
+    data_source:
+      observable: bond_error
+      run_ids:
+      - short11
+      - long11
+      - fork11
+      - short23
+      - long23
+      - fork23
+      - short37
+      - long37
+      - fork37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2d-particles
+  approval: review
+  history:
+  - at: '2027-01-01T15:44:30Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2d-particles:d9c69f84
+  status: proposed
+  study: s2d-particles
+  source:
+    kind: gate_uncovered
+    behavior_test: shell
+    observable: shell
+  suggested:
+    form: band_overlay
+    title: shell (band overlay)
+    data_source:
+      observable: shell
+      run_ids:
+      - short11
+      - long11
+      - fork11
+      - short23
+      - long23
+      - fork23
+      - short37
+      - long37
+      - fork37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2d-particles
+  approval: review
+  history:
+  - at: '2027-01-01T15:44:30Z'
     event: proposed
     by: engine
   built:
