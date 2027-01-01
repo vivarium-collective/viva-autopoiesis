@@ -1,0 +1,8 @@
+# Sources inform hypotheses. None are observations generated here.
+original: {url: 'https://apice.unibo.it/bin/view/Publication/AutopoiesisBiosystems5?language=en', use: definition of autopoiesis}
+code: {url: 'https://github.com/eagmon/co-construction_base', use: audit MATLAB rules and initial conditions before porting}
+spatial: {url: 'https://doi.org/10.1162/ARTL_a_00196', use: compare morphology and disintegration}
+history: {url: 'https://doi.org/10.1162/ARTL_a_00215', use: survival under sequential perturbations}
+closure: {url: 'https://doi.org/10.1016/j.jtbi.2015.02.029', use: distinguish constraints from transformations}
+physics: {url: 'https://doi.org/10.1063/5.0231520', use: nonideal chemical potentials and external work}
+vesicles: {url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8162124/', use: compare driven assembly with passive enclosure}
