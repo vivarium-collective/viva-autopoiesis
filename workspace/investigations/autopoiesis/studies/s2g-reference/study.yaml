@@ -1,0 +1,84 @@
+schema_version: 4
+name: s2g-reference
+investigation: autopoiesis
+title: Reference lipids
+status: planned
+phase: Design
+kind: exploratory
+question: Can extended implicit-solvent lipids close an isolated bilayer?
+hypothesis: A curved patch closes under broad tail attraction.
+objective: Distinguish repair from nucleation and persistence.
+baseline:
+- name: open11
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: open
+    seed: 11
+- name: open23
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: open
+    seed: 23
+- name: open37
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: open
+    seed: 37
+- name: ring11
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: ring
+    seed: 11
+- name: ring23
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: ring
+    seed: 23
+- name: ring37
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: ring
+    seed: 37
+- name: dispersed11
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: dispersed
+    seed: 11
+- name: dispersed23
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: dispersed
+    seed: 23
+- name: dispersed37
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: dispersed
+    seed: 37
+- name: off11
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: 'off'
+    seed: 11
+- name: off23
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: 'off'
+    seed: 23
+- name: off37
+  composite: viva_autopoiesis.reference.run
+  params:
+    kind: 'off'
+    seed: 37
+behavior_tests:
+- name: isolated
+  measure:
+    kind: snapshot_window
+    path: isolated
+  pass_if:
+    op: min_ge
+    value: 1
+embed_visualizations:
+- name: lipids
+  kind: html
+  path: reference.html
+  description: Lipids
