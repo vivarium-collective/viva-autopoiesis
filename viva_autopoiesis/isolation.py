@@ -9,7 +9,7 @@ from pathlib import Path
 
 def image(x): return x-32*np.rint(x/32)
 
-def score(frame):
+def score(frame,limit=5):
     n=frame.shape[1]
     beads=frame.reshape(-1,2)
     tails=frame[:,1:].reshape(-1,2)
@@ -51,7 +51,7 @@ def score(frame):
         near=np.unique(ids[distances<1.4])
         if len(near)!=1: continue
         member=ids==near[0]
-        if distances[member].max()>5: continue
+        if distances[member].max()>limit: continue
         from .audit_f import winding
         if winding(frame[member]):continue
         # Count bounded cavities of the surrounding aggregate alone.
