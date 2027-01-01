@@ -1,0 +1,96 @@
+schema_version: 4
+name: s2b-vesicles
+investigation: autopoiesis
+title: Same solvent inside and out
+status: planned
+phase: Design
+kind: exploratory
+question: Can a finite membrane close around the same solvent as outside?
+hypothesis: Dynamic orientation supports isolated shells from disordered mixtures.
+objective: Distinguish assembly from arc closure and seeded persistence.
+baseline:
+- name: random11
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: random
+    seed: 11
+    steps: 60
+- name: random23
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: random
+    seed: 23
+    steps: 60
+- name: random37
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: random
+    seed: 37
+    steps: 60
+- name: arc11
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: arc
+    seed: 11
+    steps: 60
+- name: arc23
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: arc
+    seed: 23
+    steps: 60
+- name: arc37
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: arc
+    seed: 37
+    steps: 60
+- name: ring11
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: ring
+    seed: 11
+    steps: 60
+- name: ring23
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: ring
+    seed: 23
+    steps: 60
+- name: ring37
+  composite: viva_autopoiesis.vesicles.initial
+  params:
+    start: ring
+    seed: 37
+    steps: 60
+behavior_tests:
+- name: drift
+  gate_class: regression
+  measure:
+    kind: snapshot_window
+    path: drift
+  pass_if:
+    op: max_lt
+    value: 1.0e-10
+- name: rise
+  gate_class: regression
+  measure:
+    kind: snapshot_window
+    path: rise
+  pass_if:
+    op: max_le
+    value: 1.0e-08
+- name: shell
+  gate_class: regression
+  measure:
+    kind: snapshot_window
+    path: shell
+  pass_if:
+    op: min_ge
+    value: 1
+embed_visualizations:
+- name: compare
+  kind: html
+  view: decision
+  path: reference.html
+  description: Paired nematic and isotropic fields

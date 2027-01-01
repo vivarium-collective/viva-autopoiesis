@@ -8,6 +8,7 @@ hypothesis: Reciprocal maintenance of selective retention and molecular producti
 studies:
 - s1-equilibrium
 - s2-assembly
+- s2b-vesicles
 - s3-driving
 - s4-closure
 - s5-individuality
