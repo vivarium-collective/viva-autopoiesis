@@ -310,3 +310,1828 @@ embed_visualizations:
   kind: html
   path: reference.html
   description: Closure map
+runs:
+- name: n60d96s11
+  store_path: stores/n60d96s11.db
+  sim_name: n60d96s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.477669+00:00'
+      inputs_hash: d904e725a1df4c77
+      store: resolved
+- name: n60d96s23
+  store_path: stores/n60d96s23.db
+  sim_name: n60d96s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.490767+00:00'
+      inputs_hash: 54057ffe0e5ffc0e
+      store: resolved
+- name: n60d96s37
+  store_path: stores/n60d96s37.db
+  sim_name: n60d96s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.513000+00:00'
+      inputs_hash: 7f341e3b79765da0
+      store: resolved
+- name: n60d108s11
+  store_path: stores/n60d108s11.db
+  sim_name: n60d108s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.526402+00:00'
+      inputs_hash: 143bd80acaf3f4e6
+      store: resolved
+- name: n60d108s23
+  store_path: stores/n60d108s23.db
+  sim_name: n60d108s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.541544+00:00'
+      inputs_hash: 98d6c958ae2c701b
+      store: resolved
+- name: n60d108s37
+  store_path: stores/n60d108s37.db
+  sim_name: n60d108s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.553911+00:00'
+      inputs_hash: 3376688d8c05ae9d
+      store: resolved
+- name: n60d120s11
+  store_path: stores/n60d120s11.db
+  sim_name: n60d120s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.565351+00:00'
+      inputs_hash: 9399839d40a2539d
+      store: resolved
+- name: n60d120s23
+  store_path: stores/n60d120s23.db
+  sim_name: n60d120s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.586536+00:00'
+      inputs_hash: c48065b49aa7d8ec
+      store: resolved
+- name: n60d120s37
+  store_path: stores/n60d120s37.db
+  sim_name: n60d120s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.594239+00:00'
+      inputs_hash: cc7cf090aeb9f5a6
+      store: resolved
+- name: n60d132s11
+  store_path: stores/n60d132s11.db
+  sim_name: n60d132s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.600858+00:00'
+      inputs_hash: eb5ebe6602df3a6f
+      store: resolved
+- name: n60d132s23
+  store_path: stores/n60d132s23.db
+  sim_name: n60d132s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.608092+00:00'
+      inputs_hash: e21515a85e68f441
+      store: resolved
+- name: n60d132s37
+  store_path: stores/n60d132s37.db
+  sim_name: n60d132s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.616280+00:00'
+      inputs_hash: fe622ab7f6d11f3e
+      store: resolved
+- name: n84d96s11
+  store_path: stores/n84d96s11.db
+  sim_name: n84d96s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.623866+00:00'
+      inputs_hash: 6347fa29c3a7ed39
+      store: resolved
+- name: n84d96s23
+  store_path: stores/n84d96s23.db
+  sim_name: n84d96s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.636647+00:00'
+      inputs_hash: 7abbca4e5463acae
+      store: resolved
+- name: n84d96s37
+  store_path: stores/n84d96s37.db
+  sim_name: n84d96s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.645912+00:00'
+      inputs_hash: e20fba61a33bba3c
+      store: resolved
+- name: n84d108s11
+  store_path: stores/n84d108s11.db
+  sim_name: n84d108s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.656632+00:00'
+      inputs_hash: 69b6089bc303859a
+      store: resolved
+- name: n84d108s23
+  store_path: stores/n84d108s23.db
+  sim_name: n84d108s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.681014+00:00'
+      inputs_hash: 7c4813a8344dfe8b
+      store: resolved
+- name: n84d108s37
+  store_path: stores/n84d108s37.db
+  sim_name: n84d108s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.692303+00:00'
+      inputs_hash: f0c9e8a76e8b5dbc
+      store: resolved
+- name: n84d120s11
+  store_path: stores/n84d120s11.db
+  sim_name: n84d120s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.700934+00:00'
+      inputs_hash: 4ccdcb4395b8ddf7
+      store: resolved
+- name: n84d120s23
+  store_path: stores/n84d120s23.db
+  sim_name: n84d120s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.707117+00:00'
+      inputs_hash: 5ebac4dd71615fe5
+      store: resolved
+- name: n84d120s37
+  store_path: stores/n84d120s37.db
+  sim_name: n84d120s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.716488+00:00'
+      inputs_hash: d4340fcae58d4c4d
+      store: resolved
+- name: n84d132s11
+  store_path: stores/n84d132s11.db
+  sim_name: n84d132s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.726837+00:00'
+      inputs_hash: 3488e052d525b760
+      store: resolved
+- name: n84d132s23
+  store_path: stores/n84d132s23.db
+  sim_name: n84d132s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.735358+00:00'
+      inputs_hash: 498a6b68ea6ce4eb
+      store: resolved
+- name: n84d132s37
+  store_path: stores/n84d132s37.db
+  sim_name: n84d132s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.746229+00:00'
+      inputs_hash: 826dcfad98690561
+      store: resolved
+- name: n108d96s11
+  store_path: stores/n108d96s11.db
+  sim_name: n108d96s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.758709+00:00'
+      inputs_hash: 69b83bcc7a9af3f1
+      store: resolved
+- name: n108d96s23
+  store_path: stores/n108d96s23.db
+  sim_name: n108d96s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.770354+00:00'
+      inputs_hash: 5603b1accea9b6c0
+      store: resolved
+- name: n108d96s37
+  store_path: stores/n108d96s37.db
+  sim_name: n108d96s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.780289+00:00'
+      inputs_hash: 60c5aa178ab4525c
+      store: resolved
+- name: n108d108s11
+  store_path: stores/n108d108s11.db
+  sim_name: n108d108s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.787873+00:00'
+      inputs_hash: 086f6ba7807067be
+      store: resolved
+- name: n108d108s23
+  store_path: stores/n108d108s23.db
+  sim_name: n108d108s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.794681+00:00'
+      inputs_hash: 4357e9b2f6afdd7b
+      store: resolved
+- name: n108d108s37
+  store_path: stores/n108d108s37.db
+  sim_name: n108d108s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.804890+00:00'
+      inputs_hash: 70fcc3fa591a7a2f
+      store: resolved
+- name: n108d120s11
+  store_path: stores/n108d120s11.db
+  sim_name: n108d120s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.815744+00:00'
+      inputs_hash: 3596763aa26ad295
+      store: resolved
+- name: n108d120s23
+  store_path: stores/n108d120s23.db
+  sim_name: n108d120s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.825998+00:00'
+      inputs_hash: ceb61cad344cb06f
+      store: resolved
+- name: n108d120s37
+  store_path: stores/n108d120s37.db
+  sim_name: n108d120s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.834669+00:00'
+      inputs_hash: 90af67580d90ff29
+      store: resolved
+- name: n108d132s11
+  store_path: stores/n108d132s11.db
+  sim_name: n108d132s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.842442+00:00'
+      inputs_hash: 9f83f8bc1d6fdd16
+      store: resolved
+- name: n108d132s23
+  store_path: stores/n108d132s23.db
+  sim_name: n108d132s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.852115+00:00'
+      inputs_hash: b4f773cdac855756
+      store: resolved
+- name: n108d132s37
+  store_path: stores/n108d132s37.db
+  sim_name: n108d132s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.858977+00:00'
+      inputs_hash: a2b09b44c42b2d6e
+      store: resolved
+- name: n132d96s11
+  store_path: stores/n132d96s11.db
+  sim_name: n132d96s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.867547+00:00'
+      inputs_hash: e4547eff421ecbd8
+      store: resolved
+- name: n132d96s23
+  store_path: stores/n132d96s23.db
+  sim_name: n132d96s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.876925+00:00'
+      inputs_hash: 2b3a6d74e13301bf
+      store: resolved
+- name: n132d96s37
+  store_path: stores/n132d96s37.db
+  sim_name: n132d96s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.886034+00:00'
+      inputs_hash: 6ab7763c1e462514
+      store: resolved
+- name: n132d108s11
+  store_path: stores/n132d108s11.db
+  sim_name: n132d108s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.894508+00:00'
+      inputs_hash: e343fee6f4d40fec
+      store: resolved
+- name: n132d108s23
+  store_path: stores/n132d108s23.db
+  sim_name: n132d108s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.900914+00:00'
+      inputs_hash: 6061f80e306d60b4
+      store: resolved
+- name: n132d108s37
+  store_path: stores/n132d108s37.db
+  sim_name: n132d108s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.908096+00:00'
+      inputs_hash: 3f337e58a2e45ba7
+      store: resolved
+- name: n132d120s11
+  store_path: stores/n132d120s11.db
+  sim_name: n132d120s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.916785+00:00'
+      inputs_hash: c4a868c091903c5d
+      store: resolved
+- name: n132d120s23
+  store_path: stores/n132d120s23.db
+  sim_name: n132d120s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.924079+00:00'
+      inputs_hash: 04fcbbe9bd50c33f
+      store: resolved
+- name: n132d120s37
+  store_path: stores/n132d120s37.db
+  sim_name: n132d120s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.932454+00:00'
+      inputs_hash: a29d428dd349478a
+      store: resolved
+- name: n132d132s11
+  store_path: stores/n132d132s11.db
+  sim_name: n132d132s11
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.942534+00:00'
+      inputs_hash: ab2c02165f37f50d
+      store: resolved
+- name: n132d132s23
+  store_path: stores/n132d132s23.db
+  sim_name: n132d132s23
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.952823+00:00'
+      inputs_hash: 0a22a1e5ed122c97
+      store: resolved
+- name: n132d132s37
+  store_path: stores/n132d132s37.db
+  sim_name: n132d132s37
+  model_commit: 4f010d74ab8cc176f0197e3567d23dee7100728a
+  computed_outcomes:
+    floor_hits:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 12.0 (violated)
+      axis:
+        id: floor_hits
+        label: floor_hits
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 12.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -12.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:48:45.960226+00:00'
+      inputs_hash: e2084f70cbda29c5
+      store: resolved

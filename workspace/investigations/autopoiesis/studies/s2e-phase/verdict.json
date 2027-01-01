@@ -1,0 +1,7 @@
+{
+  "result": "failed",
+  "blocked_by": [
+    "floor_hits"
+  ],
+  "evaluated_by": "code"
+}
