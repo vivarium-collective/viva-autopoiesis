@@ -1,3 +1,11 @@
+# S2f · Isolation · 0.3.5
+[Replay](workspace/investigations/autopoiesis/studies/s2f-isolation/reference.html) · [Design](workspace/investigations/autopoiesis/studies/s2f-isolation/protocol.md)
+
+The engine selected S2f. A local batch drove the solver. Computed verdicts cover every stored frame. No isolated shell over six samples. Seed 53 at head contact 1.20 reproduced S2e and retained an overlapping cavity until t108. An exploratory Jaccard ≥0.4 tracker lost it at 109. This does not establish physical rupture. At rigid 3.2 / 0 seed 41 the t49 wall met every ray yet remained attached. Each grid cell shows the average largest cluster over three seeds and the last six samples or the best score across seeds and times. Long controls reuse four original seeds. They are not independent replicates.
+
+The angle coordinate changes half the fork opening about its rest angle atan2(.48,.9), with spring 8 and reflecting bounds −.32 to +.55 relative to rest. Hinge torque comes from bead forces. Tails on the same molecule do not repel and may overlap. Tail attraction sets an energetic cost of losing contacts. A neighboring tail pair adds K sin²(angle difference) (1−r/2)² for r<2. K models local axis alignment. Neither parameter is a calibrated continuum modulus. The model uses implicit solvent and overdamped reduced units. No S3 simulations.
+
+Run from a fresh worktree at s2f-model using uv run python -m viva_autopoiesis.isolation with g++ available. Copy grade_isolation.py from this release for registration and regrading. The cached primary run used S2e's original kernel for extensions and flexible.cpp for the 24 contrasts. Both use the same rigid baseline equations. Each JSON has cluster fraction, largest free area, radial hits and isolation streak. NPZ holds unquantized coordinates. To regenerate replay use viva_chat.forks.render on the stores directory. Display time is reduced, with uneven subsampling in chat.
 # S2e · finite-time vesicle map · 0.3.4
 [Interactive replay](workspace/investigations/autopoiesis/studies/s2e-phase/reference.html) · [Protocol](workspace/investigations/autopoiesis/studies/s2e-phase/protocol.md)
 

@@ -1,4 +1,4 @@
-closure: OPEN  (unaddressed criteria 0, open gaps 0, open challenges 0, frontier 47)  — no hypothesis or acceptance criterion (no testable claim was formed)
+closure: OPEN  (unaddressed criteria 0, open gaps 0, open challenges 0, frontier 52)  — no hypothesis or acceptance criterion (no testable claim was formed)
 states: ✓ workflow complete · ✓ evidence sufficient · ✓ model adequate · ✗ scientifically resolved · ✗ discovery active
 next: [test] open_question on claim:s3-driving  — Driving
 suggested studies: 5 (0 ready, 5 awaiting expert input) — run `discover suggest`
@@ -9,5 +9,5 @@ top frontier:
    45  [    revise] validation_finding     claim:s2c-polar/no-lumen
    45  [    revise] validation_finding     claim:s2d-particles/extended-networks
    45  [    revise] validation_finding     claim:s2e-phase/transient
+   45  [    revise] validation_finding     claim:s2f-isolation/network-wall
    45  [    revise] validation_finding     investigation
-   45  [    revise] validation_finding     s1-equilibrium

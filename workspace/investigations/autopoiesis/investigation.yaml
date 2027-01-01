@@ -509,6 +509,169 @@ model_versions:
   - study: s2e-phase
     arm: n132d132s37
   resolves: true
+- id: mv:5a5d4858408ef93e
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 0
+    strong: 0
+    bend: 0
+  parent_ids: []
+  origin: &id007
+    kind: authored
+  bound_to:
+  - study: s2f-isolation
+    arm: p000s11
+  - study: s2f-isolation
+    arm: p000s41
+  - study: s2f-isolation
+    arm: p000s53
+  resolves: true
+- id: mv:9d26111f76fa9a58
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 0
+    strong: 0
+    bend: 1
+  parent_ids: []
+  origin: *id007
+  bound_to:
+  - study: s2f-isolation
+    arm: p001s11
+  - study: s2f-isolation
+    arm: p001s41
+  - study: s2f-isolation
+    arm: p001s53
+  resolves: true
+- id: mv:11bcf61da2c5f70e
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 0
+    strong: 1
+    bend: 0
+  parent_ids: []
+  origin: *id007
+  bound_to:
+  - study: s2f-isolation
+    arm: p010s11
+  - study: s2f-isolation
+    arm: p010s41
+  - study: s2f-isolation
+    arm: p010s53
+  resolves: true
+- id: mv:9dfe4c7a4af4080c
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 0
+    strong: 1
+    bend: 1
+  parent_ids: []
+  origin: *id007
+  bound_to:
+  - study: s2f-isolation
+    arm: p011s11
+  - study: s2f-isolation
+    arm: p011s41
+  - study: s2f-isolation
+    arm: p011s53
+  resolves: true
+- id: mv:73ff0d02d59ce600
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 1
+    strong: 0
+    bend: 0
+  parent_ids: []
+  origin: *id007
+  bound_to:
+  - study: s2f-isolation
+    arm: p100s11
+  - study: s2f-isolation
+    arm: p100s41
+  - study: s2f-isolation
+    arm: p100s53
+  resolves: true
+- id: mv:b0e88250032297d8
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 1
+    strong: 0
+    bend: 1
+  parent_ids: []
+  origin: *id007
+  bound_to:
+  - study: s2f-isolation
+    arm: p101s11
+  - study: s2f-isolation
+    arm: p101s41
+  - study: s2f-isolation
+    arm: p101s53
+  resolves: true
+- id: mv:05e50486705fd99c
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 1
+    strong: 1
+    bend: 0
+  parent_ids: []
+  origin: *id007
+  bound_to:
+  - study: s2f-isolation
+    arm: p110s11
+  - study: s2f-isolation
+    arm: p110s41
+  - study: s2f-isolation
+    arm: p110s53
+  resolves: true
+- id: mv:f0c47e2324611141
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    flex: 1
+    strong: 1
+    bend: 1
+  parent_ids: []
+  origin: *id007
+  bound_to:
+  - study: s2f-isolation
+    arm: p111s11
+  - study: s2f-isolation
+    arm: p111s41
+  - study: s2f-isolation
+    arm: p111s53
+  resolves: true
+- id: mv:a5caae8d6b592b6b
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 53
+    d: 120
+  parent_ids: []
+  origin: *id007
+  bound_to:
+  - study: s2f-isolation
+    arm: ext120s53
+  - study: s2f-isolation
+    arm: ext120s41
+  - study: s2f-isolation
+    arm: ext120s11
+  resolves: true
+- id: mv:53e6cccb6e5644d5
+  composite: viva_autopoiesis.isolation.run
+  params:
+    seed: 11
+    d: 96
+  parent_ids: []
+  origin: *id007
+  bound_to:
+  - study: s2f-isolation
+    arm: ext96s11
+  resolves: true
 - id: mv:6f5e14907f5e48c4
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
@@ -530,9 +693,9 @@ model_versions:
     arm: passive_reference
   resolves: true
 cycle_state:
-  generated_at: '2027-01-01T15:50:05+00:00'
+  generated_at: '2027-01-01T15:57:13+00:00'
   closed: false
-  frontier_size: 47
+  frontier_size: 52
   next_action:
     op: test
     kind: open_question
@@ -613,7 +776,7 @@ cycle_state:
     consequence: review
     command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2b-vesicles/seeded-only --rationale '…'
   validator_census:
-    failed: 35
+    failed: 39
     passed: 1
   drift:
     divergences: 0
@@ -634,8 +797,8 @@ cycle_state:
   frontier_queues:
     scientific_agenda: 5
     obligations: 0
-    diagnostics: 29
-    action_frontier: 13
+    diagnostics: 32
+    action_frontier: 15
   viz_appropriateness:
     misplaced: 0
     untied: 0
@@ -652,7 +815,7 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: e899eb72
+      basis: aab37430
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
@@ -685,6 +848,16 @@ cycle_state:
   - mv:5cb204df5e6806c7
   - mv:9af5fdb7b5c5a0c9
   - mv:9b6ddf20ad0be5a7
+  - mv:5a5d4858408ef93e
+  - mv:9d26111f76fa9a58
+  - mv:11bcf61da2c5f70e
+  - mv:9dfe4c7a4af4080c
+  - mv:73ff0d02d59ce600
+  - mv:b0e88250032297d8
+  - mv:05e50486705fd99c
+  - mv:f0c47e2324611141
+  - mv:a5caae8d6b592b6b
+  - mv:53e6cccb6e5644d5
   - mv:6f5e14907f5e48c4
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
@@ -720,6 +893,16 @@ cycle_state:
     - mv:5cb204df5e6806c7
     - mv:9af5fdb7b5c5a0c9
     - mv:9b6ddf20ad0be5a7
+    - mv:5a5d4858408ef93e
+    - mv:9d26111f76fa9a58
+    - mv:11bcf61da2c5f70e
+    - mv:9dfe4c7a4af4080c
+    - mv:73ff0d02d59ce600
+    - mv:b0e88250032297d8
+    - mv:05e50486705fd99c
+    - mv:f0c47e2324611141
+    - mv:a5caae8d6b592b6b
+    - mv:53e6cccb6e5644d5
     - mv:6f5e14907f5e48c4
     proposals:
       open: []
@@ -728,8 +911,8 @@ cycle_state:
     versions:
       grader: 3-freshness
       resolver: '1'
-    inputs_hash: 3f5463a12074fb4e
-    computed_at: '2027-01-01T15:50:05.556190+00:00'
+    inputs_hash: 53787505e3deb3be
+    computed_at: '2027-01-01T15:57:13.303786+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -1150,6 +1333,62 @@ cycle_proposals:
   approval: review
   history:
   - at: '2027-01-01T15:50:03Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s2f-isolation:6bd4602f
+  status: proposed
+  study: s2f-isolation
+  source:
+    kind: gate_uncovered
+    behavior_test: isolated
+    observable: isolated
+  suggested:
+    form: band_overlay
+    title: isolated (band overlay)
+    data_source:
+      observable: isolated
+      run_ids:
+      - p000s11
+      - p000s41
+      - p000s53
+      - p001s11
+      - p001s41
+      - p001s53
+      - p010s11
+      - p010s41
+      - p010s53
+      - p011s11
+      - p011s41
+      - p011s53
+      - p100s11
+      - p100s41
+      - p100s53
+      - p101s11
+      - p101s41
+      - p101s53
+      - p110s11
+      - p110s41
+      - p110s53
+      - p111s11
+      - p111s41
+      - p111s53
+      - ext120s53
+      - ext120s41
+      - ext120s11
+      - ext96s11
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s2f-isolation
+  approval: review
+  history:
+  - at: '2027-01-01T15:57:10Z'
     event: proposed
     by: engine
   built:

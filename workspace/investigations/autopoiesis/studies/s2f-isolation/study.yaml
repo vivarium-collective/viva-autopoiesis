@@ -2,8 +2,8 @@ schema_version: 4
 name: s2f-isolation
 investigation: autopoiesis
 title: Isolation
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
 question: Can flexibility and contact energies produce detached vesicles?
 hypothesis: A deformable double tail supports spontaneous isolated closure.
@@ -205,3 +205,1079 @@ behavior_tests:
   pass_if:
     op: min_ge
     value: 1
+runs:
+- name: p000s11
+  store_path: stores/p000s11.db
+  sim_name: p000s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.689288+00:00'
+      inputs_hash: 611cfc5fabb44fc3
+      store: resolved
+- name: p000s41
+  store_path: stores/p000s41.db
+  sim_name: p000s41
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.701525+00:00'
+      inputs_hash: f1ef926f34a6378d
+      store: resolved
+- name: p000s53
+  store_path: stores/p000s53.db
+  sim_name: p000s53
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.712173+00:00'
+      inputs_hash: 166dabe97af6e53e
+      store: resolved
+- name: p001s11
+  store_path: stores/p001s11.db
+  sim_name: p001s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.726202+00:00'
+      inputs_hash: b1e381dceb5979da
+      store: resolved
+- name: p001s41
+  store_path: stores/p001s41.db
+  sim_name: p001s41
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.746841+00:00'
+      inputs_hash: cb45a1c4498c38dd
+      store: resolved
+- name: p001s53
+  store_path: stores/p001s53.db
+  sim_name: p001s53
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.761804+00:00'
+      inputs_hash: 895252df0ba69a6a
+      store: resolved
+- name: p010s11
+  store_path: stores/p010s11.db
+  sim_name: p010s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.774782+00:00'
+      inputs_hash: 3f29925c2b359b73
+      store: resolved
+- name: p010s41
+  store_path: stores/p010s41.db
+  sim_name: p010s41
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.807277+00:00'
+      inputs_hash: dd9bc0245c2acb10
+      store: resolved
+- name: p010s53
+  store_path: stores/p010s53.db
+  sim_name: p010s53
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.837368+00:00'
+      inputs_hash: cdc7447ce8662532
+      store: resolved
+- name: p011s11
+  store_path: stores/p011s11.db
+  sim_name: p011s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.852233+00:00'
+      inputs_hash: 853dd4f81a4cd62f
+      store: resolved
+- name: p011s41
+  store_path: stores/p011s41.db
+  sim_name: p011s41
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.869628+00:00'
+      inputs_hash: 497935fff057e452
+      store: resolved
+- name: p011s53
+  store_path: stores/p011s53.db
+  sim_name: p011s53
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.879448+00:00'
+      inputs_hash: 1cb464efe6523079
+      store: resolved
+- name: p100s11
+  store_path: stores/p100s11.db
+  sim_name: p100s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.901885+00:00'
+      inputs_hash: aa15c8c3f269a836
+      store: resolved
+- name: p100s41
+  store_path: stores/p100s41.db
+  sim_name: p100s41
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.914118+00:00'
+      inputs_hash: b6652e495088a265
+      store: resolved
+- name: p100s53
+  store_path: stores/p100s53.db
+  sim_name: p100s53
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.927417+00:00'
+      inputs_hash: 0ea7696b7bd46ff8
+      store: resolved
+- name: p101s11
+  store_path: stores/p101s11.db
+  sim_name: p101s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.953970+00:00'
+      inputs_hash: 049895864256acb4
+      store: resolved
+- name: p101s41
+  store_path: stores/p101s41.db
+  sim_name: p101s41
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.965151+00:00'
+      inputs_hash: ea764e5002f3458e
+      store: resolved
+- name: p101s53
+  store_path: stores/p101s53.db
+  sim_name: p101s53
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.976903+00:00'
+      inputs_hash: 979eca343ac05d1a
+      store: resolved
+- name: p110s11
+  store_path: stores/p110s11.db
+  sim_name: p110s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:03.988374+00:00'
+      inputs_hash: e703d3bac104892a
+      store: resolved
+- name: p110s41
+  store_path: stores/p110s41.db
+  sim_name: p110s41
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:04.030023+00:00'
+      inputs_hash: c1173be6915c62c5
+      store: resolved
+- name: p110s53
+  store_path: stores/p110s53.db
+  sim_name: p110s53
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:04.049039+00:00'
+      inputs_hash: c3227265ebfc0b13
+      store: resolved
+- name: p111s11
+  store_path: stores/p111s11.db
+  sim_name: p111s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:04.083375+00:00'
+      inputs_hash: b562a9b4af51459e
+      store: resolved
+- name: p111s41
+  store_path: stores/p111s41.db
+  sim_name: p111s41
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:04.109277+00:00'
+      inputs_hash: 92b3020d52363a94
+      store: resolved
+- name: p111s53
+  store_path: stores/p111s53.db
+  sim_name: p111s53
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:04.127086+00:00'
+      inputs_hash: d291dfadf2edb51c
+      store: resolved
+- name: ext120s53
+  store_path: stores/ext120s53.db
+  sim_name: ext120s53
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:04.175229+00:00'
+      inputs_hash: 1e6fd762d70a0d64
+      store: resolved
+- name: ext120s41
+  store_path: stores/ext120s41.db
+  sim_name: ext120s41
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:04.208197+00:00'
+      inputs_hash: 77c37dd787b20480
+      store: resolved
+- name: ext120s11
+  store_path: stores/ext120s11.db
+  sim_name: ext120s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:04.442996+00:00'
+      inputs_hash: ddd7fe29c2644c40
+      store: resolved
+- name: ext96s11
+  store_path: stores/ext96s11.db
+  sim_name: ext96s11
+  model_commit: 97c427627574fe23f90f0d0e457e06cee597b856
+  computed_outcomes:
+    isolated:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: isolated
+        label: isolated
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:56:04.484530+00:00'
+      inputs_hash: 839c4e95cd3607bf
+      store: resolved
+findings:
+- id: network-wall
+  statement: None of the 24 paired factorial runs or four extended controls passed isolation. Complete radial coverage occurred on network loops. Flexible forks formed smaller clusters.
+  limitations: Hinge deformations change packing. Interaction parameters proxy edge and bending costs. The isolated-shell classifier is conservative.
+pipeline_gate:
+  gate_evaluator:
+    result: failed
+    blocked_by:
+    - isolated
+    evaluated_by: code
+    diverges_from_authored: false
