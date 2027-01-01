@@ -83,3 +83,598 @@ embed_visualizations:
   kind: html
   path: reference.html
   description: Matched particle replay
+runs:
+- name: short11
+  store_path: stores/short11.db
+  sim_name: short11
+  model_commit: 27d72461e3fbea09a933eae7430fabfff562e23c
+  computed_outcomes:
+    bond_error:
+      result: PASS
+      measured_value: 8.54872e-15
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=8.549e-15 <= 1e-08
+      axis:
+        id: bond_error
+        label: bond_error
+        verdict: within_tol
+        value: 8.54872e-15
+        meter: 0.9999995725640001
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999145128e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:43:39.178068+00:00'
+      inputs_hash: d6836cc8293f6d81
+      store: resolved
+- name: long11
+  store_path: stores/long11.db
+  sim_name: long11
+  model_commit: 27d72461e3fbea09a933eae7430fabfff562e23c
+  computed_outcomes:
+    bond_error:
+      result: PASS
+      measured_value: 7.99361e-15
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=7.994e-15 <= 1e-08
+      axis:
+        id: bond_error
+        label: bond_error
+        verdict: within_tol
+        value: 7.99361e-15
+        meter: 0.9999996003195
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.999992006390001e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:43:39.196117+00:00'
+      inputs_hash: 93b68a7a25a202df
+      store: resolved
+- name: fork11
+  store_path: stores/fork11.db
+  sim_name: fork11
+  model_commit: 27d72461e3fbea09a933eae7430fabfff562e23c
+  computed_outcomes:
+    bond_error:
+      result: PASS
+      measured_value: 7.10543e-15
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=7.105e-15 <= 1e-08
+      axis:
+        id: bond_error
+        label: bond_error
+        verdict: within_tol
+        value: 7.10543e-15
+        meter: 0.9999996447285
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999289457e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:43:39.243354+00:00'
+      inputs_hash: 0af2d903b04456a8
+      store: resolved
+- name: short23
+  store_path: stores/short23.db
+  sim_name: short23
+  model_commit: 27d72461e3fbea09a933eae7430fabfff562e23c
+  computed_outcomes:
+    bond_error:
+      result: PASS
+      measured_value: 8.32667e-15
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=8.327e-15 <= 1e-08
+      axis:
+        id: bond_error
+        label: bond_error
+        verdict: within_tol
+        value: 8.32667e-15
+        meter: 0.9999995836665
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999167333e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:43:39.273692+00:00'
+      inputs_hash: c17d7da663c44083
+      store: resolved
+- name: long23
+  store_path: stores/long23.db
+  sim_name: long23
+  model_commit: 27d72461e3fbea09a933eae7430fabfff562e23c
+  computed_outcomes:
+    bond_error:
+      result: PASS
+      measured_value: 7.77156e-15
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=7.772e-15 <= 1e-08
+      axis:
+        id: bond_error
+        label: bond_error
+        verdict: within_tol
+        value: 7.77156e-15
+        meter: 0.999999611422
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999222844e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:43:39.327303+00:00'
+      inputs_hash: 795c0daf2c10006f
+      store: resolved
+- name: fork23
+  store_path: stores/fork23.db
+  sim_name: fork23
+  model_commit: 27d72461e3fbea09a933eae7430fabfff562e23c
+  computed_outcomes:
+    bond_error:
+      result: PASS
+      measured_value: 9.32587e-15
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=9.326e-15 <= 1e-08
+      axis:
+        id: bond_error
+        label: bond_error
+        verdict: within_tol
+        value: 9.32587e-15
+        meter: 0.9999995337065
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999067413e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:43:39.356097+00:00'
+      inputs_hash: a0c8321336b5cc18
+      store: resolved
+- name: short37
+  store_path: stores/short37.db
+  sim_name: short37
+  model_commit: 27d72461e3fbea09a933eae7430fabfff562e23c
+  computed_outcomes:
+    bond_error:
+      result: PASS
+      measured_value: 7.88258e-15
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=7.883e-15 <= 1e-08
+      axis:
+        id: bond_error
+        label: bond_error
+        verdict: within_tol
+        value: 7.88258e-15
+        meter: 0.9999996058709999
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999211742e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:43:39.399252+00:00'
+      inputs_hash: 5e6fb2f04388daa2
+      store: resolved
+- name: long37
+  store_path: stores/long37.db
+  sim_name: long37
+  model_commit: 27d72461e3fbea09a933eae7430fabfff562e23c
+  computed_outcomes:
+    bond_error:
+      result: PASS
+      measured_value: 7.54952e-15
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=7.55e-15 <= 1e-08
+      axis:
+        id: bond_error
+        label: bond_error
+        verdict: within_tol
+        value: 7.54952e-15
+        meter: 0.999999622524
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999245048e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:43:39.431228+00:00'
+      inputs_hash: cc6662dd40e90ab7
+      store: resolved
+- name: fork37
+  store_path: stores/fork37.db
+  sim_name: fork37
+  model_commit: 27d72461e3fbea09a933eae7430fabfff562e23c
+  computed_outcomes:
+    bond_error:
+      result: PASS
+      measured_value: 7.32747e-15
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=7.327e-15 <= 1e-08
+      axis:
+        id: bond_error
+        label: bond_error
+        verdict: within_tol
+        value: 7.32747e-15
+        meter: 0.9999996336265
+        detail:
+        expected:
+          kind: value
+          value: 1e-08
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 9.99999267253e-09
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    shell:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 1.0 (violated)
+      axis:
+        id: shell
+        label: shell
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -1.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-01T15:43:39.457217+00:00'
+      inputs_hash: 93222940711a4bd8
+      store: resolved
