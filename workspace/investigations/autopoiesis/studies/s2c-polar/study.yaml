@@ -1,0 +1,74 @@
+schema_version: 4
+name: s2c-polar
+investigation: autopoiesis
+title: Polar assembly
+status: planned
+phase: Design
+kind: exploratory
+question: Can polar amphiphiles form an isolated shell from disorder?
+hypothesis: Head affinity for solvent enables closure.
+objective: Compare matched apolar populations.
+baseline:
+- name: m14seed11
+  composite: viva_autopoiesis.polar.initial
+  params:
+    mean: 0.142
+    seed: 11
+    steps: 60
+- name: m14seed23
+  composite: viva_autopoiesis.polar.initial
+  params:
+    mean: 0.142
+    seed: 23
+    steps: 60
+- name: m14seed37
+  composite: viva_autopoiesis.polar.initial
+  params:
+    mean: 0.142
+    seed: 37
+    steps: 60
+- name: m30seed11
+  composite: viva_autopoiesis.polar.initial
+  params:
+    mean: 0.3
+    seed: 11
+    steps: 60
+- name: m30seed23
+  composite: viva_autopoiesis.polar.initial
+  params:
+    mean: 0.3
+    seed: 23
+    steps: 60
+- name: m30seed37
+  composite: viva_autopoiesis.polar.initial
+  params:
+    mean: 0.3
+    seed: 37
+    steps: 60
+behavior_tests:
+- name: drift
+  measure:
+    kind: snapshot_window
+    path: drift
+  pass_if:
+    op: max_le
+    value: 1.0e-10
+- name: rise
+  measure:
+    kind: snapshot_window
+    path: rise
+  pass_if:
+    op: max_le
+    value: 1.0e-08
+- name: shell
+  measure:
+    kind: snapshot_window
+    path: shell
+  pass_if:
+    op: min_ge
+    value: 1
+embed_visualizations:
+- name: polar
+  kind: html
+  path: reference.html
+  description: Membrane fraction
