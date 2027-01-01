@@ -1,0 +1,11 @@
+schema_version: 4
+name: s2-assembly
+investigation: autopoiesis
+title: Assembly
+status: planned
+phase: Design
+kind: exploratory
+question: Does amphiphile organization generate an enclosed solvent region?
+hypothesis: Orientation stabilizes hollow structures.
+objective: Compare random mixtures with orientation disabled at matched composition.
+  Score enclosed solvent area and tracer residence across grid refinements.

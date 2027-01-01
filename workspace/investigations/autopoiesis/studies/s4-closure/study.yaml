@@ -1,0 +1,11 @@
+schema_version: 4
+name: s4-closure
+investigation: autopoiesis
+title: Closure
+status: planned
+phase: Design
+kind: exploratory
+question: Do retention and synthesis maintain each other?
+hypothesis: Breaking either link reduces regeneration of the other.
+objective: Independently remove selectivity or synthesis versus sham and passive vesicle.
+  Measure leakage and new boundary material.

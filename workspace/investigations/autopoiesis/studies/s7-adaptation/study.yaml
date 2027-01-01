@@ -1,0 +1,12 @@
+schema_version: 4
+name: s7-adaptation
+investigation: autopoiesis
+title: Adaptation
+status: planned
+phase: Design
+kind: exploratory
+question: Does exposure improve subsequent viability?
+hypothesis: Prior stress improves survival on rechallenge.
+objective: Randomize matched lineages to stress or sham. Include conditioning deaths,
+  wash out external carryover and compare restricted mean lifetime in familiar and
+  novel environments.

@@ -1,4 +1,5 @@
 schema_version: 2
+plugin_version: 0.4.16  # layout compatibility target
 name: autopoiesis
 created: "2027-01-01"
 package_path: viva_autopoiesis

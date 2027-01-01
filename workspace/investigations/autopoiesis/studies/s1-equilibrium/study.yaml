@@ -1,0 +1,11 @@
+schema_version: 4
+name: s1-equilibrium
+investigation: autopoiesis
+title: Equilibrium
+status: planned
+phase: Design
+kind: exploratory
+question: Does passive transport respect the free energy balance?
+hypothesis: A sealed ideal mixture conserves mass and dissipates free energy.
+objective: Compare a sinusoidal profile with uniform and immobile controls. Require
+  relative mass drift and upward energy steps below 1e-12.

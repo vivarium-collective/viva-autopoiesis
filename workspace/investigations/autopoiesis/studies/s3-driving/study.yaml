@@ -1,0 +1,11 @@
+schema_version: 4
+name: s3-driving
+investigation: autopoiesis
+title: Driving
+status: planned
+phase: Design
+kind: exploratory
+question: Does chemical work sustain turnover?
+hypothesis: Withdrawing driving reduces replacement flux.
+objective: Switch off reservoir affinity versus sham. Track input work, dissipation
+  and labeled replacement over equal windows.

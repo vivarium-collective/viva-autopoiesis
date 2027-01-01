@@ -1,0 +1,5 @@
+depends_on:
+- s3-driving
+resources:
+- closure
+- original

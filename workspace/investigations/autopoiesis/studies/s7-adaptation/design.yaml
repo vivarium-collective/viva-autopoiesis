@@ -1,0 +1,4 @@
+depends_on:
+- s6-disintegration
+resources:
+- history

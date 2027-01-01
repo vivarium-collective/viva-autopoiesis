@@ -1,0 +1,6 @@
+depends_on:
+- s1-equilibrium
+resources:
+- code
+- spatial
+- vesicles

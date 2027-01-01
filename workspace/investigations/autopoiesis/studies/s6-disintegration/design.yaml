@@ -1,0 +1,5 @@
+depends_on:
+- s5-individuality
+resources:
+- history
+- spatial

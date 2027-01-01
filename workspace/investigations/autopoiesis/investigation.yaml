@@ -1,0 +1,17 @@
+schema_version: 2
+name: autopoiesis
+title: Emergence of a self-producing spatial individual
+created: '2027-01-01'
+status: planned
+question: When does driven molecular chemistry spontaneously form an individual that
+  renews itself and adapts?
+hypothesis: Reciprocal maintenance of selective retention and molecular production
+  enables persistence through turnover.
+studies:
+- s1-equilibrium
+- s2-assembly
+- s3-driving
+- s4-closure
+- s5-individuality
+- s6-disintegration
+- s7-adaptation

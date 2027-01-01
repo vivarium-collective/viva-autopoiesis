@@ -1,0 +1,11 @@
+schema_version: 4
+name: s5-individuality
+investigation: autopoiesis
+title: Individuality
+status: planned
+phase: Design
+kind: exploratory
+question: Can a spatial individual arise without a seed?
+hypothesis: Unseeded mixtures produce persistent enclosed regions with local renewal.
+objective: Compare randomized fields to seeded and passive controls. Track enclosure,
+  retention and replacement along each lineage with a read-only detector.

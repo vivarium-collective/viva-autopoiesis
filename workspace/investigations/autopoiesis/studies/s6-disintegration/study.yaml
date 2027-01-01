@@ -1,0 +1,12 @@
+schema_version: 4
+name: s6-disintegration
+investigation: autopoiesis
+title: Disintegration
+status: planned
+phase: Design
+kind: exploratory
+question: Where does repair fail?
+hypothesis: Survival depends on the duration of resource withdrawal.
+objective: Pair depletion pulses with sham histories. Measure time to persistent loss
+  of enclosure and renewal after restoration. Censor survivors and distinguish new
+  individuals.
