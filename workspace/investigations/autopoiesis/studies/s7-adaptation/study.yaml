@@ -20,5 +20,5 @@ embed_visualizations:
 - name: s7-adaptation-reference
   kind: html
   view: decision
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s7-adaptation/reference.html
   description: Passive null only. Target chemistry pending.

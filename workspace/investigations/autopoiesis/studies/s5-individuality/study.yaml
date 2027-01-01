@@ -19,5 +19,5 @@ embed_visualizations:
 - name: s5-individuality-reference
   kind: html
   view: decision
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s5-individuality/reference.html
   description: Passive null only. Target chemistry pending.

@@ -70,7 +70,7 @@ behavior_tests:
 embed_visualizations:
 - name: polar
   kind: html
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s2c-polar/reference.html
   description: Membrane fraction
 runs:
 - name: m14seed11

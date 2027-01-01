@@ -308,7 +308,7 @@ behavior_tests:
 embed_visualizations:
 - name: phase
   kind: html
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s2e-phase/reference.html
   description: Closure map
 runs:
 - name: n60d96s11

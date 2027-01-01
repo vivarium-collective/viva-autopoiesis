@@ -19,5 +19,5 @@ embed_visualizations:
 - name: s4-closure-reference
   kind: html
   view: decision
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s4-closure/reference.html
   description: Passive null only. Target chemistry pending.

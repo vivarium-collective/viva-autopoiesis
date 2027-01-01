@@ -92,7 +92,7 @@ embed_visualizations:
 - name: compare
   kind: html
   view: decision
-  path: reference.html
+  url: /workspace/investigations/autopoiesis/studies/s2b-vesicles/reference.html
   description: Paired nematic and isotropic fields
 runs:
 - name: random11
