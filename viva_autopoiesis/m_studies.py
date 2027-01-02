@@ -1,4 +1,4 @@
-"""Run and grade the membrane studies (m1-m3): python -m viva_autopoiesis.m_studies <study> [record|grade]
+"""Run and grade the membrane studies (m-series): python -m viva_autopoiesis.m_studies <study> [record|grade]
 
 The arms, seeds and thresholds live in each study.yaml and are committed before `record` runs.
 Pilot seeds (1-3) are never reused here.
@@ -23,7 +23,7 @@ Y.preserve_quotes = True
 Y.width = 4096
 
 
-def observe(frames, L):
+def observe(frames, L, params=None):
     """One row per stored frame, plus the run-level numbers the tests read."""
     for f in frames:
         f['n0'] = len(frames[0]['ids'])
@@ -44,6 +44,12 @@ def observe(frames, L):
         replacements=min(d2 for d2 in [flux[-1][3] / np.mean([r['lipids'] for r in rows])]),
         net_flux_sigma=max(net), turnovers_late=float(d.sum()),
         lipid_drift=abs(np.mean([r['lipids'] for r in rows[-n // 4:]]) / np.mean([r['lipids'] for r in rows[n // 2:3 * n // 4]]) - 1))
+    p = params or {}
+    late = [r['body'] for r in rows[-max(1, n // 4):]]
+    out['body_mean_late'] = np.mean(late)
+    if p.get('feed') and p.get('kw'):  # distance from the size set by supply over breakdown
+        out['size_error'] = abs(np.mean(late) / (float(p['feed']) / float(p['kw'])) - 1)
+    out['lumen_mean_late'] = np.mean([r['lumen'] for r in rows[-max(1, n // 4):]])
     return rows, {k: float(v) for k, v in out.items()}
 
 
@@ -66,7 +72,7 @@ def record(slug):
             p = {k: (float(v) if isinstance(v, float) else v) for k, v in arm['params'].items()}
             start = time.time()
             raw = S / 'stores' / f'{name}.bin'
-            rows, out = observe(M.run(raw, core, seed=seed, **p), p['box'])
+            rows, out = observe(M.run(raw, core, seed=seed, **p), p['box'], p)
             (S / 'stores' / f'{name}.json').write_text(json.dumps(dict(summary=out, frames=rows)))
             # each arm is graded only on its own observables, so they carry the arm's name
             named = {f"{arm['name']}_{k}": v for k, v in out.items()}
