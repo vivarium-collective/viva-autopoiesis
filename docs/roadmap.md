@@ -31,7 +31,7 @@ Order: m4, then m5; m6, then m7; m8 can run alongside. Costs are for one core at
 | m5-precarious | Is there a size below which returning the fuel cannot save it? | m4 | the unperturbed arm is not steady | about 18 |
 | m6-closing | How large must a sheet be to close, and does a dispersed start get there? | m1 | critical size above 8,000 lipids: change the lipid, not the system size | about 30 |
 | m7-genesis | Do dispersed parts give a vesicle that then maintains itself? All four requirements | m4, m6 | either parent fails | about 50 or more |
-| m8-ledger | Is the vesicle balanced at zero drive, and what does holding it cost? | m3 | net cycle at zero drive: fix the solver before any claim | about 4 |
+| m8-ledger | Is the vesicle balanced at zero drive, and what does holding it cost? | m3 | net cycle at zero drive: fix the solver before any claim | graded: balanced at zero drive, ledger margin failed |
 | s7-adaptation | Parked until m4 and m7 pass | m7 | | parked |
 
 ## What the pilots taught (one seed each, not graded)
@@ -47,6 +47,15 @@ Order: m4, then m5; m6, then m7; m8 can run alongside. Costs are for one core at
 - **Flip-flop limits growth from inside.** Lipid made inside enters the inner leaflet and must flip.
   Measured flip is about 4.3e-4 per inner lipid per unit time at T = 1.1 and 1.1e-3 at T = 1.2; supply at
   breakdown rate k needs 2.3 k. At T = 1.2 and k = 2e-4 there is room to spare.
+
+## First full-length runs (seed 101; m4 is not graded until all nine runs are in)
+
+- **m4.** Starts at 1,650 and 1,050 lipids average 1,308 and 1,280 over the last quarter against a target of
+  1,300, with five replacements, one body and all catalysts kept. Openness fell to 0.55 once in the small
+  start, close to the 0.5 mark. With the catalyst outside, the largest body shrinks.
+- **m8.** No cycle without drive. With a 2 kT drive the event counts show 1.15 to 1.49 kT; the gap is in the
+  fuel reaction. Lipid is in balance with the membrane at an activity near 5.5e-5 (T = 1.2), so nearly all of the
+  55 kT drive used in m4 goes into making breakdown one-way.
 
 ## Known obstacles
 

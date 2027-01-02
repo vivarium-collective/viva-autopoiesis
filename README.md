@@ -39,11 +39,11 @@ passive controls.
 |---|---|---|
 | **m1** Membrane | Is the membrane closed, fluid and able to hold an inside? Does it form from a dispersed start? | see `studies/m1-membrane` |
 | **m3** Turnover | Do the reactions balance without drive? Does a vesicle survive when its lipid is made outside it? | see `studies/m3-turnover` |
-| **m4** Closure | With a finite fuel feed, does the vesicle set and hold its own size from both sides? | designed, not run |
+| **m4** Closure | With a finite fuel feed, does the vesicle set and hold its own size from both sides? | running, 2 of 9 runs done |
 | **m5** Precarious | Fuel withdrawn, then returned: is there a point of no return? | designed, needs m4 |
 | **m6** Closing | How large must a sheet be to close by itself? | designed, not run |
 | **m7** Genesis | From dispersed parts to a self-making vesicle | designed, needs m4 and m6 |
-| **m8** Ledger | Balance at zero drive, and the cost of holding together | designed, not run |
+| **m8** Ledger | Balance at zero drive, and the cost of holding together | graded, see `studies/m8-ledger` |
 
 Retention (once planned as m2) is tested inside m1.
 

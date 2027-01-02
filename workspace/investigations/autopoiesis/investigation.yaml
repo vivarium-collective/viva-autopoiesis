@@ -790,9 +790,9 @@ model_versions:
     arm: placed_vesicle
   resolves: false
 cycle_state:
-  generated_at: '2027-01-02T12:30:33+00:00'
+  generated_at: '2027-01-02T15:46:52+00:00'
   closed: false
-  frontier_size: 121
+  frontier_size: 123
   next_action:
     op: branch
     kind: unaddressed_criterion
@@ -813,23 +813,23 @@ cycle_state:
   - source: m7-genesis
     action: branch
     score: 0.35
-  - source: m8-ledger
-    action: branch
-    score: 0.35
   - source: claim:m4-closure
     action: test
     score: 0.28
   - source: claim:m6-closing
     action: test
     score: 0.2
+  - source: m1-membrane
+    action: revise
+    score: 0.19
   suggestions:
     ready: 0
-    awaiting_expert: 6
+    awaiting_expert: 5
   diagnosis:
     flags:
     - planner_limited
     - validation_limited
-    validator_pass_rate: 0.3787878787878788
+    validator_pass_rate: 0.36764705882352944
   execution_plan:
   - source: m1-membrane
     action: branch
@@ -856,11 +856,6 @@ cycle_state:
     score: 0.35
     consequence: simulation+study
     command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m7-genesis --workspace <ws>
-  - source: m8-ledger
-    action: branch
-    score: 0.35
-    consequence: simulation+study
-    command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m8-ledger --workspace <ws>
   - source: claim:m4-closure
     action: test
     score: 0.28
@@ -871,8 +866,13 @@ cycle_state:
     score: 0.2
     consequence: simulation
     command: vivarium-workbench run study m6-closing --workspace <ws>
+  - source: m1-membrane
+    action: revise
+    score: 0.19
+    consequence: review
+    command: <address the validator's recommendation>; discover resolve <inv> validation_finding m1-membrane --rationale '…'
   validator_census:
-    failed: 76
+    failed: 78
     inconclusive: 6
     passed: 26
   drift:
@@ -886,17 +886,17 @@ cycle_state:
     scientifically_resolved: true
     discovery_active: false
   closure_reasons:
-    workflow_complete: 6 unmet criteria, 0 open gap(s)
+    workflow_complete: 5 unmet criteria, 0 open gap(s)
     evidence_sufficient: all claims rest on verified evidence
     model_adequate: no claim fails its adequacy gate
     scientifically_resolved: no open challenge, inadequate or provisional-only claim
     discovery_active: no discovery in progress
   scientific_agenda: []
   frontier_queues:
-    scientific_agenda: 6
-    obligations: 6
-    diagnostics: 75
-    action_frontier: 34
+    scientific_agenda: 5
+    obligations: 5
+    diagnostics: 78
+    action_frontier: 35
   viz_census:
     fresh: 25
     stale: 0
@@ -904,7 +904,7 @@ cycle_state:
     broken: 0
     untracked_files: 0
     proposals:
-      open: 34
+      open: 35
       accepted: 0
       built: 0
   viz_appropriateness:
@@ -923,7 +923,7 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: 6691ec16
+      basis: 790be0ee
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
@@ -1029,8 +1029,8 @@ cycle_state:
     versions:
       grader: 3-freshness
       resolver: '1'
-    inputs_hash: 9e6fe16f8cc1bb76
-    computed_at: '2027-01-02T12:30:33.918116+00:00'
+    inputs_hash: 3fc7adabfd816a4e
+    computed_at: '2027-01-02T15:46:52.822774+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -2199,6 +2199,68 @@ cycle_proposals:
   approval: review
   history:
   - at: '2027-01-02T12:30:31Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m8-ledger:41e62153
+  status: proposed
+  study: m8-ledger
+  source:
+    kind: gate_uncovered
+    behavior_test: ledger-closes
+    observable: driven_affinity_gap
+  suggested:
+    form: band_overlay
+    title: driven_affinity_gap (band overlay)
+    data_source:
+      observable: driven_affinity_gap
+      run_ids:
+      - seed101
+      - seed102
+      - seed103
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m8-ledger
+  approval: review
+  history:
+  - at: '2027-01-02T15:46:50Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m8-ledger:6cf65036
+  status: proposed
+  study: m8-ledger
+  source:
+    kind: gate_uncovered
+    behavior_test: no-drive-no-cycle
+    observable: no_drive_affinity_sigma
+  suggested:
+    form: band_overlay
+    title: no_drive_affinity_sigma (band overlay)
+    data_source:
+      observable: no_drive_affinity_sigma
+      run_ids:
+      - seed101
+      - seed102
+      - seed103
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m8-ledger
+  approval: review
+  history:
+  - at: '2027-01-02T15:46:50Z'
     event: proposed
     by: engine
   built:
