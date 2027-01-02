@@ -77,3 +77,370 @@ readouts:
 - name: body_share_late
   description: Smallest share of lipids in the largest aggregate over the last half of the run.
   status: derived-needed
+runs:
+- name: seed101
+  store_path: stores/seed101.db
+  sim_name: seed101
+  model_commit: 44aca8618e26e7162360e9f751f40930f6816b85
+  computed_outcomes:
+    no-drive-no-flux:
+      result: PASS
+      measured_value: 1.3265
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=1.326 <= 3.5
+      axis:
+        id: no-drive-no-flux
+        label: no-drive-no-flux
+        verdict: within_tol
+        value: 1.3265
+        meter: 0.8105
+        detail:
+        expected:
+          kind: value
+          value: 3.5
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 2.1734999999999998
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    drive-makes-flux:
+      result: PASS
+      measured_value: 36.9865
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=36.99 >= 10.0
+      axis:
+        id: drive-makes-flux
+        label: drive-makes-flux
+        verdict: within_tol
+        value: 36.9865
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 10.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 26.9865
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    every-lipid-replaced:
+      result: PASS
+      measured_value: 5.77176
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=5.772 >= 5.0
+      axis:
+        id: every-lipid-replaced
+        label: every-lipid-replaced
+        verdict: within_tol
+        value: 5.77176
+        meter: 0.5771759999999999
+        detail:
+        expected:
+          kind: value
+          value: 5.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.7717599999999996
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    closed-through-turnover:
+      result: FAIL
+      measured_value: 0.127083
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1271 >= 0.9 (violated)
+      axis:
+        id: closed-through-turnover
+        label: closed-through-turnover
+        verdict: mismatch
+        value: 0.127083
+        meter: 0.07060166666666662
+        detail:
+        expected:
+          kind: value
+          value: 0.9
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.7729170000000001
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T06:20:28.384869+00:00'
+      inputs_hash: 5335d198e0707c12
+      store: resolved
+- name: seed102
+  store_path: stores/seed102.db
+  sim_name: seed102
+  model_commit: 44aca8618e26e7162360e9f751f40930f6816b85
+  computed_outcomes:
+    no-drive-no-flux:
+      result: PASS
+      measured_value: 0.274015
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.274 <= 3.5
+      axis:
+        id: no-drive-no-flux
+        label: no-drive-no-flux
+        verdict: within_tol
+        value: 0.274015
+        meter: 0.960855
+        detail:
+        expected:
+          kind: value
+          value: 3.5
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 3.225985
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    drive-makes-flux:
+      result: PASS
+      measured_value: 35.8887
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=35.89 >= 10.0
+      axis:
+        id: drive-makes-flux
+        label: drive-makes-flux
+        verdict: within_tol
+        value: 35.8887
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 10.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 25.8887
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    every-lipid-replaced:
+      result: PASS
+      measured_value: 5.86604
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=5.866 >= 5.0
+      axis:
+        id: every-lipid-replaced
+        label: every-lipid-replaced
+        verdict: within_tol
+        value: 5.86604
+        meter: 0.586604
+        detail:
+        expected:
+          kind: value
+          value: 5.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.8660399999999999
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    closed-through-turnover:
+      result: FAIL
+      measured_value: 0.142391
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1424 >= 0.9 (violated)
+      axis:
+        id: closed-through-turnover
+        label: closed-through-turnover
+        verdict: mismatch
+        value: 0.142391
+        meter: 0.07910611111111115
+        detail:
+        expected:
+          kind: value
+          value: 0.9
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.757609
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T06:20:28.400944+00:00'
+      inputs_hash: 2d7e9026bef76696
+      store: resolved
+- name: seed103
+  store_path: stores/seed103.db
+  sim_name: seed103
+  model_commit: 44aca8618e26e7162360e9f751f40930f6816b85
+  computed_outcomes:
+    no-drive-no-flux:
+      result: PASS
+      measured_value: 0.136165
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.1362 <= 3.5
+      axis:
+        id: no-drive-no-flux
+        label: no-drive-no-flux
+        verdict: within_tol
+        value: 0.136165
+        meter: 0.9805478571428572
+        detail:
+        expected:
+          kind: value
+          value: 3.5
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 3.363835
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    drive-makes-flux:
+      result: PASS
+      measured_value: 36.2355
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=36.24 >= 10.0
+      axis:
+        id: drive-makes-flux
+        label: drive-makes-flux
+        verdict: within_tol
+        value: 36.2355
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 10.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 26.235500000000002
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    every-lipid-replaced:
+      result: PASS
+      measured_value: 5.82119
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=5.821 >= 5.0
+      axis:
+        id: every-lipid-replaced
+        label: every-lipid-replaced
+        verdict: within_tol
+        value: 5.82119
+        meter: 0.5821189999999999
+        detail:
+        expected:
+          kind: value
+          value: 5.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.8211899999999996
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    closed-through-turnover:
+      result: FAIL
+      measured_value: 0.129191
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.1292 >= 0.9 (violated)
+      axis:
+        id: closed-through-turnover
+        label: closed-through-turnover
+        verdict: mismatch
+        value: 0.129191
+        meter: 0.07177277777777774
+        detail:
+        expected:
+          kind: value
+          value: 0.9
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.7708090000000001
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T06:20:28.418500+00:00'
+      inputs_hash: ac9174a3208822c2
+      store: resolved

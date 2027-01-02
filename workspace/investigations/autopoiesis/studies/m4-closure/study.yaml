@@ -1,0 +1,95 @@
+schema_version: 4
+name: m4-closure
+investigation: autopoiesis
+title: Made from within
+status: planned
+phase: Design
+kind: exploratory
+question: |
+  Does lipid made by a catalyst held inside sustain a single vesicle, and does the vesicle set its own size?
+hypothesis: |
+  A catalyst held inside keeps all new lipid in one body. Without a size-limiting mechanism the size is unstable, so large vesicles grow and small ones shrink until the catalyst escapes.
+objective: |
+  Start the same chemistry from a small and a large vesicle and ask for one common size, held through five replacements of every lipid. Move the catalyst outside as the control.
+assumptions:
+- text: The catalyst speeds the forward and reverse fuel reaction equally near itself, so detailed balance is kept. It has no rule about being inside.
+pipeline_gate:
+  prerequisites: [{study: m3-turnover, condition: no drive gives no net flux, relation: builds-on}]
+  enables: [s7-adaptation]
+  proceed_condition: |
+    Both starts converge on one size and stay closed through five replacements. Otherwise report which way the size runs.
+baseline:
+- name: placed_vesicle
+  composite: viva_autopoiesis.membrane3d.initial
+  params: {start: vesicle, radius: 9, n: 1000, box: 32}
+# Seeds 1-3 were used for pilots and are not reused.
+simulation_set_seeds: [101, 102, 103]
+variants:
+- name: large
+  diff_from_baseline: 1,000 lipids, ten catalyst beads inside.
+  params: {start: vesicle, radius: 9, n: 1000, box: 36, rcat: 2, zf: 0.05, kf: 0.25, zw: 1.0e-26, bw: 1.7e+18, kw: 0.0002, every: 50000, steps: 2500000, inside: 10, rin: 4}
+- name: small
+  diff_from_baseline: 650 lipids, ten catalyst beads inside.
+  params: {start: vesicle, radius: 7.4, n: 650, box: 36, rcat: 2, zf: 0.05, kf: 0.25, zw: 1.0e-26, bw: 1.7e+18, kw: 0.0002, every: 50000, steps: 2500000, inside: 10, rin: 2.8}
+- name: catalyst_outside
+  diff_from_baseline: 1,000 lipids, ten catalyst beads outside.
+  params: {start: vesicle, radius: 9, n: 1000, box: 36, rcat: 2, zf: 0.05, kf: 0.25, zw: 1.0e-26, bw: 1.7e+18, kw: 0.0002, every: 50000, steps: 2500000, solutes: 10, rout: 12}
+behavior_tests:
+- name: large-stays-one-body
+  classification: primary
+  question: Does the large vesicle hold 90 percent of all lipid through the last half?
+  measure: {kind: snapshot_window, path: large_body_share_late}
+  pass_if:
+    op: min_ge
+    value: 0.9
+    provenance: {kind: theory, note: "Same mark as m3."}
+- name: small-stays-one-body
+  classification: primary
+  question: Does the small vesicle do the same?
+  measure: {kind: snapshot_window, path: small_body_share_late}
+  pass_if:
+    op: min_ge
+    value: 0.9
+    provenance: {kind: theory, note: "Same mark as m3."}
+- name: every-lipid-replaced
+  classification: primary
+  question: Is the material replaced at least five times?
+  measure: {kind: snapshot_window, path: large_replacements}
+  pass_if:
+    op: min_ge
+    value: 5
+    provenance: {kind: theory, note: "Lipids broken over mean lipid count."}
+- name: catalyst-is-kept
+  classification: primary
+  question: Are the catalysts still inside at the end?
+  measure: {kind: snapshot_window, path: large_solutes_lost}
+  pass_if:
+    op: max_le
+    value: 0.1
+    provenance: {kind: theory, note: "One of ten may leave."}
+- name: size-has-settled
+  classification: primary
+  question: Is the large vesicle steady over the last half?
+  measure: {kind: snapshot_window, path: large_lipid_drift}
+  pass_if:
+    op: max_le
+    value: 0.05
+    provenance: {kind: theory, note: "Mean of the last quarter against the one before. The common-size comparison is made across arms in the finding."}
+- name: outside-catalyst-fails
+  classification: primary
+  question: Does moving the catalyst outside break the single body?
+  measure: {kind: snapshot_window, path: catalyst_outside_body_share_late}
+  pass_if:
+    op: max_le
+    value: 0.8
+    provenance: {kind: theory, note: "Control for the role of the inside."}
+readouts:
+- name: body_share_late
+  description: Smallest share of lipids in the largest aggregate over the last half of the run.
+  status: derived-needed
+- name: lipid_drift
+  description: Relative change in mean lipid count between the last two quarters.
+  status: derived-needed
+- name: solutes_lost
+  description: Share of catalysts that start inside and are not inside at the end.
+  status: derived-needed

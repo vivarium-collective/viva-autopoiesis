@@ -22,6 +22,7 @@ studies:
 - s6-disintegration
 - m1-membrane
 - m3-turnover
+- m4-closure
 - s7-adaptation
 model_versions:
 - id: mv:cefe9b9002811337
@@ -1600,9 +1601,9 @@ acceptance_criteria:
 - behavior: no-drive-no-flux
   statement: With fuel and waste reservoirs equal, every net reaction flux is zero within error
   study: m3-turnover
-- behavior: closed-through-turnover
+- behavior: large-stays-one-body
   statement: The membrane stays closed while every lipid is replaced at least five times, at a size that does not depend on the start
-  status: 'needs study: m4-closure'
-- behavior: self-made-from-within
-  statement: Lipid made by a catalyst held inside is what sustains it; releasing the catalyst ends it
-  status: 'needs study: m4-closure'
+  study: m4-closure
+- behavior: size-has-settled
+  statement: 'The size is set by the chemistry: small and large starts settle at one value'
+  study: m4-closure
