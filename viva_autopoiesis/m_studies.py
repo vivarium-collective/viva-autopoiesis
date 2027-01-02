@@ -42,12 +42,15 @@ def observe(frames, L, params=None):
         neighbours_kept=M.neighbours_kept(mid, end, L),
         solutes_lost=1 - rows[-1]['solutes_in'] / first if first else 0.,
         solutes_in_start=first, solutes_in_end=rows[-1]['solutes_in'],
-        # net fuel-to-waste cycles: growth or evaporation cancels, a true cycle does not
-        cycle_sigma=abs((d[0] - d[1]) - (d[2] - d[3])) / max(1, np.sqrt(d.sum())),
         replacements=min(d2 for d2 in [flux[-1][3] / np.mean([r['lipids'] for r in rows])]),
         net_flux_sigma=max(net), turnovers_late=float(d.sum()),
         lipid_drift=abs(np.mean([r['lipids'] for r in rows[-n // 4:]]) / np.mean([r['lipids'] for r in rows[n // 2:3 * n // 4]]) - 1))
     p = params or {}
+    if min(d) > 0:  # free energy per cycle, in kT, read from event counts: each ratio is z/z* whatever the size
+        out['affinity'] = np.log(d[0] / d[1]) - np.log(d[2] / d[3])
+        out['affinity_sigma'] = abs(out['affinity']) / np.sqrt((1 / d).sum())
+        if p.get('zf') and p.get('zw'):
+            out['affinity_gap'] = abs(out['affinity'] - np.log(float(p['zf']) / float(p['zw'])))
     late = [r['body'] for r in rows[-max(1, n // 4):]]
     out['body_mean_late'] = np.mean(late)
     if p.get('feed') and p.get('kw'):  # distance from the size set by supply over breakdown

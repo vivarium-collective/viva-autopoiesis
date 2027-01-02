@@ -1,23 +1,23 @@
 schema_version: 4
 name: m8-ledger
 investigation: autopoiesis
-title: The full thermodynamic ledger
+title: The thermodynamic ledger of a vesicle
 status: planned
 phase: Design
 kind: exploratory
 question: |
-  Is a vesicle with an internal catalyst balanced when the drive is zero, and what does holding it together cost?
+  Is a vesicle with an internal catalyst balanced when the drive is zero, and does the free energy read from its reactions match the drive imposed on it?
 hypothesis: |
-  With fuel and waste at equal activity no net lipid is made or broken and the vesicle relaxes to equilibrium. Holding it costs the fuel-to-waste drive times J.
+  With fuel and waste at equal activity no cycle runs. With a drive of 2 kT the make-to-break ratios of the two reactions differ by 2 kT.
 objective: |
-  Extend the m3 balance test from a small gas to a catalysed vesicle, then report free energy spent per lipid lifetime, counting every reaction.
+  Hold fuel and waste near the activity at which a lipid is in balance with the membrane, so that all four reaction directions happen often enough to count.
 assumptions:
-- text: Free energy is counted from events, where each completed fuel-to-waste cycle dissipates T ln(zf/zw). There are no other chemical flows in the model.
+- text: At balance each reaction makes and breaks lipid in the ratio z/z*, whatever its rate, so the difference of log ratios is the free energy per cycle. The balance activity z* = 5.5e-5 was measured first by trial insertion and removal.
 pipeline_gate:
   prerequisites: [{study: m3-turnover, condition: balance in a small system, relation: builds-on}]
   enables: [m7-genesis]
   proceed_condition: |
-    No net flux at zero drive inside a vesicle; the ledger closes within counting error.
+    No cycle at zero drive, and a 2 kT drive is recovered from the event counts.
 baseline:
 - name: placed_vesicle
   composite: viva_autopoiesis.membrane3d.initial
@@ -26,24 +26,50 @@ baseline:
 simulation_set_seeds: [101, 102, 103]
 variants:
 - name: no_drive
-  diff_from_baseline: Vesicle and internal catalyst with fuel and waste at equal activity. The activity must first be calibrated to lipid coexistence so the vesicle neither grows nor evaporates quickly.
-  params: {start: vesicle, T: 1.2, n: 1000, radius: 9, inside: 10, rin: 4, box: 32, rcat: 2, zf: 0.0003, zw: 0.0003, kf: 5, kw: 0.02, bf: 1, bw: 1000, every: 10000, steps: 600000}
+  diff_from_baseline: Fuel and waste at the same activity, near balance.
+  params: {start: vesicle, T: 1.2, n: 1000, radius: 9, inside: 10, rin: 4, box: 32, rcat: 2, kf: 2, kw: 0.02, bf: 1.2e+6, bw: 1.2e+6, every: 8000, steps: 160000, zf: 5.5e-5, zw: 5.5e-5}
+- name: driven
+  diff_from_baseline: Fuel above and waste below balance, 2 kT apart, chosen so the vesicle neither grows nor shrinks quickly.
+  params: {start: vesicle, T: 1.2, n: 1000, radius: 9, inside: 10, rin: 4, box: 32, rcat: 2, kf: 2, kw: 0.02, bf: 1.2e+6, bw: 1.2e+6, every: 8000, steps: 160000, zf: 9.7e-5, zw: 1.31e-5}
 behavior_tests:
 - name: no-drive-no-cycle
   classification: primary
-  question: Is the net fuel-to-waste cycle zero?
-  measure: {kind: snapshot_window, path: no_drive_cycle_sigma}
+  question: Is the free energy per cycle zero without drive?
+  measure: {kind: snapshot_window, path: no_drive_affinity_sigma}
   pass_if:
     op: max_le
     value: 3.5
-    provenance: {kind: theory, note: "Net cycles over root of total events; growth or evaporation moves both reactions the same way and is not a cycle."}
+    provenance: {kind: theory, note: "Detailed balance; standard errors from event counts."}
+- name: driven-cycle-is-seen
+  classification: primary
+  question: Is the cycle detected with a 2 kT drive?
+  measure: {kind: snapshot_window, path: driven_affinity_sigma}
+  pass_if:
+    op: min_ge
+    value: 5
+    provenance: {kind: theory, note: "Shows that the first test could have failed."}
+- name: ledger-closes
+  classification: primary
+  question: Does the measured free energy match the imposed drive?
+  measure: {kind: snapshot_window, path: driven_affinity_gap}
+  pass_if:
+    op: max_le
+    value: 0.5
+    provenance: {kind: theory, note: "ln(zf/zw) = 2.0; some may be lost to imbalance between leaflets."}
 readouts:
-- name: cycle_sigma
-  description: Lipids made by fuel and broken to waste, minus the reverse, over the square root of total events.
+- name: affinity_sigma
+  description: Free energy per fuel-to-waste cycle over its standard error, last half of the run.
+  status: derived-needed
+- name: affinity_gap
+  description: Measured free energy per cycle minus ln(zf/zw), absolute, in kT.
   status: derived-needed
 observables:
-- name: no_drive_cycle_sigma
-  path: no_drive_cycle_sigma
+- name: no_drive_affinity_sigma
+  path: no_drive_affinity_sigma
+- name: driven_affinity_sigma
+  path: driven_affinity_sigma
+- name: driven_affinity_gap
+  path: driven_affinity_gap
 parent_studies:
 - m3-turnover
 seeded_from:

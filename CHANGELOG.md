@@ -17,7 +17,8 @@ the original wording kept beside them; grades and stored data unchanged; S7 park
 implicit-solvent membrane model with reversible fuel and waste reactions (`membrane3d.cpp`), and the
 studies m1, m3 (graded) and m4-m8 (designs only). m4 was redesigned before any graded run: unlimited fuel
 gave no steady size in pilots, so fuel now arrives at a finite rate. Adds an openness test, a timed fuel gap
-and a net-cycle statistic. The statement below that an S3 run had not happened was
+and a net-cycle statistic. m8 was redesigned before any graded run: the earlier zero-drive arm used an activity
+about five times too high and an energy barrier that no membrane lipid could cross, so it would only have tested free lipids. Runs now checkpoint. The statement below that an S3 run had not happened was
 true at v0.3.6.
 
 ## v0.3.6 — S2g · 2D reference
