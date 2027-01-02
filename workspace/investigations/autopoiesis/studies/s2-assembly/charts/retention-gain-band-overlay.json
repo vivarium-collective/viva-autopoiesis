@@ -1,0 +1,63 @@
+{
+  "band": {
+    "kind": "lower",
+    "value": 0.1
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "retention_gain",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "pair11_64",
+      "result": "PASS",
+      "run_id": "pair11_64",
+      "value": 0.109788
+    },
+    {
+      "arm": "baseline",
+      "label": "pair11_96",
+      "result": "PASS",
+      "run_id": "pair11_96",
+      "value": 0.120604
+    },
+    {
+      "arm": "baseline",
+      "label": "pair23_64",
+      "result": "PASS",
+      "run_id": "pair23_64",
+      "value": 0.110407
+    },
+    {
+      "arm": "baseline",
+      "label": "pair23_96",
+      "result": "PASS",
+      "run_id": "pair23_96",
+      "value": 0.120978
+    },
+    {
+      "arm": "baseline",
+      "label": "pair37_64",
+      "result": "PASS",
+      "run_id": "pair37_64",
+      "value": 0.115152
+    },
+    {
+      "arm": "baseline",
+      "label": "pair37_96",
+      "result": "PASS",
+      "run_id": "pair37_96",
+      "value": 0.12583
+    }
+  ],
+  "run_ids": [
+    "pair11_64",
+    "pair11_96",
+    "pair23_64",
+    "pair23_96",
+    "pair37_64",
+    "pair37_96"
+  ],
+  "test": "retention_gain",
+  "title": "retention_gain (band overlay)"
+}

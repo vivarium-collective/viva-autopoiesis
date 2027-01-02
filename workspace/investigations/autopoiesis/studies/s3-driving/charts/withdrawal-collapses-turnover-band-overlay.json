@@ -1,0 +1,39 @@
+{
+  "band": {
+    "kind": "upper",
+    "value": 0.65
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "turnover_ratio_withdrawn_over_driven",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "s3seed11",
+      "result": "PASS",
+      "run_id": "s3seed11",
+      "value": 0.548865
+    },
+    {
+      "arm": "baseline",
+      "label": "s3seed23",
+      "result": "PASS",
+      "run_id": "s3seed23",
+      "value": 0.548802
+    },
+    {
+      "arm": "baseline",
+      "label": "s3seed37",
+      "result": "PASS",
+      "run_id": "s3seed37",
+      "value": 0.548284
+    }
+  ],
+  "run_ids": [
+    "s3seed11",
+    "s3seed23",
+    "s3seed37"
+  ],
+  "test": "withdrawal-collapses-turnover",
+  "title": "turnover_ratio_withdrawn_over_driven (band overlay)"
+}

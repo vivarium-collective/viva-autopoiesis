@@ -2,8 +2,8 @@ schema_version: 4
 name: m1-membrane
 investigation: autopoiesis
 title: A fluid membrane with an inside
-status: in-progress
-phase: Evaluate
+status: complete
+phase: Decide
 kind: exploratory
 question: |
   Do these lipids form a closed membrane that is fluid and holds an inside, and do they do it from a dispersed start?
@@ -88,3 +88,524 @@ readouts:
 - name: lumen_min_late
   description: Smallest probe-accessible enclosed volume over the last half of the run.
   status: derived-needed
+runs:
+- name: seed101
+  store_path: stores/seed101.db
+  sim_name: seed101
+  model_commit: 44aca8618e26e7162360e9f751f40930f6816b85
+  computed_outcomes:
+    inside-is-retained:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 0.1
+      axis:
+        id: inside-is-retained
+        label: inside-is-retained
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.1
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.1
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    no-membrane-no-retention:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 0.8
+      axis:
+        id: no-membrane-no-retention
+        label: no-membrane-no-retention
+        verdict: within_tol
+        value: 1.0
+        meter: 0.625
+        detail:
+        expected:
+          kind: value
+          value: 0.8
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.19999999999999996
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    membrane-is-fluid:
+      result: PASS
+      measured_value: 0.0296667
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.02967 <= 0.25
+      axis:
+        id: membrane-is-fluid
+        label: membrane-is-fluid
+        verdict: within_tol
+        value: 0.0296667
+        meter: 0.9406666
+        detail:
+        expected:
+          kind: value
+          value: 0.25
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.2203333
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    cold-is-not-fluid:
+      result: PASS
+      measured_value: 0.7915
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.7915 >= 0.5
+      axis:
+        id: cold-is-not-fluid
+        label: cold-is-not-fluid
+        verdict: within_tol
+        value: 0.7915
+        meter: 0.7915
+        detail:
+        expected:
+          kind: value
+          value: 0.5
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.2915
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    closed-from-dispersed:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 50.0 (violated)
+      axis:
+        id: closed-from-dispersed
+        label: closed-from-dispersed
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 50.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -50.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T07:03:09.443016+00:00'
+      inputs_hash: 1816ca193f00da6e
+      store: resolved
+- name: seed102
+  store_path: stores/seed102.db
+  sim_name: seed102
+  model_commit: 44aca8618e26e7162360e9f751f40930f6816b85
+  computed_outcomes:
+    inside-is-retained:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 0.1
+      axis:
+        id: inside-is-retained
+        label: inside-is-retained
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.1
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.1
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    no-membrane-no-retention:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 0.8
+      axis:
+        id: no-membrane-no-retention
+        label: no-membrane-no-retention
+        verdict: within_tol
+        value: 1.0
+        meter: 0.625
+        detail:
+        expected:
+          kind: value
+          value: 0.8
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.19999999999999996
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    membrane-is-fluid:
+      result: PASS
+      measured_value: 0.037
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.037 <= 0.25
+      axis:
+        id: membrane-is-fluid
+        label: membrane-is-fluid
+        verdict: within_tol
+        value: 0.037
+        meter: 0.9259999999999999
+        detail:
+        expected:
+          kind: value
+          value: 0.25
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.213
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    cold-is-not-fluid:
+      result: PASS
+      measured_value: 0.789
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.789 >= 0.5
+      axis:
+        id: cold-is-not-fluid
+        label: cold-is-not-fluid
+        verdict: within_tol
+        value: 0.789
+        meter: 0.789
+        detail:
+        expected:
+          kind: value
+          value: 0.5
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.28900000000000003
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    closed-from-dispersed:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 50.0 (violated)
+      axis:
+        id: closed-from-dispersed
+        label: closed-from-dispersed
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 50.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -50.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T07:03:09.453861+00:00'
+      inputs_hash: 9a0977729da03eac
+      store: resolved
+- name: seed103
+  store_path: stores/seed103.db
+  sim_name: seed103
+  model_commit: 44aca8618e26e7162360e9f751f40930f6816b85
+  computed_outcomes:
+    inside-is-retained:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 0.1
+      axis:
+        id: inside-is-retained
+        label: inside-is-retained
+        verdict: within_tol
+        value: 0.0
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: 0.1
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.1
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    no-membrane-no-retention:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 0.8
+      axis:
+        id: no-membrane-no-retention
+        label: no-membrane-no-retention
+        verdict: within_tol
+        value: 1.0
+        meter: 0.625
+        detail:
+        expected:
+          kind: value
+          value: 0.8
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.19999999999999996
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    membrane-is-fluid:
+      result: PASS
+      measured_value: 0.0336667
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.03367 <= 0.25
+      axis:
+        id: membrane-is-fluid
+        label: membrane-is-fluid
+        verdict: within_tol
+        value: 0.0336667
+        meter: 0.9326666
+        detail:
+        expected:
+          kind: value
+          value: 0.25
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.2163333
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    cold-is-not-fluid:
+      result: PASS
+      measured_value: 0.777667
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.7777 >= 0.5
+      axis:
+        id: cold-is-not-fluid
+        label: cold-is-not-fluid
+        verdict: within_tol
+        value: 0.777667
+        meter: 0.777667
+        detail:
+        expected:
+          kind: value
+          value: 0.5
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.277667
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    closed-from-dispersed:
+      result: FAIL
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0 >= 50.0 (violated)
+      axis:
+        id: closed-from-dispersed
+        label: closed-from-dispersed
+        verdict: mismatch
+        value: 0.0
+        meter: 0.0
+        detail:
+        expected:
+          kind: value
+          value: 50.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -50.0
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T07:03:09.463431+00:00'
+      inputs_hash: 9c3b24b37114f599
+      store: resolved
+report:
+  confidence: medium
+  evidence_quality: aspirational
+  main_insight: >-
+    The membrane is closed, fluid and holds an inside once placed. It did not form a closed vesicle from a dispersed start at 1,000 lipids, so emergence is open.
+  caveat: >-
+    Coarse-grained implicit-solvent model in reduced units; not calibrated to a specific lipid.
+findings:
+- id: m1-fluid-inside
+  statement: >-
+    A placed 1,000-lipid vesicle is closed and fluid and holds solutes, with no retention rule in the model.
+  evidence:
+    summary: >-
+      It lost 0 of 20 solutes in every seed and kept 3 to 4 percent of lipid neighbours over 600 time units. Without attraction all 20 solutes escaped; at temperature 0.6 about 78 percent of neighbours were kept.
+    runs:
+    - seed101
+    - seed102
+    - seed103
+  supports:
+  - inside-is-retained
+  - no-membrane-no-retention
+  - membrane-is-fluid
+  - cold-is-not-fluid
+  limitations: >-
+    One vesicle size and one solute size. Holding zero of 60 losses over 1,200 time units bounds the leak rate; it does not measure it.
+- id: m1-no-closure-at-1000
+  statement: >-
+    1,000 lipids started dispersed gather into membrane patches but do not close.
+  evidence:
+    summary: >-
+      No enclosed lumen in the last half of any of three runs of 2,000 time units.
+    runs:
+    - seed101
+    - seed102
+    - seed103
+  supports:
+  - closed-from-dispersed
+  limitations: >-
+    Runs also had not merged into one patch, so this shows neither that closure is impossible nor at what size it happens. Ungraded pilots with flat patches of 1,000 to 1,800 lipids also stayed open.
+embed_visualizations:
+- name: m1-membrane-reference
+  kind: image
+  view: decision
+  url: /workspace/investigations/autopoiesis/studies/m1-membrane/reference.png
+  description: Drawn from the graded runs.
+visualizations:
+- name: closed-from-dispersed-band-overlay
+  chart: charts/closed-from-dispersed-band-overlay.png
+  spec: charts/closed-from-dispersed-band-overlay.json
+  form: band_overlay
+  title: dispersed_lumen_min_late (band overlay)
+  source:
+    observable: dispersed_lumen_min_late
+    test: closed-from-dispersed
+  generated_by: engine
+  origin:
+    ref: vp:m1-membrane:6c35193b
+    by: engine
+- name: inside-is-retained-band-overlay
+  chart: charts/inside-is-retained-band-overlay.png
+  spec: charts/inside-is-retained-band-overlay.json
+  form: band_overlay
+  title: placed_solutes_lost (band overlay)
+  source:
+    observable: placed_solutes_lost
+    test: inside-is-retained
+  generated_by: engine
+  origin:
+    ref: vp:m1-membrane:1310aa97
+    by: engine

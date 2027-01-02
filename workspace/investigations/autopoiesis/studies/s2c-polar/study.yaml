@@ -649,3 +649,28 @@ pipeline_gate:
     - shell
     evaluated_by: code
     diverges_from_authored: false
+visualizations:
+- name: rise-band-overlay
+  chart: charts/rise-band-overlay.png
+  spec: charts/rise-band-overlay.json
+  form: band_overlay
+  title: rise (band overlay)
+  source:
+    observable: rise
+    test: rise
+  generated_by: engine
+  origin:
+    ref: vp:s2c-polar:77817b27
+    by: engine
+- name: drift-band-overlay
+  chart: charts/drift-band-overlay.png
+  spec: charts/drift-band-overlay.json
+  form: band_overlay
+  title: drift (band overlay)
+  source:
+    observable: drift
+    test: drift
+  generated_by: engine
+  origin:
+    ref: vp:s2c-polar:9d82a300
+    by: engine

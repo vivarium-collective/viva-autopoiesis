@@ -1,0 +1,47 @@
+{
+  "band": {
+    "kind": "upper",
+    "value": 1e-12
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "mass_error",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "reactive",
+      "result": "PASS",
+      "run_id": "reactive",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "ideal",
+      "result": "PASS",
+      "run_id": "ideal",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "uniform",
+      "result": "PASS",
+      "run_id": "uniform",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "immobile",
+      "result": "PASS",
+      "run_id": "immobile",
+      "value": 0.0
+    }
+  ],
+  "run_ids": [
+    "reactive",
+    "ideal",
+    "uniform",
+    "immobile"
+  ],
+  "test": "mass_error",
+  "title": "mass_error (band overlay)"
+}

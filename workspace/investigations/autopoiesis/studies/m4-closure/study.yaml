@@ -93,3 +93,9 @@ readouts:
 - name: solutes_lost
   description: Share of catalysts that start inside and are not inside at the end.
   status: derived-needed
+embed_visualizations:
+- name: m4-closure-pilots
+  kind: image
+  view: decision
+  url: /workspace/investigations/autopoiesis/studies/m4-closure/pilots.png
+  description: Ungraded pilots behind this design. No graded run yet.

@@ -1,0 +1,39 @@
+{
+  "band": {
+    "kind": "lower",
+    "value": 0.01
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "turnover_advantage_driven_over_sham",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "s3seed11",
+      "result": "PASS",
+      "run_id": "s3seed11",
+      "value": 0.0473435
+    },
+    {
+      "arm": "baseline",
+      "label": "s3seed23",
+      "result": "PASS",
+      "run_id": "s3seed23",
+      "value": 0.0473538
+    },
+    {
+      "arm": "baseline",
+      "label": "s3seed37",
+      "result": "PASS",
+      "run_id": "s3seed37",
+      "value": 0.0473122
+    }
+  ],
+  "run_ids": [
+    "s3seed11",
+    "s3seed23",
+    "s3seed37"
+  ],
+  "test": "turnover-requires-work",
+  "title": "turnover_advantage_driven_over_sham (band overlay)"
+}

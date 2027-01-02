@@ -1,0 +1,39 @@
+{
+  "band": {
+    "kind": "lower",
+    "value": 20.0
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "retention_advantage_closed_over_synthesis_broken",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "s4seed11",
+      "result": "PASS",
+      "run_id": "s4seed11",
+      "value": 186.172
+    },
+    {
+      "arm": "baseline",
+      "label": "s4seed23",
+      "result": "PASS",
+      "run_id": "s4seed23",
+      "value": 185.875
+    },
+    {
+      "arm": "baseline",
+      "label": "s4seed37",
+      "result": "PASS",
+      "run_id": "s4seed37",
+      "value": 186.018
+    }
+  ],
+  "run_ids": [
+    "s4seed11",
+    "s4seed23",
+    "s4seed37"
+  ],
+  "test": "retention-requires-synthesis",
+  "title": "retention_advantage_closed_over_synthesis_broken (band overlay)"
+}

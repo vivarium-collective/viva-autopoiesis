@@ -42,7 +42,7 @@ model_versions:
   bound_to:
   - study: s1-equilibrium
     arm: reactive
-  resolves: true
+  resolves: false
 - id: mv:b154aacc087b72b3
   composite: viva_autopoiesis.domain.initial
   params:
@@ -59,7 +59,7 @@ model_versions:
   bound_to:
   - study: s1-equilibrium
     arm: ideal
-  resolves: true
+  resolves: false
 - id: mv:b6613f3b0cdb976b
   composite: viva_autopoiesis.domain.initial
   params:
@@ -76,7 +76,7 @@ model_versions:
   bound_to:
   - study: s1-equilibrium
     arm: uniform
-  resolves: true
+  resolves: false
 - id: mv:5ad1300e13947f9c
   composite: viva_autopoiesis.domain.initial
   params:
@@ -93,7 +93,7 @@ model_versions:
   bound_to:
   - study: s1-equilibrium
     arm: immobile
-  resolves: true
+  resolves: false
 - id: mv:026dda981dac6b8c
   composite: viva_autopoiesis.assembly.initial
   params:
@@ -110,7 +110,7 @@ model_versions:
     arm: pair23_64
   - study: s2-assembly
     arm: pair37_64
-  resolves: true
+  resolves: false
 - id: mv:cbb645eddb2aa0f9
   composite: viva_autopoiesis.assembly.initial
   params:
@@ -126,7 +126,7 @@ model_versions:
     arm: pair23_96
   - study: s2-assembly
     arm: pair37_96
-  resolves: true
+  resolves: false
 - id: mv:7c07dc4e01fc0c13
   composite: viva_autopoiesis.vesicles.initial
   params:
@@ -143,7 +143,7 @@ model_versions:
     arm: random23
   - study: s2b-vesicles
     arm: random37
-  resolves: true
+  resolves: false
 - id: mv:631dbd217c9f30a9
   composite: viva_autopoiesis.vesicles.initial
   params:
@@ -159,7 +159,7 @@ model_versions:
     arm: arc23
   - study: s2b-vesicles
     arm: arc37
-  resolves: true
+  resolves: false
 - id: mv:1dd12b2eed98e981
   composite: viva_autopoiesis.vesicles.initial
   params:
@@ -175,7 +175,7 @@ model_versions:
     arm: ring23
   - study: s2b-vesicles
     arm: ring37
-  resolves: true
+  resolves: false
 - id: mv:829c431aa6b9c451
   composite: viva_autopoiesis.polar.initial
   params:
@@ -192,7 +192,7 @@ model_versions:
     arm: m14seed23
   - study: s2c-polar
     arm: m14seed37
-  resolves: true
+  resolves: false
 - id: mv:2a83031175090e72
   composite: viva_autopoiesis.polar.initial
   params:
@@ -208,7 +208,7 @@ model_versions:
     arm: m30seed23
   - study: s2c-polar
     arm: m30seed37
-  resolves: true
+  resolves: false
 - id: mv:11b66ea34baf5758
   composite: viva_autopoiesis.particles.initial
   params:
@@ -225,7 +225,7 @@ model_versions:
     arm: short23
   - study: s2d-particles
     arm: short37
-  resolves: true
+  resolves: false
 - id: mv:59f6c914bc9e98e9
   composite: viva_autopoiesis.particles.initial
   params:
@@ -241,7 +241,7 @@ model_versions:
     arm: long23
   - study: s2d-particles
     arm: long37
-  resolves: true
+  resolves: false
 - id: mv:b858bfdb42f0fe12
   composite: viva_autopoiesis.particles.initial
   params:
@@ -257,7 +257,7 @@ model_versions:
     arm: fork23
   - study: s2d-particles
     arm: fork37
-  resolves: true
+  resolves: false
 - id: mv:0914e1db54345d2a
   composite: viva_autopoiesis.phase.initial
   params:
@@ -274,7 +274,7 @@ model_versions:
     arm: n60d96s23
   - study: s2e-phase
     arm: n60d96s37
-  resolves: true
+  resolves: false
 - id: mv:feccdefe5dfd0d21
   composite: viva_autopoiesis.phase.initial
   params:
@@ -290,7 +290,7 @@ model_versions:
     arm: n60d108s23
   - study: s2e-phase
     arm: n60d108s37
-  resolves: true
+  resolves: false
 - id: mv:adf8305a21bbf58e
   composite: viva_autopoiesis.phase.initial
   params:
@@ -306,7 +306,7 @@ model_versions:
     arm: n60d120s23
   - study: s2e-phase
     arm: n60d120s37
-  resolves: true
+  resolves: false
 - id: mv:3173d305bd042798
   composite: viva_autopoiesis.phase.initial
   params:
@@ -322,7 +322,7 @@ model_versions:
     arm: n60d132s23
   - study: s2e-phase
     arm: n60d132s37
-  resolves: true
+  resolves: false
 - id: mv:b65993d777720766
   composite: viva_autopoiesis.phase.initial
   params:
@@ -338,7 +338,7 @@ model_versions:
     arm: n84d96s23
   - study: s2e-phase
     arm: n84d96s37
-  resolves: true
+  resolves: false
 - id: mv:069617241c5bc951
   composite: viva_autopoiesis.phase.initial
   params:
@@ -354,7 +354,7 @@ model_versions:
     arm: n84d108s23
   - study: s2e-phase
     arm: n84d108s37
-  resolves: true
+  resolves: false
 - id: mv:7ad64e37e25794cd
   composite: viva_autopoiesis.phase.initial
   params:
@@ -370,7 +370,7 @@ model_versions:
     arm: n84d120s23
   - study: s2e-phase
     arm: n84d120s37
-  resolves: true
+  resolves: false
 - id: mv:6aa77324cf0cdd21
   composite: viva_autopoiesis.phase.initial
   params:
@@ -386,7 +386,7 @@ model_versions:
     arm: n84d132s23
   - study: s2e-phase
     arm: n84d132s37
-  resolves: true
+  resolves: false
 - id: mv:f9a739b1634a08cf
   composite: viva_autopoiesis.phase.initial
   params:
@@ -402,7 +402,7 @@ model_versions:
     arm: n108d96s23
   - study: s2e-phase
     arm: n108d96s37
-  resolves: true
+  resolves: false
 - id: mv:a85dba0fa1c1ec66
   composite: viva_autopoiesis.phase.initial
   params:
@@ -418,7 +418,7 @@ model_versions:
     arm: n108d108s23
   - study: s2e-phase
     arm: n108d108s37
-  resolves: true
+  resolves: false
 - id: mv:564f3b66dcdeb2b7
   composite: viva_autopoiesis.phase.initial
   params:
@@ -434,7 +434,7 @@ model_versions:
     arm: n108d120s23
   - study: s2e-phase
     arm: n108d120s37
-  resolves: true
+  resolves: false
 - id: mv:653b4bdfc4ba5cdd
   composite: viva_autopoiesis.phase.initial
   params:
@@ -450,7 +450,7 @@ model_versions:
     arm: n108d132s23
   - study: s2e-phase
     arm: n108d132s37
-  resolves: true
+  resolves: false
 - id: mv:8fad60260b93a43b
   composite: viva_autopoiesis.phase.initial
   params:
@@ -466,7 +466,7 @@ model_versions:
     arm: n132d96s23
   - study: s2e-phase
     arm: n132d96s37
-  resolves: true
+  resolves: false
 - id: mv:5cb204df5e6806c7
   composite: viva_autopoiesis.phase.initial
   params:
@@ -482,7 +482,7 @@ model_versions:
     arm: n132d108s23
   - study: s2e-phase
     arm: n132d108s37
-  resolves: true
+  resolves: false
 - id: mv:9af5fdb7b5c5a0c9
   composite: viva_autopoiesis.phase.initial
   params:
@@ -498,7 +498,7 @@ model_versions:
     arm: n132d120s23
   - study: s2e-phase
     arm: n132d120s37
-  resolves: true
+  resolves: false
 - id: mv:9b6ddf20ad0be5a7
   composite: viva_autopoiesis.phase.initial
   params:
@@ -514,7 +514,7 @@ model_versions:
     arm: n132d132s23
   - study: s2e-phase
     arm: n132d132s37
-  resolves: true
+  resolves: false
 - id: mv:5a5d4858408ef93e
   composite: viva_autopoiesis.isolation.run
   params:
@@ -532,7 +532,7 @@ model_versions:
     arm: p000s41
   - study: s2f-isolation
     arm: p000s53
-  resolves: true
+  resolves: false
 - id: mv:9d26111f76fa9a58
   composite: viva_autopoiesis.isolation.run
   params:
@@ -549,7 +549,7 @@ model_versions:
     arm: p001s41
   - study: s2f-isolation
     arm: p001s53
-  resolves: true
+  resolves: false
 - id: mv:11bcf61da2c5f70e
   composite: viva_autopoiesis.isolation.run
   params:
@@ -566,7 +566,7 @@ model_versions:
     arm: p010s41
   - study: s2f-isolation
     arm: p010s53
-  resolves: true
+  resolves: false
 - id: mv:9dfe4c7a4af4080c
   composite: viva_autopoiesis.isolation.run
   params:
@@ -583,7 +583,7 @@ model_versions:
     arm: p011s41
   - study: s2f-isolation
     arm: p011s53
-  resolves: true
+  resolves: false
 - id: mv:73ff0d02d59ce600
   composite: viva_autopoiesis.isolation.run
   params:
@@ -600,7 +600,7 @@ model_versions:
     arm: p100s41
   - study: s2f-isolation
     arm: p100s53
-  resolves: true
+  resolves: false
 - id: mv:b0e88250032297d8
   composite: viva_autopoiesis.isolation.run
   params:
@@ -617,7 +617,7 @@ model_versions:
     arm: p101s41
   - study: s2f-isolation
     arm: p101s53
-  resolves: true
+  resolves: false
 - id: mv:05e50486705fd99c
   composite: viva_autopoiesis.isolation.run
   params:
@@ -634,7 +634,7 @@ model_versions:
     arm: p110s41
   - study: s2f-isolation
     arm: p110s53
-  resolves: true
+  resolves: false
 - id: mv:f0c47e2324611141
   composite: viva_autopoiesis.isolation.run
   params:
@@ -651,7 +651,7 @@ model_versions:
     arm: p111s41
   - study: s2f-isolation
     arm: p111s53
-  resolves: true
+  resolves: false
 - id: mv:a5caae8d6b592b6b
   composite: viva_autopoiesis.isolation.run
   params:
@@ -666,7 +666,7 @@ model_versions:
     arm: ext120s41
   - study: s2f-isolation
     arm: ext120s11
-  resolves: true
+  resolves: false
 - id: mv:53e6cccb6e5644d5
   composite: viva_autopoiesis.isolation.run
   params:
@@ -677,7 +677,7 @@ model_versions:
   bound_to:
   - study: s2f-isolation
     arm: ext96s11
-  resolves: true
+  resolves: false
 - id: mv:e1bf5991b66c8b7a
   composite: viva_autopoiesis.reference.run
   params:
@@ -693,7 +693,7 @@ model_versions:
     arm: open23
   - study: s2g-reference
     arm: open37
-  resolves: true
+  resolves: false
 - id: mv:29c260ddb75bf358
   composite: viva_autopoiesis.reference.run
   params:
@@ -708,7 +708,7 @@ model_versions:
     arm: ring23
   - study: s2g-reference
     arm: ring37
-  resolves: true
+  resolves: false
 - id: mv:f25b98fe7500eaef
   composite: viva_autopoiesis.reference.run
   params:
@@ -723,7 +723,7 @@ model_versions:
     arm: dispersed23
   - study: s2g-reference
     arm: dispersed37
-  resolves: true
+  resolves: false
 - id: mv:a259e1922fe880af
   composite: viva_autopoiesis.reference.run
   params:
@@ -738,7 +738,7 @@ model_versions:
     arm: off23
   - study: s2g-reference
     arm: off37
-  resolves: true
+  resolves: false
 - id: mv:6f5e14907f5e48c4
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
@@ -758,114 +758,132 @@ model_versions:
     arm: passive_reference
   - study: s7-adaptation
     arm: passive_reference
-  resolves: true
+  resolves: false
+- id: mv:a747a5cfb4c7748d
+  composite: viva_autopoiesis.membrane3d.initial
+  params:
+    start: vesicle
+    radius: 9
+    n: 1000
+    box: 32
+  parent_ids: []
+  origin:
+    kind: authored
+  bound_to:
+  - study: m1-membrane
+    arm: placed_vesicle
+  - study: m3-turnover
+    arm: placed_vesicle
+  - study: m4-closure
+    arm: placed_vesicle
+  resolves: false
 cycle_state:
-  generated_at: '2027-01-01T16:09:44+00:00'
+  generated_at: '2027-01-02T07:05:40+00:00'
   closed: false
-  frontier_size: 57
+  frontier_size: 98
   next_action:
-    op: test
-    kind: open_question
-    target: claim:s3-driving
+    op: branch
+    kind: unaddressed_criterion
+    target: m1-membrane
   top_opportunities:
-  - source: claim:s3-driving
-    action: test
-    score: 0.12
-  - source: claim:s4-closure
-    action: test
-    score: 0.12
-  - source: claim:s5-individuality
-    action: test
-    score: 0.12
-  - source: claim:s6-disintegration
-    action: test
-    score: 0.12
-  - source: claim:s7-adaptation
-    action: test
-    score: 0.12
-  - source: claim:s1-equilibrium/s1-relaxation
+  - source: m1-membrane
+    action: branch
+    score: 0.43
+  - source: m4-closure
+    action: branch
+    score: 0.35
+  - source: s3-driving
     action: revise
-    score: 0.03
-  - source: claim:s2-assembly/s2-pockets
+    score: 0.19
+  - source: s4-closure
     action: revise
-    score: 0.03
-  - source: claim:s2b-vesicles/seeded-only
-    action: revise
-    score: 0.03
+    score: 0.19
+  - source: s3-driving
+    action: fix_readiness
+    score: 0.16
+  - source: s4-closure
+    action: fix_readiness
+    score: 0.16
+  - source: s3-driving
+    action: interpret
+    score: 0.16
+  - source: s4-closure
+    action: interpret
+    score: 0.16
   suggestions:
     ready: 0
-    awaiting_expert: 5
+    awaiting_expert: 2
   diagnosis:
     flags:
     - planner_limited
     - validation_limited
-    - argument_disconnected
     validator_pass_rate: 0.0
   execution_plan:
-  - source: claim:s3-driving
-    action: test
-    score: 0.12
-    consequence: simulation
-    command: vivarium-workbench run study s3-driving --workspace <ws>
-  - source: claim:s4-closure
-    action: test
-    score: 0.12
-    consequence: simulation
-    command: vivarium-workbench run study s4-closure --workspace <ws>
-  - source: claim:s5-individuality
-    action: test
-    score: 0.12
-    consequence: simulation
-    command: vivarium-workbench run study s5-individuality --workspace <ws>
-  - source: claim:s6-disintegration
-    action: test
-    score: 0.12
-    consequence: simulation
-    command: vivarium-workbench run study s6-disintegration --workspace <ws>
-  - source: claim:s7-adaptation
-    action: test
-    score: 0.12
-    consequence: simulation
-    command: vivarium-workbench run study s7-adaptation --workspace <ws>
-  - source: claim:s1-equilibrium/s1-relaxation
+  - source: m1-membrane
+    action: branch
+    score: 0.43
+    consequence: simulation+study
+    command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m1-membrane --workspace <ws>
+  - source: m4-closure
+    action: branch
+    score: 0.35
+    consequence: simulation+study
+    command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m4-closure --workspace <ws>
+  - source: s3-driving
     action: revise
-    score: 0.03
+    score: 0.19
     consequence: review
-    command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s1-equilibrium/s1-relaxation --rationale '…'
-  - source: claim:s2-assembly/s2-pockets
+    command: <address the validator's recommendation>; discover resolve <inv> validation_finding s3-driving --rationale '…'
+  - source: s4-closure
     action: revise
-    score: 0.03
+    score: 0.19
     consequence: review
-    command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2-assembly/s2-pockets --rationale '…'
-  - source: claim:s2b-vesicles/seeded-only
-    action: revise
-    score: 0.03
+    command: <address the validator's recommendation>; discover resolve <inv> validation_finding s4-closure --rationale '…'
+  - source: s3-driving
+    action: fix_readiness
+    score: 0.16
     consequence: review
-    command: <address the validator's recommendation>; discover resolve <inv> validation_finding claim:s2b-vesicles/seeded-only --rationale '…'
+    command: discover fix-readiness <inv> s3-driving
+  - source: s4-closure
+    action: fix_readiness
+    score: 0.16
+    consequence: review
+    command: discover fix-readiness <inv> s4-closure
+  - source: s3-driving
+    action: interpret
+    score: 0.16
+    consequence: review
+    command: viva-study findings s3-driving --interpret <test>
+  - source: s4-closure
+    action: interpret
+    score: 0.16
+    consequence: review
+    command: viva-study findings s4-closure --interpret <test>
   validator_census:
-    failed: 43
+    failed: 64
+    inconclusive: 4
     passed: 1
   drift:
     divergences: 0
     stale_validations: 0
   closure_states:
-    workflow_complete: true
+    workflow_complete: false
     evidence_sufficient: true
     model_adequate: true
-    scientifically_resolved: false
+    scientifically_resolved: true
     discovery_active: false
   closure_reasons:
-    workflow_complete: no open operational items
+    workflow_complete: 2 unmet criteria, 0 open gap(s)
     evidence_sufficient: all claims rest on verified evidence
     model_adequate: no claim fails its adequacy gate
-    scientifically_resolved: no hypothesis or acceptance criterion (no testable claim was formed)
+    scientifically_resolved: no open challenge, inadequate or provisional-only claim
     discovery_active: no discovery in progress
   scientific_agenda: []
   frontier_queues:
-    scientific_agenda: 5
-    obligations: 0
-    diagnostics: 35
-    action_frontier: 17
+    scientific_agenda: 2
+    obligations: 2
+    diagnostics: 64
+    action_frontier: 30
   viz_appropriateness:
     misplaced: 0
     untied: 0
@@ -882,7 +900,7 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: 6ef7fcc8
+      basis: 5afcc8e8
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
@@ -930,6 +948,7 @@ cycle_state:
   - mv:f25b98fe7500eaef
   - mv:a259e1922fe880af
   - mv:6f5e14907f5e48c4
+  - mv:a747a5cfb4c7748d
   evaluation_snapshot:
     fingerprint: cf20cf13f48553ae
     by_study: {}
@@ -979,6 +998,7 @@ cycle_state:
     - mv:f25b98fe7500eaef
     - mv:a259e1922fe880af
     - mv:6f5e14907f5e48c4
+    - mv:a747a5cfb4c7748d
     proposals:
       open: []
       applied: []
@@ -986,8 +1006,8 @@ cycle_state:
     versions:
       grader: 3-freshness
       resolver: '1'
-    inputs_hash: 16ab7c00e721896b
-    computed_at: '2027-01-01T16:09:44.418398+00:00'
+    inputs_hash: 9e6fe16f8cc1bb76
+    computed_at: '2027-01-02T07:05:40.892535+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -1509,6 +1529,434 @@ cycle_proposals:
   built:
   derivable: false
   kind: viz
+- id: vp:m1-membrane:1310aa97
+  status: proposed
+  study: m1-membrane
+  source:
+    kind: gate_uncovered
+    behavior_test: inside-is-retained
+    observable: placed_solutes_lost
+  suggested:
+    form: band_overlay
+    title: placed_solutes_lost (band overlay)
+    data_source:
+      observable: placed_solutes_lost
+      run_ids:
+      - seed101
+      - seed102
+      - seed103
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m1-membrane
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m1-membrane:6c35193b
+  status: proposed
+  study: m1-membrane
+  source:
+    kind: gate_uncovered
+    behavior_test: closed-from-dispersed
+    observable: dispersed_lumen_min_late
+  suggested:
+    form: band_overlay
+    title: dispersed_lumen_min_late (band overlay)
+    data_source:
+      observable: dispersed_lumen_min_late
+      run_ids:
+      - seed101
+      - seed102
+      - seed103
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m1-membrane
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m3-turnover:7c4d85bb
+  status: proposed
+  study: m3-turnover
+  source:
+    kind: gate_uncovered
+    behavior_test: every-lipid-replaced
+    observable: fed_from_outside_replacements
+  suggested:
+    form: band_overlay
+    title: fed_from_outside_replacements (band overlay)
+    data_source:
+      observable: fed_from_outside_replacements
+      run_ids:
+      - seed101
+      - seed102
+      - seed103
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m3-turnover
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m3-turnover:9f4541e9
+  status: proposed
+  study: m3-turnover
+  source:
+    kind: gate_uncovered
+    behavior_test: closed-through-turnover
+    observable: fed_from_outside_body_share_late
+  suggested:
+    form: band_overlay
+    title: fed_from_outside_body_share_late (band overlay)
+    data_source:
+      observable: fed_from_outside_body_share_late
+      run_ids:
+      - seed101
+      - seed102
+      - seed103
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m3-turnover
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m4-closure:2b482f28
+  status: proposed
+  study: m4-closure
+  source:
+    kind: gate_uncovered
+    behavior_test: catalyst-is-kept
+    observable: large_solutes_lost
+  suggested:
+    form: band_overlay
+    title: large_solutes_lost (band overlay)
+    data_source:
+      observable: large_solutes_lost
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m4-closure
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m4-closure:3d998b71
+  status: proposed
+  study: m4-closure
+  source:
+    kind: gate_uncovered
+    behavior_test: outside-catalyst-fails
+    observable: catalyst_outside_body_share_late
+  suggested:
+    form: band_overlay
+    title: catalyst_outside_body_share_late (band overlay)
+    data_source:
+      observable: catalyst_outside_body_share_late
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m4-closure
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s3-driving:0702e989
+  status: proposed
+  study: s3-driving
+  source:
+    kind: gate_uncovered
+    behavior_test: withdrawal-collapses-turnover
+    observable: turnover_ratio_withdrawn_over_driven
+  suggested:
+    form: band_overlay
+    title: turnover_ratio_withdrawn_over_driven (band overlay)
+    data_source:
+      observable: turnover_ratio_withdrawn_over_driven
+      run_ids:
+      - s3seed11
+      - s3seed23
+      - s3seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s3-driving
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s3-driving:08cf658a
+  status: proposed
+  study: s3-driving
+  source:
+    kind: gate_uncovered
+    behavior_test: turnover-requires-work
+    observable: turnover_advantage_driven_over_sham
+  suggested:
+    form: band_overlay
+    title: turnover_advantage_driven_over_sham (band overlay)
+    data_source:
+      observable: turnover_advantage_driven_over_sham
+      run_ids:
+      - s3seed11
+      - s3seed23
+      - s3seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s3-driving
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s4-closure:55c15fe2
+  status: proposed
+  study: s4-closure
+  source:
+    kind: gate_uncovered
+    behavior_test: dissipation-nonneg
+    observable: dissipation
+  suggested:
+    form: band_overlay
+    title: dissipation (band overlay)
+    data_source:
+      observable: dissipation
+      run_ids:
+      - s4seed11
+      - s4seed23
+      - s4seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s4-closure
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s4-closure:72f0644e
+  status: proposed
+  study: s4-closure
+  source:
+    kind: gate_uncovered
+    behavior_test: retention-requires-synthesis
+    observable: retention_advantage_closed_over_synthesis_broken
+  suggested:
+    form: band_overlay
+    title: retention_advantage_closed_over_synthesis_broken (band overlay)
+    data_source:
+      observable: retention_advantage_closed_over_synthesis_broken
+      run_ids:
+      - s4seed11
+      - s4seed23
+      - s4seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s4-closure
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s5-individuality:3d07f274
+  status: proposed
+  study: s5-individuality
+  source:
+    kind: gate_uncovered
+    behavior_test: renewal-requires-work
+    observable: renewal_advantage_unseeded_over_controls
+  suggested:
+    form: band_overlay
+    title: renewal_advantage_unseeded_over_controls (band overlay)
+    data_source:
+      observable: renewal_advantage_unseeded_over_controls
+      run_ids:
+      - s5seed11
+      - s5seed23
+      - s5seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s5-individuality
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s5-individuality:7c3734f6
+  status: proposed
+  study: s5-individuality
+  source:
+    kind: gate_uncovered
+    behavior_test: unseeded-individual-persists
+    observable: unseeded_persistence
+  suggested:
+    form: band_overlay
+    title: unseeded_persistence (band overlay)
+    data_source:
+      observable: unseeded_persistence
+      run_ids:
+      - s5seed11
+      - s5seed23
+      - s5seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s5-individuality
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s6-disintegration:322ef4b0
+  status: proposed
+  study: s6-disintegration
+  source:
+    kind: gate_uncovered
+    behavior_test: dissipation-nonneg
+    observable: dissipation
+  suggested:
+    form: band_overlay
+    title: dissipation (band overlay)
+    data_source:
+      observable: dissipation
+      run_ids:
+      - s6seed11
+      - s6seed23
+      - s6seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s6-disintegration
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:s6-disintegration:7cde6298
+  status: proposed
+  study: s6-disintegration
+  source:
+    kind: gate_uncovered
+    behavior_test: long-pulse-disintegrates
+    observable: long_recovery
+  suggested:
+    form: band_overlay
+    title: long_recovery (band overlay)
+    data_source:
+      observable: long_recovery
+      run_ids:
+      - s6seed11
+      - s6seed23
+      - s6seed37
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:s6-disintegration
+  approval: review
+  history:
+  - at: '2027-01-02T07:05:39Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
 critique_reports:
 - target: s3-driving
   unsupported_claims:
@@ -1607,3 +2055,501 @@ acceptance_criteria:
 - behavior: size-has-settled
   statement: 'The size is set by the chemistry: small and large starts settle at one value'
   study: m4-closure
+hypothesis_proposals:
+- id: hp:8b71f98575c4
+  statement: 'Synthesis by a catalyst held inside keeps new lipid in one body but leaves size unstable: large vesicles grow and small ones shrink until the catalyst escapes.'
+  mechanism: Synthesis is limited by free lumen volume, which rises with size, while breakdown is proportional to lipid count.
+  predictions:
+  - observable: large_lipid_drift
+    expected:
+      op: '>'
+      value: 0.05
+    falsifier: The large vesicle is steady within 5 percent through five lipid replacements.
+  status: proposed
+  provenance:
+    trigger: m4 pilots, workspace/reports/audit/m4_pilots.csv
+    by: claude
+  assumptions: []
+  alternatives: []
+  at: '2027-01-02T07:04:17+00:00'
+- id: hp:b01e4bccf096
+  statement: Synthesis by a catalyst held inside gives one stable size, because new lipid clogs the lumen and slows the catalyst.
+  mechanism: Product inhibition inside a closed volume.
+  predictions:
+  - observable: large_lipid_drift
+    expected:
+      op: <=
+      value: 0.05
+    falsifier: Small and large starts move apart.
+  status: proposed
+  provenance:
+    trigger: m4 pilots, workspace/reports/audit/m4_pilots.csv
+    by: claude
+  assumptions: []
+  alternatives: []
+  at: '2027-01-02T07:04:18+00:00'
+decision_log:
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-47a9eb9b0e
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T07:05:50+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-dabf09018b
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:51+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-0d391150a2
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:51+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-a4dd03de22
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:51+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-34641a76c6
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:52+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-0a0feb43f4
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T07:05:52+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-2686c6b0b4
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:52+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-ec7a735651
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:53+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-823e7dff62
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:53+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-670da69f0c
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:53+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-dd41a0a9a8
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:54+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-5528a1b749
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:54+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-6981ba98fd
+  consequence: generation:visualize
+  rationale: "visualize -> queued_for_review: kind 'visualize' is authored via its /viz skill, not auto-applied by the engine — apply it with /viz"
+  result: queued_for_review
+  at: '2027-01-02T07:05:55+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-168453f551
+  consequence: generation:visualize
+  rationale: "visualize -> queued_for_review: kind 'visualize' is authored via its /viz skill, not auto-applied by the engine — apply it with /viz"
+  result: queued_for_review
+  at: '2027-01-02T07:05:55+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-a322f6ee71
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:55+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-f982ba2b7c
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:56+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-d9e19584b0
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:56+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-771b07b921
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:56+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-d82e8db794
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:57+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-51ecb87a41
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:57+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-02397be4cc
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:58+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-3660f5096d
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:58+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-708637afc1
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:58+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-55f73823f7
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:59+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-3a59b5f63a
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:59+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-8f36bf1d40
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:05:59+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-fde68fc2be
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:00+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-b9163cc278
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:00+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-06e06a5e1b
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:01+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-47a9eb9b0e
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T07:06:07+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-dabf09018b
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:07+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-0d391150a2
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:07+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-a4dd03de22
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:08+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-34641a76c6
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:08+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-0a0feb43f4
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T07:06:09+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-2686c6b0b4
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:09+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-ec7a735651
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:09+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-823e7dff62
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:10+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-670da69f0c
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:10+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-dd41a0a9a8
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:11+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-5528a1b749
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:11+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-6981ba98fd
+  consequence: generation:visualize
+  rationale: "visualize -> queued_for_review: kind 'visualize' is authored via its /viz skill, not auto-applied by the engine — apply it with /viz"
+  result: queued_for_review
+  at: '2027-01-02T07:06:11+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-168453f551
+  consequence: generation:visualize
+  rationale: "visualize -> queued_for_review: kind 'visualize' is authored via its /viz skill, not auto-applied by the engine — apply it with /viz"
+  result: queued_for_review
+  at: '2027-01-02T07:06:12+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-a322f6ee71
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:12+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-f982ba2b7c
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:13+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-d9e19584b0
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:13+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-771b07b921
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:14+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-d82e8db794
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:14+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-51ecb87a41
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:14+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-02397be4cc
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:15+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-3660f5096d
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:15+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-708637afc1
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:16+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-55f73823f7
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:16+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-3a59b5f63a
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:17+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-8f36bf1d40
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:17+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-fde68fc2be
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:18+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-b9163cc278
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:18+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-06e06a5e1b
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T07:06:19+00:00'

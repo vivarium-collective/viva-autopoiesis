@@ -258,13 +258,14 @@ findings:
 - id: s6-repair-not-formation
   statement: >-
     After a short withdrawal the droplet regains its unperturbed trajectory, and both it and the unperturbed control then dissolve at step 592. The long-pulse arm also regrows a droplet after the drive returns, then dissolves at step 565.
-  evidence: >-
-    From a stable control (no-pulse individual present throughout, all 3 seeds), a
-    short depletion pulse (0.16 of the window) is fully repaired — the individual
-    recovers with a post-restoration synthesis flux (≈0.0097) indistinguishable
-    from the unperturbed control (≈0.0096) — while a long pulse (0.60) is terminal:
-    the individual does not recover within the window (recovery 0, residual flux
-    ≈0.0053, all 3 seeds). short_recovery − long_recovery = 1 at every seed.
+  evidence:
+    summary: >-
+      From a stable control (no-pulse individual present throughout, all 3 seeds), a
+      short depletion pulse (0.16 of the window) is fully repaired — the individual
+      recovers with a post-restoration synthesis flux (≈0.0097) indistinguishable
+      from the unperturbed control (≈0.0096) — while a long pulse (0.60) is terminal:
+      the individual does not recover within the window (recovery 0, residual flux
+      ≈0.0053, all 3 seeds). short_recovery − long_recovery = 1 at every seed.
   supports: [control-survives, short-pulse-repairs, long-pulse-disintegrates, survival-depends-on-duration]
   statement_as_first_published: >-
     A damaged enclosure is repaired but a dissolved one is not — self-maintenance buys repair, not de-novo formation, and survival depends on the duration of withdrawal.
@@ -272,16 +273,18 @@ findings:
     Scoring for the long pulse starts 6 steps after the drive returns (step 370; scoring 376-500), so its FAIL-to-recover grade reflects the window, not disintegration (workspace/reports/audit/horizon.csv).
 - id: s6-recovery-scales-with-duration
   statement: Recovery time grows with the duration of withdrawal, and repair depends on a self still being present — which ties the failure mode to S5's no-de-novo result.
-  evidence: >-
-    During withdrawal the enclosure erodes as degradation outpaces the halted
-    production; past a critical continuous duration (~0.55 of the window at this
-    drive) the self is eroded so far that it does not recover within the
-    observation window. At chi ~ 2.6 the droplet is metastable, so a residual can
-    eventually regrow — the robust, seed-stable claim is that recovery time scales
-    with withdrawal duration, and that a withdrawal complete enough to fully
-    dissolve the self would be irreversible because S5 showed no individual
-    nucleates de novo. Entropy production stays non-negative in every arm.
+  evidence:
+    summary: >-
+      During withdrawal the enclosure erodes as degradation outpaces the halted
+      production; past a critical continuous duration (~0.55 of the window at this
+      drive) the self is eroded so far that it does not recover within the
+      observation window. At chi ~ 2.6 the droplet is metastable, so a residual can
+      eventually regrow — the robust, seed-stable claim is that recovery time scales
+      with withdrawal duration, and that a withdrawal complete enough to fully
+      dissolve the self would be irreversible because S5 showed no individual
+      nucleates de novo. Entropy production stays non-negative in every arm.
   supports: [long-pulse-disintegrates, dissipation-nonneg]
+  limitations: 'The control is not stable: it dissolves at step 592, so recovery was never measured against a maintained state.'
 
 embed_visualizations:
 - name: s6-disintegration-reference
@@ -743,3 +746,28 @@ runs:
       graded_at: '2027-01-02T00:01:05.243195+00:00'
       inputs_hash: 0299054b1934811d
       store: resolved
+visualizations:
+- name: dissipation-nonneg-band-overlay
+  chart: charts/dissipation-nonneg-band-overlay.png
+  spec: charts/dissipation-nonneg-band-overlay.json
+  form: band_overlay
+  title: dissipation (band overlay)
+  source:
+    observable: dissipation
+    test: dissipation-nonneg
+  generated_by: engine
+  origin:
+    ref: vp:s6-disintegration:322ef4b0
+    by: engine
+- name: long-pulse-disintegrates-band-overlay
+  chart: charts/long-pulse-disintegrates-band-overlay.png
+  spec: charts/long-pulse-disintegrates-band-overlay.json
+  form: band_overlay
+  title: long_recovery (band overlay)
+  source:
+    observable: long_recovery
+    test: long-pulse-disintegrates
+  generated_by: engine
+  origin:
+    ref: vp:s6-disintegration:7cde6298
+    by: engine

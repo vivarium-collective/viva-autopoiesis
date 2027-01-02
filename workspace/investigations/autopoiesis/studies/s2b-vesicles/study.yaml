@@ -953,3 +953,28 @@ pipeline_gate:
     - shell
     evaluated_by: code
     diverges_from_authored: false
+visualizations:
+- name: shell-band-overlay
+  chart: charts/shell-band-overlay.png
+  spec: charts/shell-band-overlay.json
+  form: band_overlay
+  title: shell (band overlay)
+  source:
+    observable: shell
+    test: shell
+  generated_by: engine
+  origin:
+    ref: vp:s2b-vesicles:40347e6a
+    by: engine
+- name: drift-band-overlay
+  chart: charts/drift-band-overlay.png
+  spec: charts/drift-band-overlay.json
+  form: band_overlay
+  title: drift (band overlay)
+  source:
+    observable: drift
+    test: drift
+  generated_by: engine
+  origin:
+    ref: vp:s2b-vesicles:af1ff5f5
+    by: engine

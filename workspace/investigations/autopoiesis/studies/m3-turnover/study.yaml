@@ -2,8 +2,8 @@ schema_version: 4
 name: m3-turnover
 investigation: autopoiesis
 title: Turnover with the books balanced
-status: in-progress
-phase: Evaluate
+status: complete
+phase: Decide
 kind: exploratory
 question: |
   Are the reactions thermodynamically consistent, and does a vesicle survive turnover when its lipid is made outside it?
@@ -444,3 +444,72 @@ runs:
       graded_at: '2027-01-02T06:20:28.418500+00:00'
       inputs_hash: ac9174a3208822c2
       store: resolved
+report:
+  confidence: medium
+  evidence_quality: aspirational
+  main_insight: >-
+    The chemistry balances. Turnover fed from the surroundings replaces the parts and loses the vesicle.
+  caveat: >-
+    Coarse-grained implicit-solvent model in reduced units; not calibrated to a specific lipid.
+findings:
+- id: m3-balanced
+  statement: >-
+    Without drive the reactions produce no net flux; a small drive is detected clearly.
+  evidence:
+    summary: >-
+      Net flux is 0.1 to 1.3 standard errors at equal activity and 36 to 37 with a small drive, three seeds each, in a small box with attraction on.
+    runs:
+    - seed101
+    - seed102
+    - seed103
+  supports:
+  - no-drive-no-flux
+  - drive-makes-flux
+  limitations: >-
+    Checked in a small gas-like system, not inside a membrane. The drive used for the vesicle is 55 kT per lipid cycle.
+- id: m3-count-is-not-self
+  statement: >-
+    A vesicle fed from outside keeps its lipid count but not its body: new lipid forms separate clumps.
+  evidence:
+    summary: >-
+      Lipid was replaced 5.8 to 5.9 times at a near-constant count while the share held in one body fell to 0.13 to 0.14.
+    runs:
+    - seed101
+    - seed102
+    - seed103
+  supports:
+  - every-lipid-replaced
+  - closed-through-turnover
+  limitations: >-
+    Mean lipid lifetime 300, one supply rate. An ungraded pilot with lifetime 1,500 lost lipid to separate clumps too.
+embed_visualizations:
+- name: m3-turnover-reference
+  kind: image
+  view: decision
+  url: /workspace/investigations/autopoiesis/studies/m3-turnover/reference.png
+  description: Drawn from the graded runs.
+visualizations:
+- name: every-lipid-replaced-band-overlay
+  chart: charts/every-lipid-replaced-band-overlay.png
+  spec: charts/every-lipid-replaced-band-overlay.json
+  form: band_overlay
+  title: fed_from_outside_replacements (band overlay)
+  source:
+    observable: fed_from_outside_replacements
+    test: every-lipid-replaced
+  generated_by: engine
+  origin:
+    ref: vp:m3-turnover:7c4d85bb
+    by: engine
+- name: closed-through-turnover-band-overlay
+  chart: charts/closed-through-turnover-band-overlay.png
+  spec: charts/closed-through-turnover-band-overlay.json
+  form: band_overlay
+  title: fed_from_outside_body_share_late (band overlay)
+  source:
+    observable: fed_from_outside_body_share_late
+    test: closed-through-turnover
+  generated_by: engine
+  origin:
+    ref: vp:m3-turnover:9f4541e9
+    by: engine
