@@ -6,3 +6,9 @@ J = 0.45, k = 3e-4, T = 1.2: N* = 1500 from both starts.
   start 1000: about 1380 at t = 4800 (slower at first if fuel has to build up)
   start 2200: about 1670 at t = 4800
 What would refute it: the two sizes do not approach each other, or the body breaks up, or the catalysts escape.
+
+First attempt stopped at t = 1300 and 500: the starting pool (2964 fuel, zf = 0.04) was 6600 time units of supply, so
+fuel was not limiting. In the 1000-lipid start one of ten catalysts escaped near t = 500.
+Second attempt, written before running. Pool 741 (zf = 0.01), kf = 0.41, same k and T, J = 0.54: N* = 1800.
+  start 1300: N(t) = 1800 - 500 exp(-k t), so 1726 at t = 6400 if nothing leaks
+  start 2400: N(t) = 1800 + 600 exp(-k t), so 1888 at t = 6400
