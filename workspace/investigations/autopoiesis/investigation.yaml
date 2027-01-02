@@ -24,6 +24,10 @@ studies:
 - m3-turnover
 - m4-closure
 - s7-adaptation
+- m5-precarious
+- m6-closing
+- m7-genesis
+- m8-ledger
 model_versions:
 - id: mv:cefe9b9002811337
   composite: viva_autopoiesis.domain.initial
@@ -776,11 +780,19 @@ model_versions:
     arm: placed_vesicle
   - study: m4-closure
     arm: placed_vesicle
+  - study: m5-precarious
+    arm: placed_vesicle
+  - study: m6-closing
+    arm: placed_vesicle
+  - study: m7-genesis
+    arm: placed_vesicle
+  - study: m8-ledger
+    arm: placed_vesicle
   resolves: false
 cycle_state:
-  generated_at: '2027-01-02T07:05:40+00:00'
+  generated_at: '2027-01-02T12:30:33+00:00'
   closed: false
-  frontier_size: 98
+  frontier_size: 121
   next_action:
     op: branch
     kind: unaddressed_criterion
@@ -788,84 +800,85 @@ cycle_state:
   top_opportunities:
   - source: m1-membrane
     action: branch
-    score: 0.43
+    score: 0.51
   - source: m4-closure
     action: branch
+    score: 0.51
+  - source: m6-closing
+    action: branch
+    score: 0.43
+  - source: m5-precarious
+    action: branch
     score: 0.35
-  - source: s3-driving
-    action: revise
-    score: 0.19
-  - source: s4-closure
-    action: revise
-    score: 0.19
-  - source: s3-driving
-    action: fix_readiness
-    score: 0.16
-  - source: s4-closure
-    action: fix_readiness
-    score: 0.16
-  - source: s3-driving
-    action: interpret
-    score: 0.16
-  - source: s4-closure
-    action: interpret
-    score: 0.16
+  - source: m7-genesis
+    action: branch
+    score: 0.35
+  - source: m8-ledger
+    action: branch
+    score: 0.35
+  - source: claim:m4-closure
+    action: test
+    score: 0.28
+  - source: claim:m6-closing
+    action: test
+    score: 0.2
   suggestions:
     ready: 0
-    awaiting_expert: 2
+    awaiting_expert: 6
   diagnosis:
     flags:
     - planner_limited
     - validation_limited
-    validator_pass_rate: 0.0
+    validator_pass_rate: 0.3787878787878788
   execution_plan:
   - source: m1-membrane
     action: branch
-    score: 0.43
+    score: 0.51
     consequence: simulation+study
     command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m1-membrane --workspace <ws>
   - source: m4-closure
     action: branch
-    score: 0.35
+    score: 0.51
     consequence: simulation+study
     command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m4-closure --workspace <ws>
-  - source: s3-driving
-    action: revise
-    score: 0.19
-    consequence: review
-    command: <address the validator's recommendation>; discover resolve <inv> validation_finding s3-driving --rationale '…'
-  - source: s4-closure
-    action: revise
-    score: 0.19
-    consequence: review
-    command: <address the validator's recommendation>; discover resolve <inv> validation_finding s4-closure --rationale '…'
-  - source: s3-driving
-    action: fix_readiness
-    score: 0.16
-    consequence: review
-    command: discover fix-readiness <inv> s3-driving
-  - source: s4-closure
-    action: fix_readiness
-    score: 0.16
-    consequence: review
-    command: discover fix-readiness <inv> s4-closure
-  - source: s3-driving
-    action: interpret
-    score: 0.16
-    consequence: review
-    command: viva-study findings s3-driving --interpret <test>
-  - source: s4-closure
-    action: interpret
-    score: 0.16
-    consequence: review
-    command: viva-study findings s4-closure --interpret <test>
+  - source: m6-closing
+    action: branch
+    score: 0.43
+    consequence: simulation+study
+    command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m6-closing --workspace <ws>
+  - source: m5-precarious
+    action: branch
+    score: 0.35
+    consequence: simulation+study
+    command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m5-precarious --workspace <ws>
+  - source: m7-genesis
+    action: branch
+    score: 0.35
+    consequence: simulation+study
+    command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m7-genesis --workspace <ws>
+  - source: m8-ledger
+    action: branch
+    score: 0.35
+    consequence: simulation+study
+    command: viva-study seed-from-followup <parent> <proposal>; vivarium-workbench run study m8-ledger --workspace <ws>
+  - source: claim:m4-closure
+    action: test
+    score: 0.28
+    consequence: simulation
+    command: vivarium-workbench run study m4-closure --workspace <ws>
+  - source: claim:m6-closing
+    action: test
+    score: 0.2
+    consequence: simulation
+    command: vivarium-workbench run study m6-closing --workspace <ws>
   validator_census:
-    failed: 64
-    inconclusive: 4
-    passed: 1
+    failed: 76
+    inconclusive: 6
+    passed: 26
   drift:
     divergences: 0
     stale_validations: 0
+    stale_viz: 0
   closure_states:
     workflow_complete: false
     evidence_sufficient: true
@@ -873,23 +886,33 @@ cycle_state:
     scientifically_resolved: true
     discovery_active: false
   closure_reasons:
-    workflow_complete: 2 unmet criteria, 0 open gap(s)
+    workflow_complete: 6 unmet criteria, 0 open gap(s)
     evidence_sufficient: all claims rest on verified evidence
     model_adequate: no claim fails its adequacy gate
     scientifically_resolved: no open challenge, inadequate or provisional-only claim
     discovery_active: no discovery in progress
   scientific_agenda: []
   frontier_queues:
-    scientific_agenda: 2
-    obligations: 2
-    diagnostics: 64
-    action_frontier: 30
+    scientific_agenda: 6
+    obligations: 6
+    diagnostics: 75
+    action_frontier: 34
+  viz_census:
+    fresh: 25
+    stale: 0
+    unrendered: 0
+    broken: 0
+    untracked_files: 0
+    proposals:
+      open: 34
+      accepted: 0
+      built: 0
   viz_appropriateness:
     misplaced: 0
-    untied: 0
+    untied: 25
     duplicated: 0
     not_assessed: 0
-    any_issue: false
+    any_issue: true
     untied_surfaced: false
   freshness:
     verdict:
@@ -900,7 +923,7 @@ cycle_state:
       state: fresh
     narrative:
       state: unstamped
-      basis: 5afcc8e8
+      basis: 6691ec16
     any_expired: false
   model_versions:
   - mv:cefe9b9002811337
@@ -1007,7 +1030,7 @@ cycle_state:
       grader: 3-freshness
       resolver: '1'
     inputs_hash: 9e6fe16f8cc1bb76
-    computed_at: '2027-01-02T07:05:40.892535+00:00'
+    computed_at: '2027-01-02T12:30:33.918116+00:00'
 cycle_proposals:
 - id: vp:s1-equilibrium:1ed0d03d
   status: proposed
@@ -1957,6 +1980,230 @@ cycle_proposals:
   built:
   derivable: false
   kind: viz
+- id: vp:m4-closure:72b1f619
+  status: proposed
+  study: m4-closure
+  source:
+    kind: gate_uncovered
+    behavior_test: one-body
+    observable: small_body_share_late
+  suggested:
+    form: band_overlay
+    title: small_body_share_late (band overlay)
+    data_source:
+      observable: small_body_share_late
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m4-closure
+  approval: review
+  history:
+  - at: '2027-01-02T12:30:31Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m5-precarious:43918b54
+  status: proposed
+  study: m5-precarious
+  source:
+    kind: gate_uncovered
+    behavior_test: short-gap-recovers
+    observable: short_gap_size_error
+  suggested:
+    form: band_overlay
+    title: short_gap_size_error (band overlay)
+    data_source:
+      observable: short_gap_size_error
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m5-precarious
+  approval: review
+  history:
+  - at: '2027-01-02T12:30:31Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m5-precarious:56a32b8c
+  status: proposed
+  study: m5-precarious
+  source:
+    kind: gate_uncovered
+    behavior_test: control-is-steady
+    observable: unperturbed_size_error
+  suggested:
+    form: band_overlay
+    title: unperturbed_size_error (band overlay)
+    data_source:
+      observable: unperturbed_size_error
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m5-precarious
+  approval: review
+  history:
+  - at: '2027-01-02T12:30:31Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m6-closing:39894bbb
+  status: proposed
+  study: m6-closing
+  source:
+    kind: gate_uncovered
+    behavior_test: sheet-closes
+    observable: sheet_lumen_mean_late
+  suggested:
+    form: band_overlay
+    title: sheet_lumen_mean_late (band overlay)
+    data_source:
+      observable: sheet_lumen_mean_late
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m6-closing
+  approval: review
+  history:
+  - at: '2027-01-02T12:30:31Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m6-closing:8c48c278
+  status: proposed
+  study: m6-closing
+  source:
+    kind: gate_uncovered
+    behavior_test: dispersed-closes
+    observable: dispersed_lumen_mean_late
+  suggested:
+    form: band_overlay
+    title: dispersed_lumen_mean_late (band overlay)
+    data_source:
+      observable: dispersed_lumen_mean_late
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m6-closing
+  approval: review
+  history:
+  - at: '2027-01-02T12:30:31Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m7-genesis:8ab56337
+  status: proposed
+  study: m7-genesis
+  source:
+    kind: gate_uncovered
+    behavior_test: every-lipid-replaced
+    observable: fuelled_replacements
+  suggested:
+    form: band_overlay
+    title: fuelled_replacements (band overlay)
+    data_source:
+      observable: fuelled_replacements
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m7-genesis
+  approval: review
+  history:
+  - at: '2027-01-02T12:30:31Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m7-genesis:c8d9de24
+  status: proposed
+  study: m7-genesis
+  source:
+    kind: gate_uncovered
+    behavior_test: vesicle-with-catalyst
+    observable: fuelled_lumen_mean_late
+  suggested:
+    form: band_overlay
+    title: fuelled_lumen_mean_late (band overlay)
+    data_source:
+      observable: fuelled_lumen_mean_late
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m7-genesis
+  approval: review
+  history:
+  - at: '2027-01-02T12:30:31Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
+- id: vp:m8-ledger:06f470d6
+  status: proposed
+  study: m8-ledger
+  source:
+    kind: gate_uncovered
+    behavior_test: no-drive-no-cycle
+    observable: no_drive_cycle_sigma
+  suggested:
+    form: band_overlay
+    title: no_drive_cycle_sigma (band overlay)
+    data_source:
+      observable: no_drive_cycle_sigma
+      run_ids: []
+    address:
+    inputs_map: {}
+    needs_author: true
+    effort: needs-author
+  sharpens:
+    finding:
+    claim: claim:m8-ledger
+  approval: review
+  history:
+  - at: '2027-01-02T12:30:31Z'
+    event: proposed
+    by: engine
+  built:
+  derivable: false
+  kind: viz
 critique_reports:
 - target: s3-driving
   unsupported_claims:
@@ -2049,12 +2296,30 @@ acceptance_criteria:
 - behavior: no-drive-no-flux
   statement: With fuel and waste reservoirs equal, every net reaction flux is zero within error
   study: m3-turnover
-- behavior: large-stays-one-body
-  statement: The membrane stays closed while every lipid is replaced at least five times, at a size that does not depend on the start
-  study: m4-closure
-- behavior: size-has-settled
-  statement: 'The size is set by the chemistry: small and large starts settle at one value'
-  study: m4-closure
+- study: m4-closure
+  behavior: small-reaches-size
+  statement: A vesicle that starts small settles at the size set by fuel supply over breakdown
+- study: m4-closure
+  behavior: large-reaches-size
+  statement: A vesicle that starts large settles at the same size
+- study: m4-closure
+  behavior: every-lipid-replaced
+  statement: It holds that size while every lipid is replaced at least five times
+- study: m4-closure
+  behavior: lumen-stays-open
+  statement: Its lumen stays open throughout
+- study: m5-precarious
+  behavior: long-gap-is-fatal
+  statement: Without its own activity for long enough, the vesicle is lost even when fuel returns
+- study: m6-closing
+  behavior: dispersed-closes
+  statement: Dispersed lipids form a closed vesicle without reactions
+- study: m7-genesis
+  behavior: vesicle-with-catalyst
+  statement: From dispersed parts, a vesicle forms around catalysts and then maintains itself
+- study: m8-ledger
+  behavior: no-drive-no-cycle
+  statement: A vesicle with an internal catalyst shows no net reaction cycle at zero drive
 hypothesis_proposals:
 - id: hp:8b71f98575c4
   statement: 'Synthesis by a catalyst held inside keeps new lipid in one body but leaves size unstable: large vesicles grow and small ones shrink until the catalyst escapes.'
@@ -2088,6 +2353,25 @@ hypothesis_proposals:
   assumptions: []
   alternatives: []
   at: '2027-01-02T07:04:18+00:00'
+- id: hp:finite-feed
+  statement: With fuel arriving at a finite rate J and lipid breaking down at rate k per lipid, a vesicle with an internal catalyst settles at J/k lipids from either side, provided its lumen stays open.
+  mechanism: A small vesicle uses less fuel than arrives, so fuel builds up and synthesis rises; a large one loses more lipid than the feed can replace.
+  predictions:
+  - observable: small_size_error
+    expected:
+      op: <=
+      value: 0.1
+    falsifier: The small and large starts settle at different sizes, or the lumen fills.
+  status: proposed
+  provenance:
+    trigger: finite-feed pilots, workspace/reports/audit/m4_feed_predictions.txt
+    by: claude
+  assumptions:
+  - Reverse synthesis and direct waste incorporation are negligible at this drive
+  alternatives:
+  - hp:8b71f98575c4
+  - hp:b01e4bccf096
+  at: '2027-01-02T12:00:00+00:00'
 decision_log:
 - policy_version: '1'
   actor: orchestrator
@@ -2553,3 +2837,131 @@ decision_log:
   rationale: visualize -> applied
   result: applied
   at: '2027-01-02T07:06:19+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-ed53b98643
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T12:30:41+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-f72e30bb32
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T12:30:41+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-47a9eb9b0e
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T12:30:42+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-f7d0ad04f9
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T12:30:43+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-61165b6be8
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T12:30:44+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-dabf09018b
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T12:30:45+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-0d391150a2
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T12:30:45+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-a4dd03de22
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T12:30:46+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-34641a76c6
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T12:30:47+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-0a0feb43f4
+  consequence: generation:author_tests
+  rationale: 'author_tests -> queued_for_review: filler produced nothing'
+  result: queued_for_review
+  at: '2027-01-02T12:30:48+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-2686c6b0b4
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T12:30:48+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-ec7a735651
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T12:30:49+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-823e7dff62
+  consequence: generation:visualize
+  rationale: visualize -> applied
+  result: applied
+  at: '2027-01-02T12:30:50+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-ee761f026f
+  consequence: generation:visualize
+  rationale: "visualize -> queued_for_review: kind 'visualize' is authored via its /viz skill, not auto-applied by the engine — apply it with /viz"
+  result: queued_for_review
+  at: '2027-01-02T12:30:51+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-83baf1aa32
+  consequence: generation:visualize
+  rationale: "visualize -> queued_for_review: kind 'visualize' is authored via its /viz skill, not auto-applied by the engine — apply it with /viz"
+  result: queued_for_review
+  at: '2027-01-02T12:30:51+00:00'
+- policy_version: '1'
+  actor: orchestrator
+  input_hashes: []
+  target: gr-93f535ff68
+  consequence: generation:visualize
+  rationale: 'visualize -> stop: budget_exhausted'
+  result: stop
+  at: '2027-01-02T12:30:52+00:00'

@@ -1,0 +1,84 @@
+schema_version: 4
+name: m7-genesis
+investigation: autopoiesis
+title: From dispersed parts to a self-making vesicle
+status: planned
+phase: Design
+kind: exploratory
+question: |
+  From dispersed lipids, catalysts and fuel, with nothing placed, does a vesicle form around catalysts and then hold its own size?
+hypothesis: |
+  Lipid aggregates grow by synthesis, close above the critical size from m6, and trap catalysts by chance. Those that trap enough persist and the others decay.
+objective: |
+  All four requirements in one run. The same start without fuel, and with catalysts removed once a vesicle has closed, are the controls.
+assumptions:
+- text: Every setting is taken from m4 and m6; none is tuned here.
+pipeline_gate:
+  prerequisites: [{study: m4-closure, condition: self-set size, relation: builds-on}, {study: m6-closing, condition: dispersed start closes, relation: builds-on}]
+  enables: [s7-adaptation]
+  proceed_condition: |
+    A closed vesicle holding at least one catalyst persists through five replacements in at least two of three seeds.
+baseline:
+- name: placed_vesicle
+  composite: viva_autopoiesis.membrane3d.initial
+  params: {start: vesicle, radius: 9, n: 1000, box: 32}
+# Seeds 1-9 are pilot seeds and are not reused.
+simulation_set_seeds: [101, 102, 103]
+variants:
+- name: fuelled
+  diff_from_baseline: Dispersed lipids and 60 catalysts with a fuel feed.
+  params: {start: dispersed, T: 1.2, n: 3000, solutes: 60, box: 70, rcat: 2, zf: 0.002, kf: 0.41, zw: 1.0e-26, bw: 1.7e+18, kw: 0.0002, feed: 1.2, every: 100000, steps: 5000000}
+- name: no_fuel
+  diff_from_baseline: Same start, no reactions.
+  params: {start: dispersed, T: 1.2, n: 3000, solutes: 60, box: 70, every: 100000, steps: 5000000}
+behavior_tests:
+- name: vesicle-with-catalyst
+  classification: primary
+  question: Is there an open lumen at the end?
+  measure: {kind: snapshot_window, path: fuelled_lumen_mean_late}
+  pass_if:
+    op: min_ge
+    value: 200
+    provenance: {kind: theory, note: "About a clean vesicle of 1,100 lipids."}
+- name: every-lipid-replaced
+  classification: primary
+  question: Is every lipid replaced five times?
+  measure: {kind: snapshot_window, path: fuelled_replacements}
+  pass_if:
+    op: min_ge
+    value: 5
+    provenance: {kind: theory, note: "Lipids broken over mean lipid count."}
+- name: catalyst-inside
+  classification: primary
+  question: Does the largest body hold catalyst?
+  measure: {kind: snapshot_window, path: fuelled_solutes_in_end}
+  pass_if:
+    op: min_ge
+    value: 1
+    provenance: {kind: theory, note: "At least one catalyst surrounded by the largest body."}
+readouts:
+- name: lumen_mean_late
+  description: Mean enclosed volume over the last quarter of the run.
+  status: derived-needed
+- name: solutes_in_end
+  description: Catalysts surrounded by the largest body at the end.
+  status: derived-needed
+observables:
+- name: fuelled_lumen_mean_late
+  path: fuelled_lumen_mean_late
+- name: fuelled_replacements
+  path: fuelled_replacements
+- name: fuelled_solutes_in_end
+  path: fuelled_solutes_in_end
+parent_studies:
+- m4-closure
+- m6-closing
+seeded_from:
+  study: m6-closing
+  proposal_id: m7-genesis
+embed_visualizations:
+- name: m7-genesis-pilots
+  kind: image
+  view: decision
+  url: /workspace/investigations/autopoiesis/studies/m7-genesis/pilots.png
+  description: Ungraded pilots behind this design. No graded run yet.

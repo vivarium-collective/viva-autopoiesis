@@ -1,0 +1,57 @@
+schema_version: 4
+name: m8-ledger
+investigation: autopoiesis
+title: The full thermodynamic ledger
+status: planned
+phase: Design
+kind: exploratory
+question: |
+  Is a vesicle with an internal catalyst balanced when the drive is zero, and what does holding it together cost?
+hypothesis: |
+  With fuel and waste at equal activity no net lipid is made or broken and the vesicle relaxes to equilibrium. Holding it costs the fuel-to-waste drive times J.
+objective: |
+  Extend the m3 balance test from a small gas to a catalysed vesicle, then report free energy spent per lipid lifetime, counting every reaction.
+assumptions:
+- text: Free energy is counted from events, where each completed fuel-to-waste cycle dissipates T ln(zf/zw). There are no other chemical flows in the model.
+pipeline_gate:
+  prerequisites: [{study: m3-turnover, condition: balance in a small system, relation: builds-on}]
+  enables: [m7-genesis]
+  proceed_condition: |
+    No net flux at zero drive inside a vesicle; the ledger closes within counting error.
+baseline:
+- name: placed_vesicle
+  composite: viva_autopoiesis.membrane3d.initial
+  params: {start: vesicle, radius: 9, n: 1000, box: 32}
+# Seeds 1-9 are pilot seeds and are not reused.
+simulation_set_seeds: [101, 102, 103]
+variants:
+- name: no_drive
+  diff_from_baseline: Vesicle and internal catalyst with fuel and waste at equal activity. The activity must first be calibrated to lipid coexistence so the vesicle neither grows nor evaporates quickly.
+  params: {start: vesicle, T: 1.2, n: 1000, radius: 9, inside: 10, rin: 4, box: 32, rcat: 2, zf: 0.0003, zw: 0.0003, kf: 5, kw: 0.02, bf: 1, bw: 1000, every: 10000, steps: 600000}
+behavior_tests:
+- name: no-drive-no-cycle
+  classification: primary
+  question: Is the net fuel-to-waste cycle zero?
+  measure: {kind: snapshot_window, path: no_drive_cycle_sigma}
+  pass_if:
+    op: max_le
+    value: 3.5
+    provenance: {kind: theory, note: "Net cycles over root of total events; growth or evaporation moves both reactions the same way and is not a cycle."}
+readouts:
+- name: cycle_sigma
+  description: Lipids made by fuel and broken to waste, minus the reverse, over the square root of total events.
+  status: derived-needed
+observables:
+- name: no_drive_cycle_sigma
+  path: no_drive_cycle_sigma
+parent_studies:
+- m3-turnover
+seeded_from:
+  study: m3-turnover
+  proposal_id: m8-ledger
+embed_visualizations:
+- name: m8-ledger-pilots
+  kind: image
+  view: decision
+  url: /workspace/investigations/autopoiesis/studies/m8-ledger/pilots.png
+  description: Ungraded pilots behind this design. No graded run yet.

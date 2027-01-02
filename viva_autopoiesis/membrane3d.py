@@ -100,6 +100,11 @@ def describe(frame, L):
     return dict(t=frame['t'], n=len(lab), largest=size.max() / len(lab), aggregates=int((size >= 20).sum()), lumen=vol)
 
 
+def clean_lumen(n):
+    """Lumen volume of a clean vesicle of n lipids (fit to unreacted vesicles of 700-3700 lipids, T = 1.2)."""
+    return max(1., .3521 * np.sqrt(n) - 5.990) ** 3
+
+
 def centres(lip, L):
     return lip[:, :1] [:, 0] + image(lip[:, 1:] - lip[:, :1], L).sum(1) / 3
 

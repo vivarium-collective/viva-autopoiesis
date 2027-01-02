@@ -609,3 +609,14 @@ visualizations:
   origin:
     ref: vp:m1-membrane:1310aa97
     by: engine
+observables:
+- name: placed_solutes_lost
+  path: placed_solutes_lost
+- name: no_attraction_solutes_lost
+  path: no_attraction_solutes_lost
+- name: placed_neighbours_kept
+  path: placed_neighbours_kept
+- name: cold_neighbours_kept
+  path: cold_neighbours_kept
+- name: dispersed_lumen_min_late
+  path: dispersed_lumen_min_late

@@ -513,3 +513,12 @@ visualizations:
   origin:
     ref: vp:m3-turnover:9f4541e9
     by: engine
+observables:
+- name: no_drive_net_flux_sigma
+  path: no_drive_net_flux_sigma
+- name: small_drive_net_flux_sigma
+  path: small_drive_net_flux_sigma
+- name: fed_from_outside_replacements
+  path: fed_from_outside_replacements
+- name: fed_from_outside_body_share_late
+  path: fed_from_outside_body_share_late

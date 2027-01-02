@@ -1,13 +1,13 @@
-closure: OPEN  (unaddressed criteria 2, open gaps 0, open challenges 0, frontier 98)
+closure: OPEN  (unaddressed criteria 6, open gaps 0, open challenges 0, frontier 121)
 states: ✗ workflow complete · ✓ evidence sufficient · ✓ model adequate · ✓ scientifically resolved · ✗ discovery active
 next: [branch] unaddressed_criterion on m1-membrane  — acceptance criterion 'closed-from-dispersed' on m1-membrane not met (behavior: FAIL, verdict: refuted)
-suggested studies: 2 (0 ready, 2 awaiting expert input) — run `discover suggest`
+suggested studies: 6 (0 ready, 6 awaiting expert input) — run `discover suggest`
 top frontier:
    90  [    branch] unaddressed_criterion  m1-membrane
    90  [    branch] unaddressed_criterion  m4-closure
+   90  [    branch] unaddressed_criterion  m5-precarious
+   90  [    branch] unaddressed_criterion  m6-closing
+   90  [    branch] unaddressed_criterion  m7-genesis
+   90  [    branch] unaddressed_criterion  m8-ledger
    45  [    revise] validation_finding     claim:m1-membrane/m1-fluid-inside
    45  [    revise] validation_finding     claim:m1-membrane/m1-no-closure-at-1000
-   45  [    revise] validation_finding     claim:m3-turnover/m3-balanced
-   45  [    revise] validation_finding     claim:m3-turnover/m3-count-is-not-self
-   45  [    revise] validation_finding     claim:s1-equilibrium/s1-relaxation
-   45  [    revise] validation_finding     claim:s2-assembly/s2-pockets

@@ -21,17 +21,34 @@ The individual is a single vesicle. A lineage that grows and divides is a later 
 
 ## Studies
 
-| Study | Decision | State |
-|---|---|---|
-| m1-membrane | Closed, fluid, retains solutes; closes from a dispersed start | graded, see verdict |
-| m3-turnover | No drive, no flux; fate of a vesicle fed from outside | graded, see verdict |
-| m4-closure | Catalyst inside sustains the vesicle; size independent of the start | design locked |
-| m5-emergence | Closure from a dispersed start, larger system | needs a cluster: about 4,000 lipids or more |
-| s7-adaptation | Parked until m4 and m5 pass | parked |
+Order: m4, then m5; m6, then m7; m8 can run alongside. Costs are for one core at pilot speed.
+
+| Study | What it decides | Depends on | Stop or change course if | Cost (core-hours) |
+|---|---|---|---|---|
+| m1-membrane | Closed, fluid, retains solutes | | graded: closure from a dispersed start failed | done |
+| m3-turnover | No drive, no flux; fate of a vesicle fed from outside | m1 | graded: fed from outside, it does not stay closed | done |
+| **m4-closure** | Does the vesicle set its own size, J/k, from both sides, and hold it through five replacements? | m3 | the lumen clumps or catalyst is lost: change the catalyst before running anything larger | about 15 |
+| m5-precarious | Is there a size below which returning the fuel cannot save it? | m4 | the unperturbed arm is not steady | about 18 |
+| m6-closing | How large must a sheet be to close, and does a dispersed start get there? | m1 | critical size above 8,000 lipids: change the lipid, not the system size | about 30 |
+| m7-genesis | Do dispersed parts give a vesicle that then maintains itself? All four requirements | m4, m6 | either parent fails | about 50 or more |
+| m8-ledger | Is the vesicle balanced at zero drive, and what does holding it cost? | m3 | net cycle at zero drive: fix the solver before any claim | about 4 |
+| s7-adaptation | Parked until m4 and m7 pass | m7 | | parked |
+
+## What the pilots taught (one seed each, not graded)
+
+- **Unlimited fuel gives no steady size.** Crowding in the lumen slows the catalyst most in small vesicles,
+  so small ones shrink faster than large ones. Predictions for three starts are in
+  `workspace/reports/audit/m4_drift_predictions.txt`; the middle one failed and is kept there.
+- **A finite fuel feed should.** Lipid number relaxes to feed over breakdown, J/k, with nothing fitted.
+- **There is a size window.** In a large lumen new lipid clumps before it reaches the membrane. "One body"
+  does not catch this, so openness (lumen over that of a clean vesicle) is now a test.
+- **Flip-flop limits growth from inside.** Lipid made inside enters the inner leaflet and must flip.
+  Measured flip is about 4.3e-4 per inner lipid per unit time at T = 1.1 and 1.1e-3 at T = 1.2; supply at
+  breakdown rate k needs 2.3 k. At T = 1.2 and k = 2e-4 there is room to spare.
 
 ## Known obstacles
 
-- **Size control.** In pilots the catalyst stalls as the lumen fills with new lipid. That keeps one
-  body, but the size reached depends on the start.
-- **Inner leaflet.** Lipid made inside enters the inner leaflet; balance depends on flip-flop.
-- **Closure size.** Flat patches of 1,000 to 1,800 lipids stayed open in pilots.
+- **Membrane insertion.** Whether new lipid joins the membrane or clumps depends on lumen size. A catalyst
+  bound to the membrane is the fallback.
+- **Closure size.** A flat patch of 2,600 lipids stayed flat to t = 2,600 in a pilot.
+- **Timed fuel.** The solver now takes `gap_start` and `gap_end`, for m5.

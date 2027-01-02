@@ -11,6 +11,10 @@ import numpy as np
 
 # T = 1.2, ten catalysts, one seed each; (N, share). Used for the predictions below.
 WARM = {708: .069, 1026: .250, 1650: .394, 2674: .586}
+# Not in WARM because it was measured as a test and broke the saturating form: at 3658 lipids the model
+# predicted .68 and the run gave .448. Product inhibition inside the lumen is missing here, so treat share()
+# as unsafe above about 2,700 lipids.
+WARM_FAILED = {3658: .448}
 # lipids: share of the free-space synthesis rate (pilot, one seed, T = 1.1, ten catalysts)
 MEASURED = {650: .030, 1000: .200, 1600: .401}
 INNER = .30       # inner-leaflet share at rest (graded m1 vesicles)
