@@ -1,0 +1,6 @@
+Predictions written before the runs. k=3e-4, zf=.04, kf=.103, T=1.2, ten catalysts inside.
+s_max 1.381 ratio 4602 smallest self-set size 1533 steady sizes [(1009, 'unstable'), (2696, 'stable')]
+start 700 predicted drift per 1000 time -103 ->  shrinks
+start 1800 predicted drift per 1000 time 70 ->  grows
+start 3600 predicted drift per 1000 time -143 ->  shrinks
+flip demand per inner lipid 0.0007 available 0.0011

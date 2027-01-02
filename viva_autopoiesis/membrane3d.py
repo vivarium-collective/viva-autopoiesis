@@ -146,7 +146,7 @@ def state(frame, L):
     big = lab == np.bincount(lab).argmax()
     body = frame['lip'][big]
     return dict(t=float(frame['t']), lipids=len(lab), body=int(big.sum()), lumen=float(cavity(body, L)[0]),
-                solutes_in=int(enclosed(frame['sol'], body, L).sum()) if len(frame['sol']) else 0,
+                solutes_in=int(enclosed(frame["sol"], body, L, reach=L / 2).sum()) if len(frame['sol']) else 0,
                 solutes=len(frame['sol']), made=float(frame['flux'][0]), unmade=float(frame['flux'][1]),
                 waste_in=float(frame['flux'][2]), waste_out=float(frame['flux'][3]),
                 original=int((frame['ids'] < frame.get('n0', len(lab))).sum()))
