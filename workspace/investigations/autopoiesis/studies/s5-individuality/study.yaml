@@ -262,7 +262,8 @@ literature_anchors:
 
 findings:
 - id: s5-no-de-novo-individual
-  statement: A persistent bounded individual does not arise without a seed in the minimal driven-closure model — the honest answer to the study question is no.
+  statement: >-
+    No bounded individual arises from a random field in this model: the field condenses across the whole box within about 110 steps.
   evidence: >-
     At matched interaction strength (chi ≈ 4.3) the seeded control persists as a
     bounded, catalyst-retaining individual (individual_persists = 1, retained
@@ -273,6 +274,10 @@ findings:
     stay bounded, while the weaker attraction that holds a bounded droplet (S4,
     chi ≈ 2.6) never nucleates from a random start.
   supports: [seeded-individual-persists, unseeded-individual-persists]
+  statement_as_first_published: >-
+    A persistent bounded individual does not arise without a seed in the minimal driven-closure model — the honest answer to the study question is no.
+  limitations: >-
+    The seeded positive control is not steady either: its area grows throughout an extended run. The object is a droplet, not a membrane enclosing an inside.
 - id: s5-onset-of-self-production
   statement: Coupled chemical work does drive the onset of self-production — a random field spontaneously condenses and renews material — but renewal alone is not individuality.
   evidence: >-

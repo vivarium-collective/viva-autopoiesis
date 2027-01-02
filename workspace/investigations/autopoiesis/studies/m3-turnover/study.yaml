@@ -1,0 +1,79 @@
+schema_version: 4
+name: m3-turnover
+investigation: autopoiesis
+title: Turnover with the books balanced
+status: in-progress
+phase: Evaluate
+kind: exploratory
+question: |
+  Are the reactions thermodynamically consistent, and does a vesicle survive turnover when its lipid is made outside it?
+hypothesis: |
+  With fuel and waste at equal activity every net flux vanishes. Under drive, supply from the surroundings keeps the number of lipids steady but not the vesicle.
+objective: |
+  Check detailed balance with and without drive in a small interacting system, then replace every lipid several times in a placed vesicle fed from the surroundings.
+assumptions:
+- text: Each reaction obeys detailed balance including the interaction energy, so the ratio of fuel to waste activity is the only drive.
+pipeline_gate:
+  prerequisites: [{study: m1-membrane, condition: placed vesicle closed and fluid, relation: builds-on}]
+  enables: [m4-closure]
+  proceed_condition: |
+    No net flux without drive. The survival result is recorded either way.
+baseline:
+- name: placed_vesicle
+  composite: viva_autopoiesis.membrane3d.initial
+  params: {start: vesicle, radius: 9, n: 1000, box: 32}
+# Seeds 1-3 were used for pilots and are not reused.
+simulation_set_seeds: [101, 102, 103]
+variants:
+- name: no_drive
+  diff_from_baseline: Small box, attraction on, fuel and waste activity equal; the two reactions have different rates and barriers.
+  params: {start: dispersed, n: 10, box: 14, T: 2.2, zf: 0.004, zw: 0.004, kf: 0.3, kw: 0.1, bf: 1, bw: 5, steps: 300000}
+- name: small_drive
+  diff_from_baseline: Same box with waste activity lowered.
+  params: {start: dispersed, n: 10, box: 14, T: 2.2, zf: 0.004, zw: 1e-06, kf: 0.3, kw: 0.1, bf: 1, bw: 5, steps: 300000}
+- name: fed_from_outside
+  diff_from_baseline: Placed vesicle; lipid made anywhere in the box, broken everywhere at one rate (mean lifetime 300).
+  params: {start: vesicle, radius: 9, n: 1000, box: 32, zf: 0.01, kf: 0.015, zw: 1.0e-26, bw: 1.7e+18, kw: 0.00333, steps: 180000}
+behavior_tests:
+- name: no-drive-no-flux
+  classification: primary
+  question: With equal activities, is every net flux zero within counting error?
+  measure: {kind: snapshot_window, path: no_drive_net_flux_sigma}
+  pass_if:
+    op: max_le
+    value: 3.5
+    provenance: {kind: theory, note: "Net count over root of total count, worst of two reactions, second half of the run; about 1 is expected."}
+- name: drive-makes-flux
+  classification: primary
+  question: Does the same measure detect a real drive?
+  measure: {kind: snapshot_window, path: small_drive_net_flux_sigma}
+  pass_if:
+    op: min_ge
+    value: 10
+    provenance: {kind: theory, note: "Sensitivity control."}
+- name: every-lipid-replaced
+  classification: primary
+  question: Is the vesicle material replaced at least five times?
+  measure: {kind: snapshot_window, path: fed_from_outside_replacements}
+  pass_if:
+    op: min_ge
+    value: 5
+    provenance: {kind: theory, note: "Lipids broken divided by mean lipid count."}
+- name: closed-through-turnover
+  classification: primary
+  question: Does one body hold at least 90 percent of the lipids through the last half of the run?
+  measure: {kind: snapshot_window, path: fed_from_outside_body_share_late}
+  pass_if:
+    op: min_ge
+    value: 0.9
+    provenance: {kind: theory, note: "Pilot seed 1 failed this; a pass would overturn the hypothesis."}
+readouts:
+- name: net_flux_sigma
+  description: Absolute net events over the square root of total events, worst of the two reactions.
+  status: derived-needed
+- name: replacements
+  description: Lipids broken down through the waste reaction over mean lipid count.
+  status: derived-needed
+- name: body_share_late
+  description: Smallest share of lipids in the largest aggregate over the last half of the run.
+  status: derived-needed

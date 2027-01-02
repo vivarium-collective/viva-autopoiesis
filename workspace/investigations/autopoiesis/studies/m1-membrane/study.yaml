@@ -1,0 +1,90 @@
+schema_version: 4
+name: m1-membrane
+investigation: autopoiesis
+title: A fluid membrane with an inside
+status: in-progress
+phase: Evaluate
+kind: exploratory
+question: |
+  Do these lipids form a closed membrane that is fluid and holds an inside, and do they do it from a dispersed start?
+hypothesis: |
+  The 3D lipid model gives a closed, fluid bilayer that holds solutes without any retention rule. At 1,000 lipids a dispersed start does not reach closure, because a flat patch this small is cheaper than a closed shell.
+objective: |
+  Test a placed vesicle against no attraction (no membrane) and a cold membrane (not fluid), and test closure from a dispersed start separately.
+assumptions:
+- text: Solutes are plain repulsive beads. Inside is measured afterwards from geometry; the solver has no notion of it.
+pipeline_gate:
+  prerequisites: []
+  enables: [m3-turnover]
+  proceed_condition: |
+    Placed vesicle is closed, fluid and retains solutes over 3 seeds. Closure from a dispersed start is reported on its own and stays open if it fails.
+baseline:
+- name: placed_vesicle
+  composite: viva_autopoiesis.membrane3d.initial
+  params: {start: vesicle, radius: 9, n: 1000, box: 32}
+# Seeds 1-3 were used for pilots and are not reused.
+simulation_set_seeds: [101, 102, 103]
+variants:
+- name: placed
+  diff_from_baseline: Closed vesicle placed, 20 solutes inside, no reactions.
+  params: {start: vesicle, radius: 9, n: 1000, box: 32, inside: 20, rin: 4, steps: 120000}
+- name: no_attraction
+  diff_from_baseline: Same start with tail attraction off, so there is no membrane.
+  params: {start: vesicle, radius: 9, n: 1000, box: 32, inside: 20, rin: 4, attract: 0, steps: 120000}
+- name: cold
+  diff_from_baseline: Same start at temperature 0.6.
+  params: {start: vesicle, radius: 9, n: 1000, box: 32, inside: 20, rin: 4, T: 0.6, steps: 120000}
+- name: dispersed
+  diff_from_baseline: 1,000 lipids at random orientations, nothing placed.
+  params: {start: dispersed, n: 1000, box: 28, steps: 200000}
+behavior_tests:
+- name: inside-is-retained
+  classification: primary
+  question: Does the placed vesicle keep the solutes that start inside it?
+  measure: {kind: snapshot_window, path: placed_solutes_lost}
+  pass_if:
+    op: max_le
+    value: 0.1
+    provenance: {kind: calibration, note: "Pilot seed 1 lost none of 10 in 2000 time units; 0.1 allows two of 20."}
+- name: no-membrane-no-retention
+  classification: primary
+  question: Do the same solutes escape when there is no membrane?
+  measure: {kind: snapshot_window, path: no_attraction_solutes_lost}
+  pass_if:
+    op: min_ge
+    value: 0.8
+    provenance: {kind: theory, note: "Without a membrane the solutes diffuse away; the detector must see it."}
+- name: membrane-is-fluid
+  classification: primary
+  question: Do lipids change neighbours?
+  measure: {kind: snapshot_window, path: placed_neighbours_kept}
+  pass_if:
+    op: max_le
+    value: 0.25
+    provenance: {kind: calibration, note: "Pilot patches kept about 0.05 over 500 time units; random is under 0.01."}
+- name: cold-is-not-fluid
+  classification: supporting
+  question: Does the fluidity measure separate a cold membrane?
+  measure: {kind: snapshot_window, path: cold_neighbours_kept}
+  pass_if:
+    op: min_ge
+    value: 0.5
+    provenance: {kind: theory, note: "Control for the measure itself."}
+- name: closed-from-dispersed
+  classification: primary
+  question: Is there a closed lumen through the last half of the run from a dispersed start?
+  measure: {kind: snapshot_window, path: dispersed_lumen_min_late}
+  pass_if:
+    op: min_ge
+    value: 50
+    provenance: {kind: theory, note: "A placed vesicle of this size has a probe-accessible lumen of about 130. Pilot seed 1 did not close."}
+readouts:
+- name: solutes_lost
+  description: Share of solutes that start inside and are not surrounded by the largest aggregate at the end.
+  status: derived-needed
+- name: neighbours_kept
+  description: Share of each lipids six nearest lipids still among its six nearest, half-run to end.
+  status: derived-needed
+- name: lumen_min_late
+  description: Smallest probe-accessible enclosed volume over the last half of the run.
+  status: derived-needed

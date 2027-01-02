@@ -1,10 +1,12 @@
 schema_version: 2
 name: autopoiesis
-title: Emergence of a self-producing spatial individual
+title: Emergence of a self-constructing, membrane-enclosed individual
 created: '2027-01-01'
 status: planned
-question: When does driven molecular chemistry spontaneously form an individual that renews itself and adapts?
-hypothesis: Reciprocal maintenance of selective retention and molecular production enables persistence through turnover.
+question: >-
+  Starting from dispersed molecules, and with fuel as the only drive, when does a membrane form, enclose an inside, and keep rebuilding itself from components made inside it?
+hypothesis: >-
+  A fluid membrane that retains its own catalyst can hold itself together through many complete replacements of its lipids, because synthesis inside balances breakdown, while matched vesicles without an internal catalyst cannot.
 studies:
 - s1-equilibrium
 - s2-assembly
@@ -18,6 +20,8 @@ studies:
 - s4-closure
 - s5-individuality
 - s6-disintegration
+- m1-membrane
+- m3-turnover
 - s7-adaptation
 model_versions:
 - id: mv:cefe9b9002811337
@@ -1504,3 +1508,101 @@ cycle_proposals:
   built:
   derivable: false
   kind: viz
+critique_reports:
+- target: s3-driving
+  unsupported_claims:
+  - claim: A driven droplet reaches a homeostatic set-point and persists
+    why: Extending the same run shows it dissolves 17 steps after the scored window
+  suggested_discriminations:
+  - observable: droplet area at 10x the scored window
+    test: steady area reached from both a small and a large start
+  status: open
+  provenance:
+    trigger: post-hoc audit of stored runs, 2027-01-01
+    source: workspace/reports/audit/horizon.csv
+    by: claude
+  id: cr:2348cc371d96
+  alternative_diagnoses: []
+  at: '2027-01-02T05:05:34+00:00'
+- target: s4-closure
+  unsupported_claims:
+  - claim: The maintenance loop is operationally closed
+    why: The closed arm dissolves at step 303; retention is an imposed rule, not an outcome
+  suggested_discriminations:
+  - observable: droplet area at 10x the scored window
+    test: retention measured from solute leakage with no retention rule in the model
+  status: open
+  provenance:
+    trigger: post-hoc audit of stored runs, 2027-01-01
+    source: workspace/reports/audit/horizon.csv
+    by: claude
+  id: cr:8e319689ccc5
+  alternative_diagnoses: []
+  at: '2027-01-02T05:05:34+00:00'
+- target: s6-disintegration
+  unsupported_claims:
+  - claim: A long withdrawal is terminal while a short one is repaired
+    why: Equal recovery time was not given, and the unperturbed control also dissolves
+  suggested_discriminations:
+  - observable: presence after equal recovery time
+    test: score every arm the same number of steps after the drive returns, against a control that is stable indefinitely
+  status: open
+  provenance:
+    trigger: post-hoc audit of stored runs, 2027-01-01
+    source: workspace/reports/audit/horizon.csv
+    by: claude
+  id: cr:ca1d5dd9d883
+  alternative_diagnoses: []
+  at: '2027-01-02T05:05:34+00:00'
+- target: s2b-vesicles
+  unsupported_claims:
+  - claim: Disordered mixtures do not form shells in this model
+    why: The mixture was below the spinodal with no noise, so no structure could form
+  suggested_discriminations:
+  - observable: largest Fourier growth rate of the random start
+    test: random start above mean fraction 0.167, or with thermal noise
+  status: open
+  provenance:
+    trigger: post-hoc audit of stored runs, 2027-01-01
+    source: workspace/investigations/autopoiesis/studies/s2b-vesicles/stores
+    by: claude
+  id: cr:439bdeaa0402
+  alternative_diagnoses: []
+  at: '2027-01-02T05:05:35+00:00'
+- target: s2c-polar
+  unsupported_claims:
+  - claim: Polarity alone does not close a lumen
+    why: Structure is at the scale of one lattice site
+  suggested_discriminations:
+  - observable: nearest-neighbour correlation of the amphiphile field
+    test: interaction range of several lattice sites
+  status: open
+  provenance:
+    trigger: post-hoc audit of stored runs, 2027-01-01
+    source: workspace/investigations/autopoiesis/studies/s2c-polar/stores
+    by: claude
+  id: cr:7d6359a56ff3
+  alternative_diagnoses: []
+  at: '2027-01-02T05:05:35+00:00'
+discovery:
+  goal: >-
+    Develop a single membrane-enclosed individual. Required together: (1) a closed fluid membrane with an inside, measured by leakage; (2) continual self-construction, every lipid replaced several times while it stays closed; (3) thermodynamic realism, all net fluxes vanish when the fuel drive is zero; (4) emergence, from a dispersed start with no rule that names inside, boundary or retention. Every persistence claim must show a steady state, not survival to the end of a window.
+acceptance_criteria:
+- study: m1-membrane
+  behavior: closed-from-dispersed
+  statement: Lipids started dispersed form one closed membrane around an interior
+- study: m1-membrane
+  behavior: membrane-is-fluid
+  statement: 'The closed membrane is fluid: lipids exchange neighbours'
+- behavior: inside-is-retained
+  statement: Solutes placed inside leak measurably slower than they diffuse, with no retention rule in the model
+  study: m1-membrane
+- behavior: no-drive-no-flux
+  statement: With fuel and waste reservoirs equal, every net reaction flux is zero within error
+  study: m3-turnover
+- behavior: closed-through-turnover
+  statement: The membrane stays closed while every lipid is replaced at least five times, at a size that does not depend on the start
+  status: 'needs study: m4-closure'
+- behavior: self-made-from-within
+  statement: Lipid made by a catalyst held inside is what sustains it; releasing the catalyst ends it
+  status: 'needs study: m4-closure'

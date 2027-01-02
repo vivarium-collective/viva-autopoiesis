@@ -6,17 +6,16 @@ status: complete
 phase: Decide
 kind: exploratory
 report:
-  confidence: medium
+  confidence: low
   evidence_quality: aspirational
   main_insight: >-
-    Chemical work sustains membrane turnover: a driven, self-templated amphiphile
-    droplet holds a homeostatic size while its material turns over 2.7× faster
-    than a work-matched sham; withdrawing the drive collapses turnover to ~0.55
-    and the droplet dissolves. All five pre-registered tests pass across 3 seeds.
+    Drive slows the loss of a placed droplet; it does not maintain it. The droplet disappears 17 steps after scoring ends. The five tests pass as written, but they do not test persistence.
   caveat: >-
     Reduced dimensionless lattice model (no explicit solvent or molecular
     geometry); the claim is mechanistic, not quantitatively calibrated to a
     specific lipid system.
+  main_insight_as_first_published: >-
+    Chemical work sustains membrane turnover: a driven, self-templated amphiphile droplet holds a homeostatic size while its material turns over 2.7× faster than a work-matched sham; withdrawing the drive collapses turnover to ~0.55 and the droplet dissolves. All five pre-registered tests pass across 3 seeds.
 question: |
   Does sustained chemical work maintain component turnover in a bounded
   structure — and does withdrawing that work let the structure coast, or does
@@ -250,7 +249,8 @@ literature_anchors:
 
 findings:
 - id: s3-work-sustains-turnover
-  statement: Chemical work sustains component turnover through a persistent boundary.
+  statement: >-
+    Chemical work slows the loss of a placed droplet but does not maintain it: the driven droplet is present to the end of the scored window (step 240) and gone by step 257.
   evidence: >-
     The driven arm does strictly positive chemical work (input_work ≈ 2.6e3) and
     dissipates throughout (σ_min ≈ +0.18, second law). Its self-templated droplet
@@ -258,8 +258,13 @@ findings:
     boundary material is replaced at 2.7× the rate of a work-matched sham
     (advantage ≈ +0.047 in fractional replacement per area·time).
   supports: [driven-does-work, dissipation-nonneg, turnover-requires-work, boundary-persists-under-drive]
+  statement_as_first_published: >-
+    Chemical work sustains component turnover through a persistent boundary.
+  limitations: >-
+    Scored window ends 17 steps before the driven droplet disappears (workspace/reports/audit/horizon.csv, seeds 11, 23, 37). The sham arm receives about 1038 units of work against 2631 for the driven arm, so it is not work-matched. Seeds differ only by 1% noise on one placed droplet.
 - id: s3-identity-is-precarious
-  statement: The maintained identity is precarious — withdrawing the drive collapses turnover.
+  statement: >-
+    Withdrawing the drive makes the droplet dissolve sooner; it dissolves with the drive on as well.
   evidence: >-
     Switching the reservoir affinity to zero at one-third of the window cuts
     replacement flux to ≈ 0.55 of the driven rate (robust, ±0.00 across 3 seeds)
@@ -267,6 +272,10 @@ findings:
     Work present but decoupled (sham) does not sustain turnover — it is the
     coupling of work to production, not work alone, that holds the structure.
   supports: [withdrawal-collapses-turnover]
+  statement_as_first_published: >-
+    The maintained identity is precarious — withdrawing the drive collapses turnover.
+  limitations: >-
+    No maintained state was reached, so precariousness of a maintained identity was not tested.
 
 embed_visualizations:
 - name: s3-driving-reference
