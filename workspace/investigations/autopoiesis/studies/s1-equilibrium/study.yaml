@@ -847,3 +847,28 @@ findings:
   evidence:
     runs: [ideal, reactive, uniform, immobile]
   limitations: Interaction and reaction parameters change together. No molecular calibration or emergence test.
+visualizations:
+- name: mass-error-band-overlay
+  chart: charts/mass-error-band-overlay.png
+  spec: charts/mass-error-band-overlay.json
+  form: band_overlay
+  title: mass_error (band overlay)
+  source:
+    observable: mass_error
+    test: mass_error
+  generated_by: engine
+  origin:
+    ref: vp:s1-equilibrium:1ed0d03d
+    by: engine
+- name: energy-rise-band-overlay
+  chart: charts/energy-rise-band-overlay.png
+  spec: charts/energy-rise-band-overlay.json
+  form: band_overlay
+  title: energy_rise (band overlay)
+  source:
+    observable: energy_rise
+    test: energy_rise
+  generated_by: engine
+  origin:
+    ref: vp:s1-equilibrium:329fffe8
+    by: engine

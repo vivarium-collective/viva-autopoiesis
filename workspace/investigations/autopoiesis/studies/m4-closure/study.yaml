@@ -1,0 +1,121 @@
+schema_version: 4
+name: m4-closure
+investigation: autopoiesis
+title: A vesicle that sets and holds its own size
+status: planned
+phase: Design
+kind: exploratory
+question: |
+  With a catalyst held inside and fuel arriving at a finite rate, do small and large vesicles settle at one size and hold it through five complete replacements?
+hypothesis: |
+  Size is set by supply over breakdown, N* = J/k, from either side, because a small vesicle lets fuel build up and a large one runs short.
+objective: |
+  Start at 1,050 and 1,650 lipids with N* = 1,300. Double the supply as a dose test, and move the catalyst outside as the control for the role of the inside.
+assumptions:
+- text: Fuel arrives at a fixed rate and is used only at catalysts; its activity is its concentration. Both reactions obey detailed balance. Breakdown is slow enough that flip-flop can share lipid between leaflets.
+pipeline_gate:
+  prerequisites: [{study: m3-turnover, condition: no drive gives no net flux, relation: builds-on}]
+  enables: [m5-precarious, m7-genesis]
+  proceed_condition: |
+    Both starts within 10 percent of J/k, closed, open-lumened and catalyst-holding through five replacements in all seeds. If lumen clumping or catalyst loss is what fails, change the catalyst (larger, or membrane-bound) before any larger run.
+baseline:
+- name: placed_vesicle
+  composite: viva_autopoiesis.membrane3d.initial
+  params: {start: vesicle, radius: 9, n: 1000, box: 32}
+# Seeds 1-9 are pilot seeds and are not reused.
+simulation_set_seeds: [101, 102, 103]
+variants:
+- name: small
+  diff_from_baseline: 1,050 lipids, ten catalysts inside.
+  params: {start: vesicle, T: 1.2, rcat: 2, zf: 0.01, kf: 0.41, zw: 1.0e-26, bw: 1.7e+18, dt: 0.01, box: 42, every: 50000, radius: 9.3, n: 1050, inside: 10, rin: 4, kw: 0.0002, feed: 0.26, steps: 2700000}
+- name: large
+  diff_from_baseline: 1,650 lipids, ten catalysts inside.
+  params: {start: vesicle, T: 1.2, rcat: 2, zf: 0.01, kf: 0.41, zw: 1.0e-26, bw: 1.7e+18, dt: 0.01, box: 42, every: 50000, radius: 11.5, n: 1650, inside: 10, rin: 6, kw: 0.0002, feed: 0.26, steps: 2700000}
+- name: catalyst_outside
+  diff_from_baseline: 1,300 lipids, ten catalysts outside.
+  params: {start: vesicle, T: 1.2, rcat: 2, zf: 0.01, kf: 0.41, zw: 1.0e-26, bw: 1.7e+18, dt: 0.01, box: 42, every: 50000, radius: 10.3, n: 1300, solutes: 10, rout: 14, kw: 0.0002, feed: 0.26, steps: 2700000}
+behavior_tests:
+- name: small-reaches-size
+  classification: primary
+  question: Does the small start settle at J/k?
+  measure: {kind: snapshot_window, path: small_size_error}
+  pass_if:
+    op: max_le
+    value: 0.1
+    provenance: {kind: theory, note: "N* = J/k = 1300; nothing fitted."}
+- name: large-reaches-size
+  classification: primary
+  question: Does the large start settle at the same size?
+  measure: {kind: snapshot_window, path: large_size_error}
+  pass_if:
+    op: max_le
+    value: 0.1
+    provenance: {kind: theory, note: "Same target as the small start."}
+- name: every-lipid-replaced
+  classification: primary
+  question: Is every lipid replaced five times?
+  measure: {kind: snapshot_window, path: small_replacements}
+  pass_if:
+    op: min_ge
+    value: 5
+    provenance: {kind: theory, note: "Lipids broken over mean lipid count."}
+- name: one-body
+  classification: primary
+  question: Is nearly all lipid in one body?
+  measure: {kind: snapshot_window, path: small_body_share_late}
+  pass_if:
+    op: min_ge
+    value: 0.9
+    provenance: {kind: theory, note: "Same mark as m3."}
+- name: lumen-stays-open
+  classification: primary
+  question: Is the lumen open, with no clump inside?
+  measure: {kind: snapshot_window, path: small_openness_min_late}
+  pass_if:
+    op: min_ge
+    value: 0.5
+    provenance: {kind: calibration, note: "Pilots: clean 0.77 to 1.2, clumped 0.10."}
+- name: catalyst-is-kept
+  classification: primary
+  question: Are the catalysts still inside?
+  measure: {kind: snapshot_window, path: small_solutes_lost}
+  pass_if:
+    op: max_le
+    value: 0.1
+    provenance: {kind: theory, note: "One of ten may leave."}
+- name: outside-catalyst-fails
+  classification: primary
+  question: Does a catalyst outside fail to keep one body?
+  measure: {kind: snapshot_window, path: catalyst_outside_body_share_late}
+  pass_if:
+    op: max_le
+    value: 0.8
+    provenance: {kind: theory, note: "Control for the role of the inside."}
+readouts:
+- name: size_error
+  description: Mean size of the largest body in the last quarter against J/k.
+  status: derived-needed
+- name: openness_min_late
+  description: Lumen volume over that of a clean vesicle of the same size, lowest in the last half.
+  status: derived-needed
+observables:
+- name: small_size_error
+  path: small_size_error
+- name: large_size_error
+  path: large_size_error
+- name: small_replacements
+  path: small_replacements
+- name: small_body_share_late
+  path: small_body_share_late
+- name: small_openness_min_late
+  path: small_openness_min_late
+- name: small_solutes_lost
+  path: small_solutes_lost
+- name: catalyst_outside_body_share_late
+  path: catalyst_outside_body_share_late
+embed_visualizations:
+- name: m4-closure-pilots
+  kind: image
+  view: decision
+  url: /workspace/investigations/autopoiesis/studies/m4-closure/pilots.png
+  description: Ungraded pilots behind this design. No graded run yet.

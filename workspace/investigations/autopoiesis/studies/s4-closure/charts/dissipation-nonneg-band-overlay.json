@@ -1,0 +1,39 @@
+{
+  "band": {
+    "kind": "lower",
+    "value": -1e-09
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "dissipation",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "s4seed11",
+      "result": "PASS",
+      "run_id": "s4seed11",
+      "value": 0.148873
+    },
+    {
+      "arm": "baseline",
+      "label": "s4seed23",
+      "result": "PASS",
+      "run_id": "s4seed23",
+      "value": 0.145753
+    },
+    {
+      "arm": "baseline",
+      "label": "s4seed37",
+      "result": "PASS",
+      "run_id": "s4seed37",
+      "value": 0.146158
+    }
+  ],
+  "run_ids": [
+    "s4seed11",
+    "s4seed23",
+    "s4seed37"
+  ],
+  "test": "dissipation-nonneg",
+  "title": "dissipation (band overlay)"
+}

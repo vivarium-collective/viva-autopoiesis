@@ -1,0 +1,96 @@
+schema_version: 4
+name: m6-closing
+investigation: autopoiesis
+title: How a flat membrane closes
+status: planned
+phase: Design
+kind: exploratory
+question: |
+  How large must a membrane sheet be before it closes by itself, and does a dispersed start of that size make a closed vesicle?
+hypothesis: |
+  Closure is set by edge energy against bending energy, so there is a critical lipid count. A flat sheet of 2,600 lipids is below it (pilot, t = 2,600).
+objective: |
+  First place open caps of rising coverage to find where they close instead of opening, which locates the barrier. Then run sheets above that size, and last a dispersed start.
+assumptions:
+- text: No reactions. Closing probability from caps of known coverage is an established way to measure this balance.
+pipeline_gate:
+  prerequisites: [{study: m1-membrane, condition: closed and fluid membrane, relation: builds-on}]
+  enables: [m7-genesis]
+  proceed_condition: |
+    A dispersed start closes in at least two of three seeds. If the critical size is above 8,000 lipids, change the lipid (stiffness or edge cost) instead of the system size.
+baseline:
+- name: placed_vesicle
+  composite: viva_autopoiesis.membrane3d.initial
+  params: {start: vesicle, radius: 9, n: 1000, box: 32}
+# Seeds 1-9 are pilot seeds and are not reused.
+simulation_set_seeds: [101, 102, 103]
+variants:
+- name: cap_low
+  diff_from_baseline: 2,000 lipids as a cap covering 50 percent of a sphere.
+  params: {start: cap, cover: 0.5, T: 1.2, n: 2000, radius: 18, box: 48, every: 10000, steps: 300000}
+- name: cap_high
+  diff_from_baseline: 2,000 lipids as a cap covering 85 percent of a sphere.
+  params: {start: cap, cover: 0.85, T: 1.2, n: 2000, radius: 14, box: 44, every: 10000, steps: 300000}
+- name: sheet
+  diff_from_baseline: Flat sheet of 6,000 lipids.
+  params: {start: disc, T: 1.2, n: 6000, box: 76, every: 20000, steps: 1000000}
+- name: dispersed
+  diff_from_baseline: 6,000 dispersed lipids.
+  params: {start: dispersed, T: 1.2, n: 6000, box: 54, every: 20000, steps: 2000000}
+behavior_tests:
+- name: wide-cap-closes
+  classification: primary
+  question: Does a nearly closed cap close?
+  measure: {kind: snapshot_window, path: cap_high_lumen_mean_late}
+  pass_if:
+    op: min_ge
+    value: 300
+    provenance: {kind: theory, note: "A clean vesicle of 2,000 lipids has a lumen near 930."}
+- name: half-cap-opens
+  classification: supporting
+  question: Does a half cap stay open?
+  measure: {kind: snapshot_window, path: cap_low_lumen_mean_late}
+  pass_if:
+    op: max_le
+    value: 50
+    provenance: {kind: theory, note: "Shows the detector and the barrier."}
+- name: sheet-closes
+  classification: primary
+  question: Does a flat sheet of 6,000 lipids close?
+  measure: {kind: snapshot_window, path: sheet_lumen_mean_late}
+  pass_if:
+    op: min_ge
+    value: 1000
+    provenance: {kind: theory, note: "About one tenth of the lumen of a clean vesicle this size."}
+- name: dispersed-closes
+  classification: primary
+  question: Does a dispersed start close?
+  measure: {kind: snapshot_window, path: dispersed_lumen_mean_late}
+  pass_if:
+    op: min_ge
+    value: 300
+    provenance: {kind: theory, note: "The emergence requirement without chemistry."}
+readouts:
+- name: lumen_mean_late
+  description: Mean enclosed volume over the last quarter of the run.
+  status: derived-needed
+observables:
+- name: cap_high_lumen_mean_late
+  path: cap_high_lumen_mean_late
+- name: cap_low_lumen_mean_late
+  path: cap_low_lumen_mean_late
+- name: sheet_lumen_mean_late
+  path: sheet_lumen_mean_late
+- name: dispersed_lumen_mean_late
+  path: dispersed_lumen_mean_late
+parent_studies:
+- m1-membrane
+seeded_from:
+  study: m1-membrane
+  proposal_id: m6-closing
+embed_visualizations:
+- name: m6-closing-pilots
+  kind: image
+  view: decision
+  url: /workspace/investigations/autopoiesis/studies/m6-closing/pilots.png
+  description: Ungraded pilots behind this design. No graded run yet.

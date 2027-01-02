@@ -7,9 +7,7 @@ phase: Design
 kind: exploratory
 question: Does exposure improve subsequent viability?
 hypothesis: Prior stress improves survival on rechallenge.
-objective: Randomize matched lineages to stress or sham. Include conditioning deaths,
-  wash out external carryover and compare restricted mean lifetime in familiar and
-  novel environments.
+objective: Randomize matched lineages to stress or sham. Include conditioning deaths, wash out external carryover and compare restricted mean lifetime in familiar and novel environments.
 baseline:
 - name: passive_reference
   composite: viva_autopoiesis.equilibrium.passive_reference
@@ -22,3 +20,5 @@ embed_visualizations:
   view: decision
   url: /workspace/investigations/autopoiesis/studies/s7-adaptation/reference.html
   description: Passive null only. Target chemistry pending.
+parked: true
+parked_reason: Needs an individual that survives unstressed; none exists yet.

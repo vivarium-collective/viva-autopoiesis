@@ -1,0 +1,39 @@
+{
+  "band": {
+    "kind": "lower",
+    "value": 50.0
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "dispersed_lumen_min_late",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "seed101",
+      "result": "FAIL",
+      "run_id": "seed101",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "seed102",
+      "result": "FAIL",
+      "run_id": "seed102",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "seed103",
+      "result": "FAIL",
+      "run_id": "seed103",
+      "value": 0.0
+    }
+  ],
+  "run_ids": [
+    "seed101",
+    "seed102",
+    "seed103"
+  ],
+  "test": "closed-from-dispersed",
+  "title": "dispersed_lumen_min_late (band overlay)"
+}

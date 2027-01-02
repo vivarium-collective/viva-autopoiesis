@@ -10,6 +10,16 @@ units throughout; no cell, membrane or experimental calibration.
 
 ---
 
+## Unreleased: refocus on a membrane-enclosed individual
+
+New goal and acceptance criteria; five critiques logged; findings of S2b, S2c and S3-S6 corrected with
+the original wording kept beside them; grades and stored data unchanged; S7 parked. Adds a 3D
+implicit-solvent membrane model with reversible fuel and waste reactions (`membrane3d.cpp`), and the
+studies m1, m3 (graded) and m4-m8 (designs only). m4 was redesigned before any graded run: unlimited fuel
+gave no steady size in pilots, so fuel now arrives at a finite rate. Adds an openness test, a timed fuel gap
+and a net-cycle statistic. The statement below that an S3 run had not happened was
+true at v0.3.6.
+
 ## v0.3.6 — S2g · 2D reference
 
 A Cooke–Deserno implicit-solvent force-law adaptation in two dimensions. Cold: reduced

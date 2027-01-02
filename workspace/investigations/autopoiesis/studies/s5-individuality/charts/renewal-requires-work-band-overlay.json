@@ -1,0 +1,39 @@
+{
+  "band": {
+    "kind": "lower",
+    "value": 0.01
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "renewal_advantage_unseeded_over_controls",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "s5seed11",
+      "result": "PASS",
+      "run_id": "s5seed11",
+      "value": 0.0595795
+    },
+    {
+      "arm": "baseline",
+      "label": "s5seed23",
+      "result": "PASS",
+      "run_id": "s5seed23",
+      "value": 0.0595063
+    },
+    {
+      "arm": "baseline",
+      "label": "s5seed37",
+      "result": "PASS",
+      "run_id": "s5seed37",
+      "value": 0.0590597
+    }
+  ],
+  "run_ids": [
+    "s5seed11",
+    "s5seed23",
+    "s5seed37"
+  ],
+  "test": "renewal-requires-work",
+  "title": "renewal_advantage_unseeded_over_controls (band overlay)"
+}

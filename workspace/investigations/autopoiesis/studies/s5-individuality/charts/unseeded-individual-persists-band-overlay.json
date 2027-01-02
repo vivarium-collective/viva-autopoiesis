@@ -1,0 +1,39 @@
+{
+  "band": {
+    "kind": "lower",
+    "value": 1.0
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "unseeded_persistence",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "s5seed11",
+      "result": "FAIL",
+      "run_id": "s5seed11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "s5seed23",
+      "result": "FAIL",
+      "run_id": "s5seed23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "s5seed37",
+      "result": "FAIL",
+      "run_id": "s5seed37",
+      "value": 0.0
+    }
+  ],
+  "run_ids": [
+    "s5seed11",
+    "s5seed23",
+    "s5seed37"
+  ],
+  "test": "unseeded-individual-persists",
+  "title": "unseeded_persistence (band overlay)"
+}

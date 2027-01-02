@@ -1287,3 +1287,16 @@ pipeline_gate:
     - isolated
     evaluated_by: code
     diverges_from_authored: false
+visualizations:
+- name: isolated-band-overlay
+  chart: charts/isolated-band-overlay.png
+  spec: charts/isolated-band-overlay.json
+  form: band_overlay
+  title: isolated (band overlay)
+  source:
+    observable: isolated
+    test: isolated
+  generated_by: engine
+  origin:
+    ref: vp:s2f-isolation:6bd4602f
+    by: engine

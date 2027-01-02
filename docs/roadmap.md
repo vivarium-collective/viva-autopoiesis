@@ -1,97 +1,56 @@
-# Roadmap — continuing the autopoiesis investigation
+# Roadmap
 
-> The investigation builds one thing, elaborating itself: a **precarious identity** that
-> first obeys thermodynamics (S1), then tries to bound itself in space (S2–S2g), then
-> must be *driven* to produce itself (S3), close on itself (S4), individuate (S5),
-> survive disintegration (S6) and adapt (S7). Every capability is in service of
-> **maintaining the identity**; each is an engine-graded study with criteria frozen
-> before it runs.
+## Goal
 
-This file is the forward plan. The authoritative, machine-readable state lives in
-[`workspace/investigations/autopoiesis/investigation.yaml`](../workspace/investigations/autopoiesis/investigation.yaml)
-and the engine's live frontier in
-[`workspace/reports/frontier.txt`](../workspace/reports/frontier.txt).
+One membrane-enclosed individual that meets all four at once:
 
-## Where we are
+1. **An inside.** A closed fluid membrane, with retention measured from leakage.
+2. **Continual self-construction.** Every lipid replaced at least five times while it stays closed.
+3. **Thermodynamic realism.** Every reaction reversible and balanced; no net flux when the drive is zero.
+4. **Emergence.** A dispersed start, and no rule that names an inside, a boundary or retention.
 
-S1 is supported. S2 passed a narrow gate. **S2b–S2g are honest negatives**: under passive
-or mildly-patterned dynamics, shells do not nucleate spontaneously, transient cavities are
-not isolated vesicles, and the one 2D bilayer force law we tried (Cooke–Deserno, S2g) is
-unstable at baseline and only marginally closes when cooled. The engine's next selected
-action is **`[test] claim:s3-driving`**.
+The individual is a single vesicle. A lineage that grows and divides is a later question.
 
-The central lesson of the S2 series: **a passive or near-equilibrium system will not
-produce a persistent boundary.** Autopoiesis is a far-from-equilibrium phenomenon. That is
-exactly what S3 is for.
+## Rules learned from the S-series
 
-## The immediate next study — S3 · Driving
+- A persistence claim must show a steady state: the same size from a small and a large start, and no
+  drift over several component lifetimes. Surviving to the end of a window is not persistence.
+- Every negative needs a control showing the test could have succeeded.
+- Every arm gets the same time between its last perturbation and scoring.
+- Seeds must change something that matters, not add one percent noise to one placed object.
 
-**Question.** Does *driven* chemistry — continuous fuel in, waste out — produce and
-maintain a boundary that a passive control cannot?
+## Studies
 
-**Why now.** Every negative so far was run without sustained chemical work. S3 is the first
-study where the membrane-forming material is *produced* on the fly and consumed, rather
-than placed. This is the hypothesis the whole investigation turns on.
+Order: m4, then m5; m6, then m7; m8 can run alongside. Costs are for one core at pilot speed.
 
-**Design sketch (to be frozen in `s3-driving/design.yaml` before running):**
-- A production term that synthesizes amphiphile from a fuel pool, coupled to the S2g
-  reference force law (the best-characterized boundary physics we have).
-- A matched **passive control** (`passive_reference`, already bound in the investigation)
-  and a **sham-driven control** (fuel present but decoupled from production).
-- Acceptance criteria, pre-registered: (a) entropy production / dissipation is strictly
-  positive and bounded; (b) a bounded region persists *longer than* the passive control
-  by a pre-set margin, across ≥3 seeds; (c) withdrawing the fuel collapses the boundary
-  (the precariousness test).
-- Hold-out seeds reserved for confirmation after the screen.
+| Study | What it decides | Depends on | Stop or change course if | Cost (core-hours) |
+|---|---|---|---|---|
+| m1-membrane | Closed, fluid, retains solutes | | graded: closure from a dispersed start failed | done |
+| m3-turnover | No drive, no flux; fate of a vesicle fed from outside | m1 | graded: fed from outside, it does not stay closed | done |
+| **m4-closure** | Does the vesicle set its own size, J/k, from both sides, and hold it through five replacements? | m3 | the lumen clumps or catalyst is lost: change the catalyst before running anything larger | about 15 |
+| m5-precarious | Is there a size below which returning the fuel cannot save it? | m4 | the unperturbed arm is not steady | about 18 |
+| m6-closing | How large must a sheet be to close, and does a dispersed start get there? | m1 | critical size above 8,000 lipids: change the lipid, not the system size | about 30 |
+| m7-genesis | Do dispersed parts give a vesicle that then maintains itself? All four requirements | m4, m6 | either parent fails | about 50 or more |
+| m8-ledger | Is the vesicle balanced at zero drive, and what does holding it cost? | m3 | net cycle at zero drive: fix the solver before any claim | about 4 |
+| s7-adaptation | Parked until m4 and m7 pass | m7 | | parked |
 
-**Watch-outs, carried from S2:** reject transient cavities (require sustained enclosure
-over a frozen window), reject overlap-only "isolation" (use a rupture criterion, not a
-soft Jaccard), and keep display/grading precision separate.
+## What the pilots taught (one seed each, not graded)
 
-## The spine beyond S3
+- **Unlimited fuel gives no steady size.** Crowding in the lumen slows the catalyst most in small vesicles,
+  so small ones shrink faster than large ones. Predictions for three starts are in
+  `workspace/reports/audit/m4_drift_predictions.txt`; the middle one failed and is kept there.
+- **A finite fuel feed can.** Aimed at 1,300 lipids, a vesicle started at 1,700 came to 1,278 over the last
+  quarter with its lumen open. Target is feed over breakdown, J/k, with nothing fitted.
+- **There is a size window.** Aimed at 1,800, a vesicle grew to 1,453, clumped inside and shrank back. In a
+  large lumen new lipid clumps before it reaches the membrane. "One body"
+  does not catch this, so openness (lumen over that of a clean vesicle) is now a test.
+- **Flip-flop limits growth from inside.** Lipid made inside enters the inner leaflet and must flip.
+  Measured flip is about 4.3e-4 per inner lipid per unit time at T = 1.1 and 1.1e-3 at T = 1.2; supply at
+  breakdown rate k needs 2.3 k. At T = 1.2 and k = 2e-4 there is room to spare.
 
-| Study | Capability | Pre-registered decision | Prereqs |
-|---|---|---|---|
-| **S4** Closure | operational closure | Test *both directions* of synthesis↔retention dependency against sham + passive controls; the gap set `requires\provides\boundary` must close on the produced species | S3 |
-| **S5** Individuality | a self distinct from its environment | Track **unseeded** enclosure, component **retention**, and **material replacement** (turnover) with an observer that never feeds back into dynamics | S3, S4 |
-| **S6** Disintegration | repair vs formation | Separate *repair of a damaged enclosure* from *de-novo formation* after depletion; only repair counts toward self-maintenance | S5 |
-| **S7** Adaptation | survival under change | Survival on rechallenge vs **randomized matched histories**, counting conditioning deaths; adaptation must beat an order-shuffled control | S6 |
+## Known obstacles
 
-These prerequisites are planning notes in each `design.yaml`, not engine-enforced
-dependencies — the engine re-scores the frontier after every recorded result and may
-reorder them.
-
-## How each step is run (the loop)
-
-For every study, in order, never skipping:
-
-1. **Freeze** the prediction, thresholds, units, seeds and controls in `design.yaml` +
-   `study.yaml` / Tests, and commit *before* running.
-2. **Run** the model (local batch or `vwb run`), recording runs with distinct IDs; keep
-   raw data immutable and preserve failed trials.
-3. **Grade** with the engine against the frozen criteria — never infer a verdict from a
-   successful command.
-4. **Crank** the engine and review its proposed next test:
-   ```bash
-   uv run python -m discovery_engine.discover cycle autopoiesis
-   uv run python -m discovery_engine.discover crank autopoiesis > workspace/reports/frontier.txt
-   ```
-5. **Record** the model commit, lockfile, study, run ID and evidence path; tag reviewed
-   milestones (`vX.Y.Z` + `s<N>-model`).
-
-## Parallel tracks (optional, not on the critical path)
-
-- **Grounding.** Replace reduced-unit amphiphile chemistry with a calibrated lipid
-  metabolism (e.g. fold in real parameters) once S3–S5 establish the qualitative result.
-- **3D.** Everything so far is 2D by construction. A 3D reference kernel is the natural
-  extension once a 2D driven vesicle is demonstrated.
-- **Permeability.** Static geometry (all of S2) does not measure transport. A driven
-  boundary is only meaningful once selective permeability is tested.
-
-## Definition of done for the investigation
-
-The investigation resolves when a **pre-registered, engine-graded, held-out-confirmed**
-result shows a driven system that (1) produces its own boundary material, (2) is
-operationally closed on that material, (3) replaces its components through turnover, and
-(4) collapses when driving is withdrawn — with every claim surviving its sham and passive
-controls. Anything short of that is reported honestly as a negative or a scoped partial.
+- **Membrane insertion.** Whether new lipid joins the membrane or clumps depends on lumen size. A catalyst
+  bound to the membrane is the fallback.
+- **Closure size.** A flat patch of 2,600 lipids stayed flat to t = 2,600 in a pilot.
+- **Timed fuel.** The solver now takes `gap_start` and `gap_end`, for m5.

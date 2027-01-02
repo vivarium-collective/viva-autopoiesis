@@ -100,7 +100,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880000e-11
+        margin: 9.999994448879999e-11
         severity: hard
         units:
         knob:
@@ -382,7 +382,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880000e-11
+        margin: 9.999994448879999e-11
         severity: hard
         units:
         knob:
@@ -476,7 +476,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880000e-11
+        margin: 9.999994448879999e-11
         severity: hard
         units:
         knob:
@@ -570,7 +570,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999994448880000e-11
+        margin: 9.999994448879999e-11
         severity: hard
         units:
         knob:
@@ -640,7 +640,8 @@ runs:
 findings:
 - id: no-lumen
   statement: At h=4 no polar or matched apolar trajectory contained even a single bounded eight-connected solvent component at M below 0.5. Polar order was higher at 30 percent loading than at 14.2 percent.
-  limitations: Eight angular states, one grid, six paired initializations, finite simulation horizon. No claim of general impossibility.
+  limitations: >-
+    Eight angular states, one grid, six paired initializations, finite simulation horizon. No claim of general impossibility. The field is not resolved by the grid: amphiphile forms single-site speckle (nearest-neighbour correlation about -0.3), so no membrane or lumen could appear at this resolution. Not evidence about polarity.
 pipeline_gate:
   gate_evaluator:
     result: failed
@@ -648,3 +649,28 @@ pipeline_gate:
     - shell
     evaluated_by: code
     diverges_from_authored: false
+visualizations:
+- name: rise-band-overlay
+  chart: charts/rise-band-overlay.png
+  spec: charts/rise-band-overlay.json
+  form: band_overlay
+  title: rise (band overlay)
+  source:
+    observable: rise
+    test: rise
+  generated_by: engine
+  origin:
+    ref: vp:s2c-polar:77817b27
+    by: engine
+- name: drift-band-overlay
+  chart: charts/drift-band-overlay.png
+  spec: charts/drift-band-overlay.json
+  form: band_overlay
+  title: drift (band overlay)
+  source:
+    observable: drift
+    test: drift
+  generated_by: engine
+  origin:
+    ref: vp:s2c-polar:9d82a300
+    by: engine

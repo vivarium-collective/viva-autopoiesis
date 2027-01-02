@@ -1,0 +1,28 @@
+Predictions written before the runs. Nothing is fitted.
+Fuel arrives at a fixed rate J and only the ten catalysts inside can turn it into lipid; every lipid breaks at rate k.
+At steady state made = J and broken = k N, so N* = J/k whatever the starting size.
+Before fuel accumulation matters, N(t) = N* + (N0 - N*) exp(-k t).
+J = 0.45, k = 3e-4, T = 1.2: N* = 1500 from both starts.
+  start 1000: about 1380 at t = 4800 (slower at first if fuel has to build up)
+  start 2200: about 1670 at t = 4800
+What would refute it: the two sizes do not approach each other, or the body breaks up, or the catalysts escape.
+
+First attempt stopped at t = 1300 and 500: the starting pool (2964 fuel, zf = 0.04) was 6600 time units of supply, so
+fuel was not limiting. In the 1000-lipid start one of ten catalysts escaped near t = 500.
+Second attempt, written before running. Pool 741 (zf = 0.01), kf = 0.41, same k and T, J = 0.54: N* = 1800.
+  start 1300: N(t) = 1800 - 500 exp(-k t), so 1726 at t = 6400 if nothing leaks
+  start 2400: N(t) = 1800 + 600 exp(-k t), so 1888 at t = 6400
+
+Second attempt, large start: stopped at t = 1400. It was shrinking towards 1800 as predicted, but new lipid had formed a
+clump in the lumen (lumen volume fell from 1417 to 99), so it is not a clean vesicle. "One body" alone does not catch this;
+openness (lumen volume over that of a clean vesicle of the same size) is added as a test.
+Third run, written before running: start 1700, J = 0.39, k = 3e-4, N* = 1300. N(t) = 1300 + 400 exp(-k t): 1386 at t = 5000.
+Question: does a start near the window stay clean (openness above 0.5) while it shrinks to 1300?
+
+Results (m4_feed_pilots.csv; one seed each, not graded).
+Start 1300, J = 0.54, N* = 1800: FAILED. It dipped, rose to 1453 at t = 5400, then the lumen clumped
+(openness 0.02) and it shrank to 1186 at t = 8000. Predicted 1755.
+Start 1700, J = 0.39, N* = 1300: held. 1278 over the last quarter to t = 6000, openness never below 0.83 in the
+last half, all ten catalysts kept, 1.7 replacements. Predicted 1366 at the end, got 1258; fuel was still
+building up, so this is near the target but not yet a proven steady state.
+Reading: J/k sets the size only inside the clean-lumen window. At this supply the clump came at about 1,450.

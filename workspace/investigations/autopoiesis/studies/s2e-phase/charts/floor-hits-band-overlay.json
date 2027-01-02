@@ -1,0 +1,399 @@
+{
+  "band": {
+    "kind": "lower",
+    "value": 12.0
+  },
+  "form": "band_overlay",
+  "generated_by": "engine",
+  "observable": "hits",
+  "points": [
+    {
+      "arm": "baseline",
+      "label": "n60d96s11",
+      "result": "FAIL",
+      "run_id": "n60d96s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d96s23",
+      "result": "FAIL",
+      "run_id": "n60d96s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d96s37",
+      "result": "FAIL",
+      "run_id": "n60d96s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d108s11",
+      "result": "FAIL",
+      "run_id": "n60d108s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d108s23",
+      "result": "FAIL",
+      "run_id": "n60d108s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d108s37",
+      "result": "FAIL",
+      "run_id": "n60d108s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d120s11",
+      "result": "FAIL",
+      "run_id": "n60d120s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d120s23",
+      "result": "FAIL",
+      "run_id": "n60d120s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d120s37",
+      "result": "FAIL",
+      "run_id": "n60d120s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d132s11",
+      "result": "FAIL",
+      "run_id": "n60d132s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d132s23",
+      "result": "FAIL",
+      "run_id": "n60d132s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n60d132s37",
+      "result": "FAIL",
+      "run_id": "n60d132s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d96s11",
+      "result": "FAIL",
+      "run_id": "n84d96s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d96s23",
+      "result": "FAIL",
+      "run_id": "n84d96s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d96s37",
+      "result": "FAIL",
+      "run_id": "n84d96s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d108s11",
+      "result": "FAIL",
+      "run_id": "n84d108s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d108s23",
+      "result": "FAIL",
+      "run_id": "n84d108s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d108s37",
+      "result": "FAIL",
+      "run_id": "n84d108s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d120s11",
+      "result": "FAIL",
+      "run_id": "n84d120s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d120s23",
+      "result": "FAIL",
+      "run_id": "n84d120s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d120s37",
+      "result": "FAIL",
+      "run_id": "n84d120s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d132s11",
+      "result": "FAIL",
+      "run_id": "n84d132s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d132s23",
+      "result": "FAIL",
+      "run_id": "n84d132s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n84d132s37",
+      "result": "FAIL",
+      "run_id": "n84d132s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d96s11",
+      "result": "FAIL",
+      "run_id": "n108d96s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d96s23",
+      "result": "FAIL",
+      "run_id": "n108d96s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d96s37",
+      "result": "FAIL",
+      "run_id": "n108d96s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d108s11",
+      "result": "FAIL",
+      "run_id": "n108d108s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d108s23",
+      "result": "FAIL",
+      "run_id": "n108d108s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d108s37",
+      "result": "FAIL",
+      "run_id": "n108d108s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d120s11",
+      "result": "FAIL",
+      "run_id": "n108d120s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d120s23",
+      "result": "FAIL",
+      "run_id": "n108d120s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d120s37",
+      "result": "FAIL",
+      "run_id": "n108d120s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d132s11",
+      "result": "FAIL",
+      "run_id": "n108d132s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d132s23",
+      "result": "FAIL",
+      "run_id": "n108d132s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n108d132s37",
+      "result": "FAIL",
+      "run_id": "n108d132s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d96s11",
+      "result": "FAIL",
+      "run_id": "n132d96s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d96s23",
+      "result": "FAIL",
+      "run_id": "n132d96s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d96s37",
+      "result": "FAIL",
+      "run_id": "n132d96s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d108s11",
+      "result": "FAIL",
+      "run_id": "n132d108s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d108s23",
+      "result": "FAIL",
+      "run_id": "n132d108s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d108s37",
+      "result": "FAIL",
+      "run_id": "n132d108s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d120s11",
+      "result": "FAIL",
+      "run_id": "n132d120s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d120s23",
+      "result": "FAIL",
+      "run_id": "n132d120s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d120s37",
+      "result": "FAIL",
+      "run_id": "n132d120s37",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d132s11",
+      "result": "FAIL",
+      "run_id": "n132d132s11",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d132s23",
+      "result": "FAIL",
+      "run_id": "n132d132s23",
+      "value": 0.0
+    },
+    {
+      "arm": "baseline",
+      "label": "n132d132s37",
+      "result": "FAIL",
+      "run_id": "n132d132s37",
+      "value": 0.0
+    }
+  ],
+  "run_ids": [
+    "n60d96s11",
+    "n60d96s23",
+    "n60d96s37",
+    "n60d108s11",
+    "n60d108s23",
+    "n60d108s37",
+    "n60d120s11",
+    "n60d120s23",
+    "n60d120s37",
+    "n60d132s11",
+    "n60d132s23",
+    "n60d132s37",
+    "n84d96s11",
+    "n84d96s23",
+    "n84d96s37",
+    "n84d108s11",
+    "n84d108s23",
+    "n84d108s37",
+    "n84d120s11",
+    "n84d120s23",
+    "n84d120s37",
+    "n84d132s11",
+    "n84d132s23",
+    "n84d132s37",
+    "n108d96s11",
+    "n108d96s23",
+    "n108d96s37",
+    "n108d108s11",
+    "n108d108s23",
+    "n108d108s37",
+    "n108d120s11",
+    "n108d120s23",
+    "n108d120s37",
+    "n108d132s11",
+    "n108d132s23",
+    "n108d132s37",
+    "n132d96s11",
+    "n132d96s23",
+    "n132d96s37",
+    "n132d108s11",
+    "n132d108s23",
+    "n132d108s37",
+    "n132d120s11",
+    "n132d120s23",
+    "n132d120s37",
+    "n132d132s11",
+    "n132d132s23",
+    "n132d132s37"
+  ],
+  "test": "floor_hits",
+  "title": "hits (band overlay)"
+}

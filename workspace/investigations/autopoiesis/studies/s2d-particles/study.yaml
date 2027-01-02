@@ -177,7 +177,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999992006390000e-09
+        margin: 9.999992006389999e-09
         severity: hard
         units:
         knob:
@@ -689,3 +689,28 @@ pipeline_gate:
     - shell
     evaluated_by: code
     diverges_from_authored: false
+visualizations:
+- name: bond-error-band-overlay
+  chart: charts/bond-error-band-overlay.png
+  spec: charts/bond-error-band-overlay.json
+  form: band_overlay
+  title: bond_error (band overlay)
+  source:
+    observable: bond_error
+    test: bond_error
+  generated_by: engine
+  origin:
+    ref: vp:s2d-particles:361c98f8
+    by: engine
+- name: shell-band-overlay
+  chart: charts/shell-band-overlay.png
+  spec: charts/shell-band-overlay.json
+  form: band_overlay
+  title: shell (band overlay)
+  source:
+    observable: shell
+    test: shell
+  generated_by: engine
+  origin:
+    ref: vp:s2d-particles:d9c69f84
+    by: engine

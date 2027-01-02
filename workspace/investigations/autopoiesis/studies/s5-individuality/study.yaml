@@ -262,26 +262,33 @@ literature_anchors:
 
 findings:
 - id: s5-no-de-novo-individual
-  statement: A persistent bounded individual does not arise without a seed in the minimal driven-closure model — the honest answer to the study question is no.
-  evidence: >-
-    At matched interaction strength (chi ≈ 4.3) the seeded control persists as a
-    bounded, catalyst-retaining individual (individual_persists = 1, retained
-    catalyst ≈ 226, all 3 seeds) but the unseeded randomized field never does
-    (individual_persists = 0, all 3 seeds): the condensate over-grows or
-    fluctuates rather than settling into a bounded self. The negative is
-    structural — the attraction strong enough to condense de novo is too strong to
-    stay bounded, while the weaker attraction that holds a bounded droplet (S4,
-    chi ≈ 2.6) never nucleates from a random start.
+  statement: >-
+    No bounded individual arises from a random field in this model: the field condenses across the whole box within about 110 steps.
+  evidence:
+    summary: >-
+      At matched interaction strength (chi ≈ 4.3) the seeded control persists as a
+      bounded, catalyst-retaining individual (individual_persists = 1, retained
+      catalyst ≈ 226, all 3 seeds) but the unseeded randomized field never does
+      (individual_persists = 0, all 3 seeds): the condensate over-grows or
+      fluctuates rather than settling into a bounded self. The negative is
+      structural — the attraction strong enough to condense de novo is too strong to
+      stay bounded, while the weaker attraction that holds a bounded droplet (S4,
+      chi ≈ 2.6) never nucleates from a random start.
   supports: [seeded-individual-persists, unseeded-individual-persists]
+  statement_as_first_published: >-
+    A persistent bounded individual does not arise without a seed in the minimal driven-closure model — the honest answer to the study question is no.
+  limitations: >-
+    The seeded positive control is not steady either: its area grows throughout an extended run. The object is a droplet, not a membrane enclosing an inside.
 - id: s5-onset-of-self-production
   statement: Coupled chemical work does drive the onset of self-production — a random field spontaneously condenses and renews material — but renewal alone is not individuality.
-  evidence: >-
-    The unseeded field synthesises and renews condensed material at a seed-stable
-    rate (replacement flux ≈ 0.059, ±0.001 across 3 seeds) while the passive and
-    work-decoupled (sham) controls renew nothing (≈ 0). Self-production from a
-    random start is real and requires coupled work; it is the consolidation into
-    a bounded, persistent self that is missing. Entropy production stays
-    non-negative in every arm (second law).
+  evidence:
+    summary: >-
+      The unseeded field synthesises and renews condensed material at a seed-stable
+      rate (replacement flux ≈ 0.059, ±0.001 across 3 seeds) while the passive and
+      work-decoupled (sham) controls renew nothing (≈ 0). Self-production from a
+      random start is real and requires coupled work; it is the consolidation into
+      a bounded, persistent self that is missing. Entropy production stays
+      non-negative in every arm (second law).
   supports: [unseeded-renews-material, renewal-requires-work, dissipation-nonneg]
 
 embed_visualizations:
@@ -745,3 +752,28 @@ runs:
       graded_at: '2027-01-01T23:30:56.238911+00:00'
       inputs_hash: 21defe8e3fb535d2
       store: resolved
+visualizations:
+- name: unseeded-individual-persists-band-overlay
+  chart: charts/unseeded-individual-persists-band-overlay.png
+  spec: charts/unseeded-individual-persists-band-overlay.json
+  form: band_overlay
+  title: unseeded_persistence (band overlay)
+  source:
+    observable: unseeded_persistence
+    test: unseeded-individual-persists
+  generated_by: engine
+  origin:
+    ref: vp:s5-individuality:7c3734f6
+    by: engine
+- name: renewal-requires-work-band-overlay
+  chart: charts/renewal-requires-work-band-overlay.png
+  spec: charts/renewal-requires-work-band-overlay.json
+  form: band_overlay
+  title: renewal_advantage_unseeded_over_controls (band overlay)
+  source:
+    observable: renewal_advantage_unseeded_over_controls
+    test: renewal-requires-work
+  generated_by: engine
+  origin:
+    ref: vp:s5-individuality:3d07f274
+    by: engine

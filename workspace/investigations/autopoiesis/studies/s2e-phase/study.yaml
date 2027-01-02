@@ -2146,3 +2146,16 @@ pipeline_gate:
     - floor_hits
     evaluated_by: code
     diverges_from_authored: false
+visualizations:
+- name: floor-hits-band-overlay
+  chart: charts/floor-hits-band-overlay.png
+  spec: charts/floor-hits-band-overlay.json
+  form: band_overlay
+  title: hits (band overlay)
+  source:
+    observable: hits
+    test: floor_hits
+  generated_by: engine
+  origin:
+    ref: vp:s2e-phase:16c8016c
+    by: engine

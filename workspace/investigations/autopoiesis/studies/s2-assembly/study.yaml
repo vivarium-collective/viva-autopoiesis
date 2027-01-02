@@ -112,7 +112,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999969468900000e-11
+        margin: 9.999969468899999e-11
         severity: hard
         units:
         knob:
@@ -234,7 +234,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.998914760000000e-11
+        margin: 9.998914759999999e-11
         severity: hard
         units:
         knob:
@@ -356,7 +356,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999963917800000e-11
+        margin: 9.999963917799999e-11
         severity: hard
         units:
         knob:
@@ -600,7 +600,7 @@ runs:
           tol: 0.05
           statement:
           units:
-        margin: 9.999986122200000e-11
+        margin: 9.999986122199999e-11
         severity: hard
         units:
         knob:
@@ -827,3 +827,28 @@ pipeline_gate:
     blocked_by: []
     evaluated_by: code
     diverges_from_authored: false
+visualizations:
+- name: retention-gain-band-overlay
+  chart: charts/retention-gain-band-overlay.png
+  spec: charts/retention-gain-band-overlay.json
+  form: band_overlay
+  title: retention_gain (band overlay)
+  source:
+    observable: retention_gain
+    test: retention_gain
+  generated_by: engine
+  origin:
+    ref: vp:s2-assembly:27cc9efe
+    by: engine
+- name: drift-band-overlay
+  chart: charts/drift-band-overlay.png
+  spec: charts/drift-band-overlay.json
+  form: band_overlay
+  title: drift (band overlay)
+  source:
+    observable: drift
+    test: drift
+  generated_by: engine
+  origin:
+    ref: vp:s2-assembly:505947f7
+    by: engine

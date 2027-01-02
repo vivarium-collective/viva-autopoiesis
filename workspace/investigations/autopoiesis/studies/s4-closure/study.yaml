@@ -6,18 +6,16 @@ status: complete
 phase: Decide
 kind: exploratory
 report:
-  confidence: medium
+  confidence: low
   evidence_quality: aspirational
   main_insight: >-
-    Selective retention and molecular synthesis maintain each other: only when
-    both links are intact does a driven droplet persist. Breaking retention (the
-    boundary no longer holds its catalyst) starves synthesis and the droplet
-    dies; breaking synthesis (the catalyst no longer makes boundary material)
-    collapses retention and the droplet dies. The dependency runs both ways.
+    Retention and synthesis support each other transiently. The intact loop outlasts the broken ones but dissolves at step 303, after scoring ends at 240.
   caveat: >-
     Reduced dimensionless lattice model (no explicit solvent or molecular
     geometry); the catalyst C and its retention are a coarse stand-in for an
     internal metabolite held by a selective membrane, not a specific chemistry.
+  main_insight_as_first_published: >-
+    Selective retention and molecular synthesis maintain each other: only when both links are intact does a driven droplet persist. Breaking retention (the boundary no longer holds its catalyst) starves synthesis and the droplet dies; breaking synthesis (the catalyst no longer makes boundary material) collapses retention and the droplet dies. The dependency runs both ways.
 question: |
   Do retention and synthesis maintain each other? Is the persistence of a driven
   boundary an operationally closed loop — selective retention of an internal
@@ -272,24 +270,31 @@ literature_anchors:
 
 findings:
 - id: s4-closure-is-reciprocal
-  statement: Selective retention and molecular synthesis maintain each other — the maintenance loop is operationally closed, and breaking either link reduces regeneration of the other.
-  evidence: >-
-    Only the closed arm (both links intact) holds a bounded droplet
-    (boundary_persistence = 1, mass ≈ 126); all four controls erode. Breaking
-    retention cuts the synthesis flux (closed − retention_broken ≈ +0.010 new
-    boundary per area·time) and the droplet dies; breaking synthesis collapses the
-    retained catalyst (closed − synthesis_broken ≈ +186, synthesis_broken retains
-    none) and the droplet dies. Both directional dependencies are strictly
-    positive and seed-stable (3 seeds), so the dependency runs both ways.
+  statement: >-
+    Within the scored window each broken link lowers the other flux; the intact loop delays dissolution (last seen at step 303, against 187 with retention broken) but does not persist.
+  evidence:
+    summary: >-
+      Only the closed arm (both links intact) holds a bounded droplet
+      (boundary_persistence = 1, mass ≈ 126); all four controls erode. Breaking
+      retention cuts the synthesis flux (closed − retention_broken ≈ +0.010 new
+      boundary per area·time) and the droplet dies; breaking synthesis collapses the
+      retained catalyst (closed − synthesis_broken ≈ +186, synthesis_broken retains
+      none) and the droplet dies. Both directional dependencies are strictly
+      positive and seed-stable (3 seeds), so the dependency runs both ways.
   supports: [synthesis-requires-retention, retention-requires-synthesis, closed-loop-persists]
+  statement_as_first_published: >-
+    Selective retention and molecular synthesis maintain each other — the maintenance loop is operationally closed, and breaking either link reduces regeneration of the other.
+  limitations: >-
+    Window ends at step 240 (workspace/reports/audit/horizon.csv). Catalyst retention is written in as a rate rule (sel), not an outcome. The object is a solid droplet with no enclosed inside. Reported dissipation omits fuel supply, fuel leak, and fuel and catalyst diffusion.
 - id: s4-work-must-be-coupled
   statement: Chemical work alone does not close the loop — it is the coupling that maintains.
-  evidence: >-
-    The sham arm does substantial work (input_work ≈ 1.0e3) but with the drive
-    decoupled from production it sustains neither synthesis nor retention and its
-    droplet erodes like the passive null. Entropy production stays non-negative in
-    every arm (σ_min ≈ +0.15, second law). Maintenance requires the closed
-    coupling, not merely free energy throughput.
+  evidence:
+    summary: >-
+      The sham arm does substantial work (input_work ≈ 1.0e3) but with the drive
+      decoupled from production it sustains neither synthesis nor retention and its
+      droplet erodes like the passive null. Entropy production stays non-negative in
+      every arm (σ_min ≈ +0.15, second law). Maintenance requires the closed
+      coupling, not merely free energy throughput.
   supports: [closed-does-work, dissipation-nonneg]
 
 embed_visualizations:
@@ -752,3 +757,28 @@ runs:
       graded_at: '2027-01-01T22:39:07.843166+00:00'
       inputs_hash: 91a72d67f5bdadc0
       store: resolved
+visualizations:
+- name: retention-requires-synthesis-band-overlay
+  chart: charts/retention-requires-synthesis-band-overlay.png
+  spec: charts/retention-requires-synthesis-band-overlay.json
+  form: band_overlay
+  title: retention_advantage_closed_over_synthesis_broken (band overlay)
+  source:
+    observable: retention_advantage_closed_over_synthesis_broken
+    test: retention-requires-synthesis
+  generated_by: engine
+  origin:
+    ref: vp:s4-closure:72f0644e
+    by: engine
+- name: dissipation-nonneg-band-overlay
+  chart: charts/dissipation-nonneg-band-overlay.png
+  spec: charts/dissipation-nonneg-band-overlay.json
+  form: band_overlay
+  title: dissipation (band overlay)
+  source:
+    observable: dissipation
+    test: dissipation-nonneg
+  generated_by: engine
+  origin:
+    ref: vp:s4-closure:55c15fe2
+    by: engine
