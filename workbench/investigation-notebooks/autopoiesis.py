@@ -17,11 +17,11 @@ if _os.environ.get("PYTHONUTF8") != "1":
     _os.execv(_sys.executable, [_sys.executable, *_sys.argv])
 
 
-# # Emergence of a self-producing spatial individual
+# # Emergence of a self-constructing, membrane-enclosed individual
 #
 # _Investigation `autopoiesis` — coder reproduction notebook._
 #
-# **Question.** When does driven molecular chemistry spontaneously form an individual that renews itself and adapts?
+# **Question.** Starting from dispersed molecules, and with fuel as the only drive, when does a membrane form, enclose an inside, and keep rebuilding itself from components made inside it?
 #
 # ---
 #
@@ -290,6 +290,34 @@ def _render_one(address, config, runs_db, study_yaml, overrides=None):
 #
 # _study.yaml not found — skipped._
 
+# ## Study: `m1-membrane`
+#
+# _study.yaml not found — skipped._
+
+# ## Study: `m3-turnover`
+#
+# _study.yaml not found — skipped._
+
+# ## Study: `m4-closure`
+#
+# _study.yaml not found — skipped._
+
 # ## Study: `s7-adaptation`
+#
+# _study.yaml not found — skipped._
+
+# ## Study: `m5-precarious`
+#
+# _study.yaml not found — skipped._
+
+# ## Study: `m6-closing`
+#
+# _study.yaml not found — skipped._
+
+# ## Study: `m7-genesis`
+#
+# _study.yaml not found — skipped._
+
+# ## Study: `m8-ledger`
 #
 # _study.yaml not found — skipped._
