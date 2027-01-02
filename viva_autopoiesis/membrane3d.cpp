@@ -3,6 +3,8 @@
 //
 // Optional physics, each off by default:
 //   solutes   plain WCA beads; they have no rule about "inside" or "membrane".
+//   feed      with feed > 0 fuel is a finite pool: it arrives at this rate, each lipid made
+//             uses one molecule, and its activity is its concentration.
 //   catalyst  with rcat > 0 the fuel reaction (both directions) runs only within rcat of a
 //             solute bead: forward and reverse are sped up equally, so balance is kept.
 //   reactions lipid <-> fuel and lipid <-> waste, each obeying detailed balance on its
@@ -134,22 +136,24 @@ static void makepool() {  // ideal-chain sampling by a long single-molecule Lang
     if (t > 20000 && t % 100 == 0) { array<double, 9> a; for (int i = 0; i < 3; i++) for (int k = 0; k < 3; k++) a[3 * i + k] = b[i].x[k] - b[0].x[k]; pool.push_back(a); } }
   b = sb; nl = sn; born = sborn; nextid = sid;
 }
-static void header(double t, double U, const long *flux) { int h[4] = {nl, (int)b.size() - 3 * nl, 0, 0}; fwrite(h, 4, 4, stdout); double d[6] = {t, U, (double)flux[0], (double)flux[1], (double)flux[2], (double)flux[3]}; fwrite(d, 8, 6, stdout); fwrite(born.data(), 8, nl, stdout); for (auto &p : b) { float f[3]; for (int k = 0; k < 3; k++) f[k] = p.x[k]; fwrite(f, 4, 3, stdout); } fflush(stdout); }
+static double fuel = 0;  // fuel molecules in the reservoir when it is fed at a finite rate
+static void header(double t, double U, const long *flux) { int h[4] = {nl, (int)b.size() - 3 * nl, (int)lround(fuel), 0}; fwrite(h, 4, 4, stdout); double d[6] = {t, U, (double)flux[0], (double)flux[1], (double)flux[2], (double)flux[3]}; fwrite(d, 8, 6, stdout); fwrite(born.data(), 8, nl, stdout); for (auto &p : b) { float f[3]; for (int k = 0; k < 3; k++) f[k] = p.x[k]; fwrite(f, 4, 3, stdout); } fflush(stdout); }
 int main(int argc, char **argv) {
   map<string, string> o; for (int i = 1; i < argc; i++) { string s = argv[i]; size_t e = s.find('='); o[s.substr(0, e)] = s.substr(e + 1); }
   auto get = [&](string k, double d) { return o.count(k) ? atof(o[k].c_str()) : d; };
   string start = o.count("start") ? o["start"] : "dispersed"; int N = get("n", 1000), ns = get("solutes", 0), inside = get("inside", 0);
   L = get("box", 25); wc = get("wc", 1.6); T = get("T", 1.1); dt = get("dt", .005); attract = get("attract", 1) > 0;
-  long steps = get("steps", 100000), every = get("every", 2000); double zf = get("zf", 0), zw = get("zw", 0); int texc = get("texc", 20); double kf = get("kf", 0), kw = get("kw", 0), Bf = get("bf", 1), Bw = get("bw", 1); bool react = kf > 0 || kw > 0; double rcat = get("rcat", 0);
+  long steps = get("steps", 100000), every = get("every", 2000); double zf = get("zf", 0), zw = get("zw", 0); int texc = get("texc", 20); double kf = get("kf", 0), kw = get("kw", 0), Bf = get("bf", 1), Bw = get("bw", 1); bool react = kf > 0 || kw > 0; double rcat = get("rcat", 0), feed = get("feed", 0);
   rng.seed((unsigned long)get("seed", 1)); double R0 = get("radius", 0);
   auto lip = [&](const double *c, const double *u) { double x[3][3], v[3][3]; for (int a = 0; a < 3; a++) for (int k = 0; k < 3; k++) { x[a][k] = c[k] + .97 * (1 - a) * u[k]; v[a][k] = sqrt(T) * G(rng); } put(x, v); };
   if (start == "load") { FILE *f = fopen(o["file"].c_str(), "rb"); int h[4]; double d[6]; if (!f || fread(h, 4, 4, f) != 4 || fread(d, 8, 6, f) != 6) return 2; vector<long> ids(h[0]); if (fread(ids.data(), 8, h[0], f) != (size_t)h[0]) return 2; for (int m = 0; m < h[0]; m++) { float q[9]; if (fread(q, 4, 9, f) != 9) return 2; double x[3][3], v[3][3]; for (int a = 0; a < 3; a++) for (int k = 0; k < 3; k++) { x[a][k] = q[3 * a + k]; v[a][k] = sqrt(T) * G(rng); } put(x, v); } fclose(f); }
   else if (start == "vesicle") { double ri = R0 - 1.5, ro = R0 + 1.5; int ni = N * ri * ri / (ri * ri + ro * ro); for (int m = 0; m < N; m++) { bool in = m < ni; int q = in ? m : m - ni, M = in ? ni : N - ni; double z = 1 - 2 * (q + .5) / M, ph = q * M_PI * (3 - sqrt(5.)), s = sqrt(1 - z * z), u[3] = {s * cos(ph), s * sin(ph), z}, c[3], w[3]; for (int k = 0; k < 3; k++) { c[k] = L / 2 + (in ? ri : ro) * u[k]; w[k] = in ? -u[k] : u[k]; } lip(c, w); } }
+  else if (start == "cap") { double w = get("cover", .5), ri = R0 - 1.5, ro = R0 + 1.5; int ni = N * ri * ri / (ri * ri + ro * ro); for (int m = 0; m < N; m++) { bool in = m < ni; int q = in ? m : m - ni, M = in ? ni : N - ni; double z = -1 + 2 * w * (q + .5) / M, ph = q * M_PI * (3 - sqrt(5.)), s = sqrt(max(0., 1 - z * z)), u[3] = {s * cos(ph), s * sin(ph), z}, c[3], v[3]; for (int k = 0; k < 3; k++) { c[k] = L / 2 + (in ? ri : ro) * u[k]; v[k] = in ? -u[k] : u[k]; } lip(c, v); } }
   else if (start == "disc") { double a = 1.25; int k = 0; for (int s = 0; k < N; s++) { int q = s; double r = a * .5642 * sqrt(q + .5), ph = q * M_PI * (3 - sqrt(5.)); for (int w = 1; w >= -1 && k < N; w -= 2, k++) { double c[3] = {L / 2 + r * cos(ph), L / 2 + r * sin(ph), L / 2 + 1.5 * w}, u[3] = {0, 0, (double)w}; lip(c, u); } } }
   else { int g = ceil(cbrt((double)N)); double a = L / g; for (int m = 0; m < N; m++) { double u[3], c[3] = {(m % g + .5) * a, (m / g % g + .5) * a, (m / g / g + .5) * a}; unit(u); lip(c, u); } }
   auto addsol = [&](double lo, double hi, int q) { int ok = 0; for (long t = 0; ok < q && t < 50000000; t++) { Bead p; double r2 = 0; for (int k = 0; k < 3; k++) { p.x[k] = L * R(rng); double d = p.x[k] - L / 2; r2 += d * d; p.v[k] = sqrt(T) * G(rng); p.f[k] = 0; } if (r2 < lo * lo || r2 > hi * hi) continue; p.type = 2; bool bad = false; for (auto &e : b) { double s = 0; for (int k = 0; k < 3; k++) { double d = img(p.x[k] - e.x[k]); s += d * d; } if (s < .95) { bad = true; break; } } if (!bad) { b.push_back(p); ok++; } } };
   if (inside) addsol(0, get("rin", R0 - 3.2), inside); if (ns) addsol(get("rout", 0), 1e9, ns);
-  if (react) makepool();
+  if (react) makepool(); if (feed > 0) fuel = zf * L * L * L;
   long flux[4] = {0, 0, 0, 0};  // fuel in, fuel out, waste in, waste out
   double c = exp(-dt), s = sqrt(T * (1 - c * c)), Vol = L * L * L; build(); double U = forces();
   // gentle push-off of bad contacts
@@ -160,6 +164,7 @@ int main(int argc, char **argv) {
     // activity z and barrier split B:  make  k z V min(B, exp(-dU/T));  break  k min(1, B exp(dU/T)) per lipid,
     // dU being the lipid's interaction energy. make/break = z V exp(-dU/T)/N for any k and B (detailed balance).
     if (react && t % texc == 0) { bool ch = false; double Dt = texc * dt; bin(rc + wc);
+      long before = flux[0] - flux[1]; if (feed > 0) { fuel += feed * Dt; zf = max(0., fuel) / Vol; }  // ideal fuel: activity = concentration
       int nc0 = b.size() - 3 * nl; double vc = 4 / 3. * M_PI * rcat * rcat * rcat;
       auto near = [&](const double *h) { int c = 0; for (int i = 3 * nl; i < (int)b.size(); i++) { double r2 = 0; for (int j = 0; j < 3; j++) { double d = img(h[j] - b[i].x[j]); r2 += d * d; } c += r2 < rcat * rcat; } return c; };
       for (int r = 0; r < 2; r++) { bool cat = r == 0 && rcat > 0; double Vr = cat ? vc * nc0 : Vol; double k = r ? kw : kf, z = r ? zw : zf, B = r ? Bw : Bf; if (k <= 0) continue;
@@ -169,6 +174,7 @@ int main(int argc, char **argv) {
             double w = exp(-external(x, -1) / T) / B; if (R(rng) < w) { put(x, v); flux[2 * r]++; ch = true; bin(rc + wc); } }
           else if (nl > 0) { int m = R(rng) * nl; double x[3][3]; for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) x[i][j] = b[3 * m + i].x[j];
             if (cat && R(rng) * nc0 >= near(x[0])) continue; if (R(rng) < B * exp(external(x, m) / T)) { drop(m); flux[2 * r + 1]++; ch = true; bin(rc + wc); } } } }
+      if (feed > 0) fuel -= (flux[0] - flux[1]) - before;  // each lipid made uses one fuel molecule
       if (ch) { build(); forces(); } }
     double mx = 0; for (int i = 0; i < (int)b.size(); i++) { Bead &p = b[i]; double m = 0; for (int k = 0; k < 3; k++) { p.v[k] += .5 * dt * p.f[k]; double w = c * p.v[k] + s * G(rng); p.x[k] += .5 * dt * (p.v[k] + w); p.v[k] = w; double d = p.x[k] - xref[3 * i + k]; m += d * d; } mx = max(mx, m); }
     if (mx > skin * skin / 4) build(); U = forces(); for (auto &p : b) for (int k = 0; k < 3; k++) p.v[k] += .5 * dt * p.f[k];

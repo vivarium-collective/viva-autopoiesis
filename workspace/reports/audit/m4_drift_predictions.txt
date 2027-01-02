@@ -4,3 +4,7 @@ start 700 predicted drift per 1000 time -103 ->  shrinks
 start 1800 predicted drift per 1000 time 70 ->  grows
 start 3600 predicted drift per 1000 time -143 ->  shrinks
 flip demand per inner lipid 0.0007 available 0.0011
+
+Outcome (one seed each): start 700 drift -135 per 1000 (predicted sign right); start 1800 drift -195 (predicted
+growth: WRONG); start 3600 drift -479 (right sign, three times too strong). Measured share at 3600 was 0.45 +- 0.05
+against 0.68 extrapolated. The catalyst is also slowed by its own product, which this model leaves out.

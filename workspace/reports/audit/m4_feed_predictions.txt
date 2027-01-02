@@ -1,0 +1,8 @@
+Predictions written before the runs. Nothing is fitted.
+Fuel arrives at a fixed rate J and only the ten catalysts inside can turn it into lipid; every lipid breaks at rate k.
+At steady state made = J and broken = k N, so N* = J/k whatever the starting size.
+Before fuel accumulation matters, N(t) = N* + (N0 - N*) exp(-k t).
+J = 0.45, k = 3e-4, T = 1.2: N* = 1500 from both starts.
+  start 1000: about 1380 at t = 4800 (slower at first if fuel has to build up)
+  start 2200: about 1670 at t = 4800
+What would refute it: the two sizes do not approach each other, or the body breaks up, or the catalysts escape.

@@ -40,7 +40,7 @@ def simulate(path, **params):
 def read(path):
     raw, o, out = Path(path).read_bytes(), 0, []
     while o + 64 <= len(raw):
-        nl, ns = np.frombuffer(raw, 'i4', 2, o)
+        nl, ns, fuel, _ = np.frombuffer(raw, 'i4', 4, o)
         d = np.frombuffer(raw, 'f8', 6, o + 16)
         o += 64
         if o + 8 * nl + 12 * (3 * nl + ns) > len(raw):
@@ -49,7 +49,7 @@ def read(path):
         o += 8 * nl
         x = np.frombuffer(raw, 'f4', 3 * (3 * nl + ns), o).reshape(-1, 3)
         o += 12 * (3 * nl + ns)
-        out.append(dict(t=d[0], energy=d[1], flux=d[2:].copy(), ids=ids.copy(),
+        out.append(dict(t=d[0], energy=d[1], fuel=int(fuel), flux=d[2:].copy(), ids=ids.copy(),
                         lip=x[:3 * nl].reshape(-1, 3, 3).copy(), sol=x[3 * nl:].copy()))
     return out
 
