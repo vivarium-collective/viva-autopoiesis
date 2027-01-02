@@ -1,0 +1,7 @@
+{
+  "result": "failed",
+  "blocked_by": [
+    "ledger-closes"
+  ],
+  "evaluated_by": "code"
+}

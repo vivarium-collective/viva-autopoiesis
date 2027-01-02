@@ -2,8 +2,8 @@ schema_version: 4
 name: m8-ledger
 investigation: autopoiesis
 title: The thermodynamic ledger of a vesicle
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
 question: |
   Is a vesicle with an internal catalyst balanced when the drive is zero, and does the free energy read from its reactions match the drive imposed on it?
@@ -76,8 +76,312 @@ seeded_from:
   study: m3-turnover
   proposal_id: m8-ledger
 embed_visualizations:
-- name: m8-ledger-pilots
+- name: m8-ledger-result
   kind: image
   view: decision
-  url: /workspace/investigations/autopoiesis/studies/m8-ledger/pilots.png
-  description: Ungraded pilots behind this design. No graded run yet.
+  url: /workspace/investigations/autopoiesis/studies/m8-ledger/result.png
+  description: Free energy per cycle read from event counts, three seeds, without drive and with a 2 kT drive.
+runs:
+- name: seed101
+  store_path: stores/seed101.db
+  sim_name: seed101
+  model_commit: 953c44e3666b4367ea9ac9f884bf62f0895584c7
+  computed_outcomes:
+    no-drive-no-cycle:
+      result: PASS
+      measured_value: 1.48204
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=1.482 <= 3.5
+      axis:
+        id: no-drive-no-cycle
+        label: no-drive-no-cycle
+        verdict: within_tol
+        value: 1.48204
+        meter: 0.78828
+        detail:
+        expected:
+          kind: value
+          value: 3.5
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 2.01796
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    driven-cycle-is-seen:
+      result: PASS
+      measured_value: 8.21946
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=8.219 >= 5.0
+      axis:
+        id: driven-cycle-is-seen
+        label: driven-cycle-is-seen
+        verdict: within_tol
+        value: 8.21946
+        meter: 0.821946
+        detail:
+        expected:
+          kind: value
+          value: 5.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 3.2194599999999998
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    ledger-closes:
+      result: FAIL
+      measured_value: 0.849403
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.8494 <= 0.5 (violated)
+      axis:
+        id: ledger-closes
+        label: ledger-closes
+        verdict: mismatch
+        value: 0.849403
+        meter: 0.15059699999999998
+        detail:
+        expected:
+          kind: value
+          value: 0.5
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.349403
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T15:27:32.064110+00:00'
+      inputs_hash: dc910e8939824b0f
+      store: resolved
+- name: seed102
+  store_path: stores/seed102.db
+  sim_name: seed102
+  model_commit: 953c44e3666b4367ea9ac9f884bf62f0895584c7
+  computed_outcomes:
+    no-drive-no-cycle:
+      result: PASS
+      measured_value: 0.164107
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.1641 <= 3.5
+      axis:
+        id: no-drive-no-cycle
+        label: no-drive-no-cycle
+        verdict: within_tol
+        value: 0.164107
+        meter: 0.9765561428571429
+        detail:
+        expected:
+          kind: value
+          value: 3.5
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 3.335893
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    driven-cycle-is-seen:
+      result: PASS
+      measured_value: 9.53951
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=9.54 >= 5.0
+      axis:
+        id: driven-cycle-is-seen
+        label: driven-cycle-is-seen
+        verdict: within_tol
+        value: 9.53951
+        meter: 0.953951
+        detail:
+        expected:
+          kind: value
+          value: 5.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 4.53951
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    ledger-closes:
+      result: FAIL
+      measured_value: 0.508425
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.5084 <= 0.5 (violated)
+      axis:
+        id: ledger-closes
+        label: ledger-closes
+        verdict: mismatch
+        value: 0.508425
+        meter: 0.491575
+        detail:
+        expected:
+          kind: value
+          value: 0.5
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.008425000000000016
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T15:27:32.079877+00:00'
+      inputs_hash: 432e053bddb2f57f
+      store: resolved
+- name: seed103
+  store_path: stores/seed103.db
+  sim_name: seed103
+  model_commit: 953c44e3666b4367ea9ac9f884bf62f0895584c7
+  computed_outcomes:
+    no-drive-no-cycle:
+      result: PASS
+      measured_value: 0.892133
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.8921 <= 3.5
+      axis:
+        id: no-drive-no-cycle
+        label: no-drive-no-cycle
+        verdict: within_tol
+        value: 0.892133
+        meter: 0.8725524285714286
+        detail:
+        expected:
+          kind: value
+          value: 3.5
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 2.607867
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    driven-cycle-is-seen:
+      result: PASS
+      measured_value: 9.34873
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=9.349 >= 5.0
+      axis:
+        id: driven-cycle-is-seen
+        label: driven-cycle-is-seen
+        verdict: within_tol
+        value: 9.34873
+        meter: 0.934873
+        detail:
+        expected:
+          kind: value
+          value: 5.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 4.34873
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    ledger-closes:
+      result: FAIL
+      measured_value: 0.509453
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.5095 <= 0.5 (violated)
+      axis:
+        id: ledger-closes
+        label: ledger-closes
+        verdict: mismatch
+        value: 0.509453
+        meter: 0.49054699999999996
+        detail:
+        expected:
+          kind: value
+          value: 0.5
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.009453000000000045
+        severity: hard
+        units:
+        knob:
+        citation:
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T15:27:32.096340+00:00'
+      inputs_hash: 8fe60c9728f98c26
+      store: resolved
+findings:
+- id: m8-balanced-inside
+  statement: A vesicle with an internal catalyst runs no cycle when fuel and waste have equal activity, and a 2 kT drive is clearly detected.
+  evidence:
+    summary: Free energy per cycle without drive is 0.16, 0.02 and -0.10 kT (standard errors about 0.11); with a 2 kT drive it is 8.2 to 9.5 standard errors from zero.
+    runs: &id001
+    - seed101
+    - seed102
+    - seed103
+  supports:
+  - no-drive-no-cycle
+  - driven-cycle-is-seen
+  limitations: Standard errors treat events as independent. Run 2,000 time units near the balance activity, not at the strong drive used in m4.
+- id: m8-ledger-open
+  statement: The event counts recover only 1.15 to 1.49 kT of a 2 kT drive, so the ledger did not close to the set margin.
+  evidence:
+    summary: The gap is 0.85, 0.51 and 0.51 kT against a margin of 0.5. It sits in the fuel reaction, whose made-to-broken log ratio is 0.08 to 0.09 where 0.57 was expected; the waste reaction is near its expected -1.43 in two seeds (-1.40) and -1.07 in the third.
+    runs: *id001
+  supports:
+  - ledger-closes
+  limitations: A likely reading, not tested, is that new lipid is often unmade near the catalyst before it mixes with the membrane. Repeating with slower reactions would test it.
