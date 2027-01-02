@@ -1,0 +1,8 @@
+{
+  "result": "failed",
+  "blocked_by": [
+    "prior-stress-improves-survival",
+    "adaptation-beats-shuffled"
+  ],
+  "evaluated_by": "code"
+}

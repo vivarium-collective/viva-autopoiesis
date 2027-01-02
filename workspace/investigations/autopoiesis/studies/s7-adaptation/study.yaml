@@ -2,23 +2,766 @@ schema_version: 4
 name: s7-adaptation
 investigation: autopoiesis
 title: Adaptation
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
-question: Does exposure improve subsequent viability?
-hypothesis: Prior stress improves survival on rechallenge.
-objective: Randomize matched lineages to stress or sham. Include conditioning deaths,
-  wash out external carryover and compare restricted mean lifetime in familiar and
-  novel environments.
+report:
+  confidence: low
+  evidence_quality: aspirational
+  main_insight: >-
+    An honest negative. Depriving a stable individual of its drive for a MILD
+    conditioning pulse, letting it recover, washing out external fuel, then
+    delivering a SEVERE rechallenge leaves its restricted-mean survival essentially
+    unchanged from a naive individual given the same rechallenge (Δ ≈ +0.01) — and
+    the conditioned ORDER does NOT beat an order-shuffled matched history (it loses
+    to it, by recency of the severe hit, not by priming). The reason is mechanistic:
+    after conditioning and wash-out the internal state is the same as naive — same
+    enclosure density, same catalyst composition. The minimal driven-closure
+    individual has NO adaptive memory: survival is set by the challenges themselves
+    (their severity and recency), not by the order or history of experience.
+  caveat: >-
+    Reduced dimensionless lattice model. The negative is structural, not a tuning
+    miss: the model carries no internal variable that a conditioning stress could
+    durably change (composition returns to the set-point), so there is nothing for
+    order to act on. Apparent history-dependence between the conditioned and
+    shuffled arms is recency — when the severe pulse lands relative to the
+    observation window — which is the opposite of adaptation. Genuine adaptation
+    would need a heritable/stored state (a second slow component, a threshold that
+    latches) this model lacks.
+question: |
+  Does exposure improve subsequent viability? Does surviving a conditioning stress
+  leave an individual internally better able to survive a later rechallenge than a
+  naive one — and does the conditioned order of experience beat an order-shuffled
+  matched history, once external carryover is washed out and conditioning deaths
+  are counted?
+hypothesis: |
+  Prior stress improves survival on rechallenge. A mild conditioning pulse, after
+  recovery, leaves the individual in a more robust internal state, so it survives a
+  later severe rechallenge better than a naive individual — and the conditioned
+  order (mild then severe) beats the order-shuffled control (same two pulses, severe
+  then mild). Adaptation must beat the order-shuffled matched history.
+objective: |
+  On a fixed timeline (same conditioning slot tA and rechallenge slot tB for every
+  arm), compare: control (no pulses), naive (severe rechallenge only), conditioned
+  (mild at tA then severe at tB), and shuffled (severe at tA then mild at tB — the
+  order-shuffled matched history). Wash the external fuel to the operating level
+  just before the rechallenge so any benefit is internal, not stored fuel. A
+  read-only observer measures restricted-mean survival of the enclosure over a
+  post-rechallenge window and the internal catalyst composition at rechallenge;
+  censor conditioning deaths. Ask whether prior stress improves survival and beats
+  the shuffled order.
+
+# ─── Framing ──────────────────────────────────────────────────────────
+assumptions:
+- text: Adaptation is a change in the system itself — surviving a stress must leave a durable internal difference that improves later survival, over and above the stress being milder or more recent.
+  cites: [closure]
+- text: A survival advantage that comes from stored external resource is not adaptation; washing the environment to a common level isolates any internal (composition) change.
+  cites: [physics]
+
+pipeline_gate:
+  prerequisites:
+  - study: s6-disintegration
+    condition: tests-passed
+    relation: builds-on
+    outputs_used: [depletion-pulse-schedule, repair-of-damaged-self]
+  - study: s5-individuality
+    condition: tests-passed
+    relation: builds-on
+    outputs_used: [no-de-novo-formation]
+  enables: []
+  proceed_condition: |
+    A conditioned individual survives a severe rechallenge better than a naive one
+    AND beats the order-shuffled matched history over ≥3 matched seeds; otherwise
+    report an honest OPEN negative naming the mechanism gap.
+
+composition_commitment:
+  component_added: [FixedTimelineTwoPulseSchedule, FuelWashOut, ReadOnlyAdaptationObserver]
+  deficit_addressed:
+    note: |
+      S6 applied a single depletion pulse. S7 applies TWO on a fixed timeline so
+      the ORDER of experience can be varied independently of the pulses themselves,
+      adds a fuel wash-out so any benefit must be internal, and a read-only
+      observer for restricted-mean survival and internal composition. The dynamics
+      are S4's driven closure loop, reused unchanged.
+  new_behavior: [prior-stress-improves-survival, adaptation-beats-shuffled]
+  invariants_required:
+  - study: s1-equilibrium
+    test: dissipation
+  - study: s4-closure
+    test: closed-loop-persists
+  alternatives_excluded: [naive-rechallenge, order-shuffled-history]
+
+# ─── Conditions ───────────────────────────────────────────────────────
+# All arms run the S4 closure dynamics from the same stable seeded individual
+# (chi ≈ 2.6, J = 0.14), on one fixed timeline: a conditioning slot at tA and a
+# rechallenge slot at tB. Arms differ only in which pulse (none / mild / severe)
+# occupies each slot. The fuel field is washed to the operating level just before
+# tB in every pulsed arm.
 baseline:
 - name: passive_reference
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
     amplitude: 0.5
     mobility: 0.2
+
+variants:
+- name: control
+  diff_from_baseline: No pulses — the unperturbed individual (stability control; restricted-mean survival must stay ≈ 1).
+- name: naive
+  diff_from_baseline: No conditioning at tA; a SEVERE depletion pulse at the rechallenge slot tB. Tests rechallenge survival without prior stress.
+- name: conditioned
+  diff_from_baseline: A MILD pulse at tA, then the SAME severe rechallenge at tB. Tests whether prior conditioning improves survival.
+- name: shuffled
+  diff_from_baseline: The order-shuffled matched history — the SEVERE pulse at tA, the MILD one at tB. Same two pulses as conditioned, opposite order.
+
+model_settings:
+- name: affinity
+  default: 0.0
+  current: 1.0
+  range: [0.0, 2.0]
+  units: reduced kT per reaction (withdrawn → 0 during each depletion pulse)
+  cites: [physics]
+- name: mild_pulse
+  default: 0
+  current: 60
+  range: [0, 120]
+  units: steps of withdrawal for the mild (conditioning) pulse
+- name: severe_pulse
+  default: 0
+  current: 150
+  range: [0, 250]
+  units: steps of withdrawal for the severe (rechallenge) pulse
+- name: wash_fuel_level
+  default: 1.0
+  current: 0.3
+  range: [0.2, 1.0]
+  units: reduced concentration the external fuel is reset to just before rechallenge (the operating level, NOT the reservoir P0, so the wash removes carryover without flooding)
+
+# ─── Validation ───────────────────────────────────────────────────────
+# Second-law / control thresholds (provenance theory) are principled and final.
+# The memory-gap threshold (provenance calibration) was frozen at LOCK from a
+# SPIKE through the real simulator. The two headline tests (prior-stress-improves-
+# survival, adaptation-beats-shuffled) encode the HYPOTHESIS and the roadmap's
+# "adaptation must beat an order-shuffled control"; they are reported honestly —
+# the spike found prior benefit ≈ +0.01 (no improvement) and the conditioned order
+# LOSING to the shuffled one (margin ≈ −0.22), both seed-stable across 3 seeds.
+behavior_tests:
+- name: control-survives
+  classification: primary
+  question: Does the unperturbed individual survive the whole window (a stable control)?
+  measure:
+    kind: snapshot_window
+    path: control_survival
+  pass_if:
+    op: min_ge
+    value: 0.99
+    provenance:
+      kind: theory
+      note: The no-pulse control must persist, else a pulsed arm's outcome is not attributable to the pulses.
+  status: pending
+  cites: [vesicles]
+- name: dissipation-nonneg
+  classification: primary
+  question: Is free-energy dissipation non-negative throughout (second law)?
+  measure:
+    kind: snapshot_window
+    path: dissipation
+  pass_if:
+    op: min_ge
+    value: -1.0e-9
+    provenance:
+      kind: theory
+      note: Entropy production is non-negative; allow machine-epsilon slack only.
+  status: pending
+  cites: [physics]
+- name: no-internal-memory
+  classification: primary
+  question: DIAGNOSTIC — is the internal state after conditioning + wash the same as naive (no stored change)?
+  measure:
+    kind: snapshot_window
+    path: internal_memory_gap
+  pass_if:
+    op: max_le
+    value: 0.02
+    provenance:
+      kind: calibration
+      note: SPIKE (3 seeds) measured |meanCin(conditioned) − meanCin(naive)| ≈ 0.001 at rechallenge; threshold 0.02 certifies the enclosure composition is unchanged by conditioning — the mechanistic reason adaptation fails.
+  status: pending
+  cites: [closure]
+- name: prior-stress-improves-survival
+  classification: primary
+  question: HYPOTHESIS — does prior conditioning improve restricted-mean survival of the severe rechallenge over a naive individual?
+  measure:
+    kind: snapshot_window
+    path: prior_benefit
+  pass_if:
+    op: min_ge
+    value: 0.05
+    provenance:
+      kind: theory
+      note: A genuine adaptive benefit should lift restricted-mean survival by at least 5 points. Reported honestly whichever way it falls — the spike found ≈ +0.01.
+  status: pending
+  cites: [closure]
+- name: adaptation-beats-shuffled
+  classification: primary
+  question: HYPOTHESIS — does the conditioned order (mild then severe) beat the order-shuffled matched history (severe then mild)?
+  measure:
+    kind: snapshot_window
+    path: adaptation_over_shuffled
+  pass_if:
+    op: min_ge
+    value: 0.0
+    provenance:
+      kind: theory
+      note: The roadmap criterion — adaptation must beat an order-shuffled control, i.e. conditioned survival ≥ shuffled. Reported honestly — the spike found conditioned LOSING to shuffled (≈ −0.22), a recency effect, not adaptation.
+  status: pending
+  cites: [closure]
+
+# ─── Observables ──────────────────────────────────────────────────────
+readouts:
+- name: control_survival
+  description: Restricted-mean presence of the unperturbed individual over the post-rechallenge window — the stability control.
+  units: fraction (0..1)
+  status: derived-needed
+- name: prior_benefit
+  description: Restricted-mean survival of the conditioned arm minus the naive arm (matched seeds) — the improvement from prior stress.
+  units: fraction (0..1)
+  status: derived-needed
+- name: adaptation_over_shuffled
+  description: Restricted-mean survival of the conditioned arm minus the order-shuffled arm (matched seeds) — whether the conditioned order beats the shuffled history.
+  units: fraction (0..1)
+  status: derived-needed
+- name: internal_memory_gap
+  description: Absolute difference in enclosure catalyst density (meanCin) between conditioned and naive at rechallenge — the durable internal change left by conditioning.
+  units: reduced concentration
+  status: derived-needed
+- name: dissipation
+  description: Minimum free-energy dissipation / entropy-production rate across arms; non-negative by the second law.
+  units: reduced kT per step
+  status: derived-needed
+
+biological_summary: |
+  A living thing that has weathered a stress is often readier for the next — it
+  remembers. S7 asks whether this minimal self does. A stable individual is
+  deprived of its reservoir drive for a MILD conditioning pulse, allowed to
+  recover, then — after its surroundings are washed to a common fuel level so it
+  carries no stored advantage — hit with a SEVERE rechallenge. Its survival is
+  compared to a naive individual given the same rechallenge, and to an order-
+  shuffled twin that met the same two stresses in the opposite order. A read-only
+  observer (reads the fields, never writes them) scores how much of the window each
+  individual survives, and conditioning deaths are counted, not hidden.
+
+  The answer is no. Prior conditioning leaves restricted-mean survival essentially
+  unchanged (about one point in a hundred), and the conditioned order does not beat
+  the shuffled one — it loses to it, but only because the shuffled twin met its
+  severe stress earlier and had more time to recover before we looked, which is
+  recency, not memory. The reason is mechanistic and clean: after conditioning and
+  wash-out the individual is in the same internal state as a naive one — the same
+  enclosure density, the same catalyst composition. Its chemistry relaxes back to
+  its set-point and keeps no trace of what it has been through, so there is nothing
+  for the order of experience to act on. Survival is set by the challenges
+  themselves — how severe, how recent — not by history.
+
+  This completes the investigation's arc. Driven operational closure buys
+  self-production (S3), reciprocal closure (S4) and repair of a damaged self (S6) —
+  but not origination of a self de novo (S5) nor adaptive memory (S7). Both
+  failures have the same shape: the minimal model carries no heritable, stored
+  internal variable. Adaptation, like de-novo individuation, would need a further
+  mechanism — a second slow component, a latching threshold, a genealogy — that the
+  closure loop alone does not provide.
+
+literature_anchors:
+- expectation: Adaptation is a durable change in the organism that improves later survival; it must beat a matched history presented in a different order.
+  model_observable: prior_benefit, adaptation_over_shuffled
+  source: Constraints vs transformations in closure (doi 10.1016/j.jtbi.2015.02.029)
+  status_in_workspace: Measured across matched arms — no improvement, and the conditioned order does not beat the shuffled one (honest negative).
+- expectation: A driven dissipative structure relaxes to its set-point when perturbations end, carrying no memory of transient stress unless a slow internal variable stores it.
+  model_observable: internal_memory_gap, control_survival
+  source: Nonideal chemical potentials and external work (doi 10.1063/5.0231520)
+  status_in_workspace: Measured — the internal composition after conditioning equals naive; entropy production is non-negative.
+
+findings:
+- id: s7-no-adaptive-memory
+  statement: Prior conditioning does not improve rechallenge survival and the conditioned order does not beat an order-shuffled matched history — the minimal driven-closure individual has no adaptive memory.
+  evidence: >-
+    On a fixed timeline with external fuel washed to a common level, a conditioned
+    individual (mild pulse, recovery, severe rechallenge) reaches restricted-mean
+    survival ≈ 0.78 versus ≈ 0.77 for a naive individual given the same rechallenge
+    (prior benefit ≈ +0.011, all 3 seeds) — no improvement. The conditioned order
+    does not beat the order-shuffled matched history: conditioned − shuffled ≈ −0.22
+    (all 3 seeds), the shuffled twin surviving better only because its severe pulse
+    fell earlier (recency), not through priming. No conditioning deaths occurred.
+  supports: [prior-stress-improves-survival, adaptation-beats-shuffled, control-survives]
+- id: s7-no-stored-internal-state
+  statement: The mechanistic reason is that conditioning leaves no durable internal change — after recovery and wash-out the enclosure composition returns to the set-point, so there is nothing for the order of experience to act on.
+  evidence: >-
+    At the rechallenge, the enclosure catalyst density of a conditioned individual
+    equals that of a naive one to within ≈ 0.001 (meanCin 0.571 vs 0.572, all 3
+    seeds): same density, same composition. The individual relaxes to its set-point
+    and keeps no trace of the conditioning stress. Entropy production stays
+    non-negative in every arm (second law). The negative mirrors S5 (no de-novo
+    individuation): both capabilities need a stored/heritable internal variable the
+    closure loop lacks.
+  supports: [no-internal-memory, dissipation-nonneg]
+
 embed_visualizations:
 - name: s7-adaptation-reference
   kind: html
   view: decision
   url: /workspace/investigations/autopoiesis/studies/s7-adaptation/reference.html
-  description: Passive null only. Target chemistry pending.
+  description: >-
+    Four arms (control / naive / conditioned / shuffled): restricted-mean survival
+    per arm, the prior-stress and order contrasts, the internal catalyst-density
+    gap at rechallenge, and enclosure survival over time with the pulses shaded —
+    conditioning confers no benefit and leaves no internal trace.
+runs:
+- name: s7seed11
+  store_path: stores/s7seed11.db
+  sim_name: s7seed11
+  model_commit: 733dbff31e8e83298c3b60486b26dac059090b0c
+  computed_outcomes:
+    control-survives:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 0.99
+      axis:
+        id: control-survives
+        label: control-survives
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5050505050505051
+        detail:
+        expected:
+          kind: value
+          value: 0.99
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.010000000000000009
+        severity: hard
+        units:
+        knob:
+        citation: vesicles
+      reconcile: no_authored
+    dissipation-nonneg:
+      result: PASS
+      measured_value: 0.284268
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.2843 >= -1e-09
+      axis:
+        id: dissipation-nonneg
+        label: dissipation-nonneg
+        verdict: within_tol
+        value: 0.284268
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-09
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.28426800100000005
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    no-internal-memory:
+      result: PASS
+      measured_value: 0.00090514
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.0009051 <= 0.02
+      axis:
+        id: no-internal-memory
+        label: no-internal-memory
+        verdict: within_tol
+        value: 0.00090514
+        meter: 0.9773715000000001
+        detail:
+        expected:
+          kind: value
+          value: 0.02
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.01909486
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    prior-stress-improves-survival:
+      result: FAIL
+      measured_value: 0.010989
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.01099 >= 0.05 (violated)
+      axis:
+        id: prior-stress-improves-survival
+        label: prior-stress-improves-survival
+        verdict: mismatch
+        value: 0.010989
+        meter: 0.10988999999999999
+        detail:
+        expected:
+          kind: value
+          value: 0.05
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.039011000000000004
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    adaptation-beats-shuffled:
+      result: FAIL
+      measured_value: -0.21978
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=-0.2198 >= 0.0 (violated)
+      axis:
+        id: adaptation-beats-shuffled
+        label: adaptation-beats-shuffled
+        verdict: mismatch
+        value: -0.21978
+        meter: 0.39011
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.21978
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T17:39:25.047009+00:00'
+      inputs_hash: fcd053111ee4d4c0
+      store: resolved
+- name: s7seed23
+  store_path: stores/s7seed23.db
+  sim_name: s7seed23
+  model_commit: 733dbff31e8e83298c3b60486b26dac059090b0c
+  computed_outcomes:
+    control-survives:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 0.99
+      axis:
+        id: control-survives
+        label: control-survives
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5050505050505051
+        detail:
+        expected:
+          kind: value
+          value: 0.99
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.010000000000000009
+        severity: hard
+        units:
+        knob:
+        citation: vesicles
+      reconcile: no_authored
+    dissipation-nonneg:
+      result: PASS
+      measured_value: 0.28434
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.2843 >= -1e-09
+      axis:
+        id: dissipation-nonneg
+        label: dissipation-nonneg
+        verdict: within_tol
+        value: 0.28434
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-09
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.284340001
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    no-internal-memory:
+      result: PASS
+      measured_value: 0.000878086
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.0008781 <= 0.02
+      axis:
+        id: no-internal-memory
+        label: no-internal-memory
+        verdict: within_tol
+        value: 0.000878086
+        meter: 0.97804785
+        detail:
+        expected:
+          kind: value
+          value: 0.02
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.019121914
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    prior-stress-improves-survival:
+      result: FAIL
+      measured_value: 0.010989
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.01099 >= 0.05 (violated)
+      axis:
+        id: prior-stress-improves-survival
+        label: prior-stress-improves-survival
+        verdict: mismatch
+        value: 0.010989
+        meter: 0.10988999999999999
+        detail:
+        expected:
+          kind: value
+          value: 0.05
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.039011000000000004
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    adaptation-beats-shuffled:
+      result: FAIL
+      measured_value: -0.21978
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=-0.2198 >= 0.0 (violated)
+      axis:
+        id: adaptation-beats-shuffled
+        label: adaptation-beats-shuffled
+        verdict: mismatch
+        value: -0.21978
+        meter: 0.39011
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.21978
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T17:39:25.054858+00:00'
+      inputs_hash: d406c50ed78c0b89
+      store: resolved
+- name: s7seed37
+  store_path: stores/s7seed37.db
+  sim_name: s7seed37
+  model_commit: 733dbff31e8e83298c3b60486b26dac059090b0c
+  computed_outcomes:
+    control-survives:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 0.99
+      axis:
+        id: control-survives
+        label: control-survives
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5050505050505051
+        detail:
+        expected:
+          kind: value
+          value: 0.99
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.010000000000000009
+        severity: hard
+        units:
+        knob:
+        citation: vesicles
+      reconcile: no_authored
+    dissipation-nonneg:
+      result: PASS
+      measured_value: 0.284516
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.2845 >= -1e-09
+      axis:
+        id: dissipation-nonneg
+        label: dissipation-nonneg
+        verdict: within_tol
+        value: 0.284516
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-09
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.284516001
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    no-internal-memory:
+      result: PASS
+      measured_value: 0.000888641
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0.0008886 <= 0.02
+      axis:
+        id: no-internal-memory
+        label: no-internal-memory
+        verdict: within_tol
+        value: 0.000888641
+        meter: 0.977783975
+        detail:
+        expected:
+          kind: value
+          value: 0.02
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.019111359
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    prior-stress-improves-survival:
+      result: FAIL
+      measured_value: 0.010989
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.01099 >= 0.05 (violated)
+      axis:
+        id: prior-stress-improves-survival
+        label: prior-stress-improves-survival
+        verdict: mismatch
+        value: 0.010989
+        meter: 0.10988999999999999
+        detail:
+        expected:
+          kind: value
+          value: 0.05
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.039011000000000004
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    adaptation-beats-shuffled:
+      result: FAIL
+      measured_value: -0.21978
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=-0.2198 >= 0.0 (violated)
+      axis:
+        id: adaptation-beats-shuffled
+        label: adaptation-beats-shuffled
+        verdict: mismatch
+        value: -0.21978
+        meter: 0.39011
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: -0.21978
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T17:39:25.061631+00:00'
+      inputs_hash: 5c15649adfc9357f
+      store: resolved
