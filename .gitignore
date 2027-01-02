@@ -11,3 +11,6 @@ reports/published/
 *.db-shm
 # disposable reproduction worktrees
 /ap-replay/
+# membrane runs in progress
+workspace/investigations/*/studies/*/stores/*.ckpt*
+workspace/investigations/*/studies/*/stores/*.start.json

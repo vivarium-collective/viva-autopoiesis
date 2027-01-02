@@ -3,6 +3,7 @@
 The arms, seeds and thresholds live in each study.yaml and are committed before `record` runs.
 Pilot seeds (1-3) are never reused here.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -56,31 +57,64 @@ def observe(frames, L, params=None):
     return rows, {k: float(v) for k, v in out.items()}
 
 
+def model_hash():
+    return hashlib.sha256(M.SRC.read_bytes()).hexdigest()[:16]
+
+
+def committed(S):
+    dirty = subprocess.check_output(['git', 'status', '--porcelain', 'viva_autopoiesis', str(S / 'study.yaml')], text=True)
+    if dirty.strip():
+        raise SystemExit('commit the design and the model before running:\n' + dirty)
+    return subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+
+
+def run_arm(slug, arm_name, seed):
+    """One arm at one seed. It checkpoints at every frame, so a stopped run picks up where it was.
+
+    A finished arm is reused only if its solver and parameters are the ones in the repository now.
+    """
+    S = ROOT / slug
+    spec = Y.load((S / 'study.yaml').open())
+    arm = next(a for a in spec['variants'] if a['name'] == arm_name)
+    name, out_dir = f'{arm_name}-{seed}', S / 'stores'
+    p = json.loads(json.dumps({k: (float(v) if isinstance(v, float) else v) for k, v in arm['params'].items()}))
+    stamp = dict(model=model_hash(), params=p, seed=int(seed))
+    done, began = out_dir / f'{name}.json', out_dir / f'{name}.start.json'
+    if done.exists():
+        old = json.loads(done.read_text())
+        if {k: old.get(k) for k in stamp} == stamp:
+            return old
+    commit = committed(S)
+    out_dir.mkdir(exist_ok=True)
+    raw, ck = out_dir / f'{name}.bin', out_dir / f'{name}.ckpt'
+    if not (began.exists() and {k: json.loads(began.read_text()).get(k) for k in stamp} == stamp):
+        ck.unlink(missing_ok=True)  # never resume another model's or design's run
+        began.write_text(json.dumps(dict(stamp, commit=commit, started=time.time())))
+    first = json.loads(began.read_text())
+    core = allocate_core()
+    core.register_link('Membrane3D', M.Membrane3D)
+    rows, out = observe(M.run(raw, core, seed=int(seed), ckpt=str(ck), **p), p['box'], p)
+    res = dict(stamp, commit=first['commit'], started=first['started'], finished=time.time(), summary=out, frames=rows)
+    done.write_text(json.dumps(res))
+    ck.unlink(missing_ok=True)
+    began.unlink()
+    print(name, {k: round(v, 3) for k, v in out.items()}, flush=True)
+    return res
+
+
 def record(slug):
     S = ROOT / slug
     spec = Y.load((S / 'study.yaml').open())
     if spec.get('runs'):
         raise SystemExit('already recorded; runs are kept as they are')
-    dirty = subprocess.check_output(['git', 'status', '--porcelain', 'viva_autopoiesis', str(S / 'study.yaml')], text=True)
-    if dirty.strip():
-        raise SystemExit('commit the design and the model before running:\n' + dirty)
-    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     core = allocate_core()
-    core.register_link('Membrane3D', M.Membrane3D)
-    (S / 'stores').mkdir(exist_ok=True)
     runs = []
     for arm in spec['variants']:
         for seed in spec['simulation_set_seeds']:
-            name = f"{arm['name']}-{seed}"
-            p = {k: (float(v) if isinstance(v, float) else v) for k, v in arm['params'].items()}
-            start = time.time()
-            raw = S / 'stores' / f'{name}.bin'
-            rows, out = observe(M.run(raw, core, seed=seed, **p), p['box'], p)
-            (S / 'stores' / f'{name}.json').write_text(json.dumps(dict(summary=out, frames=rows)))
+            r = run_arm(slug, arm['name'], seed)
+            commit = r['commit']
             # each arm is graded only on its own observables, so they carry the arm's name
-            named = {f"{arm['name']}_{k}": v for k, v in out.items()}
-            print(name, {k: round(v, 3) for k, v in out.items()}, f'{time.time() - start:.0f}s', flush=True)
-            runs.append((name, arm['name'], seed, named, start))
+            runs.append((f"{arm['name']}-{seed}", arm['name'], seed, {f"{arm['name']}_{k}": v for k, v in r['summary'].items()}, r['started']))
     done = []
     for seed in spec['simulation_set_seeds']:  # one graded run per seed: all arms side by side
         merged, t0 = {}, time.time()
@@ -115,6 +149,8 @@ def grade(slug):
 
 if __name__ == '__main__':
     what = sys.argv[2] if len(sys.argv) > 2 else 'both'
+    if what == 'arm':
+        run_arm(sys.argv[1], sys.argv[3], sys.argv[4])
     if what in ('record', 'both'):
         record(sys.argv[1])
     if what in ('grade', 'both'):

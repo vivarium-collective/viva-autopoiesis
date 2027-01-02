@@ -11,12 +11,19 @@
 //             own INCLUDING the interaction energy, so zf == zw is equilibrium and
 //             zf != zw is the only drive.
 //
+//   ckpt      path of a checkpoint, rewritten after every frame; if it exists the run resumes
+//             from it and cuts stdout back to the frames it covers.
+//   probe     path for a diagnostic: histograms of the interaction energy dU (bins of 1) for
+//             random trial insertions near catalysts (c) and anywhere (a), and for lipids present (d).
+//
 // usage: membrane3d key=value ...   frames go to stdout (see write()).
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <map>
+#include <fstream>
+#include <unistd.h>
 #include <random>
 #include <string>
 #include <array>
@@ -138,6 +145,18 @@ static void makepool() {  // ideal-chain sampling by a long single-molecule Lang
 }
 static double fuel = 0;  // fuel molecules in the reservoir when it is fed at a finite rate
 static void header(double t, double U, const long *flux) { int h[4] = {nl, (int)b.size() - 3 * nl, (int)lround(fuel), 0}; fwrite(h, 4, 4, stdout); double d[6] = {t, U, (double)flux[0], (double)flux[1], (double)flux[2], (double)flux[3]}; fwrite(d, 8, 6, stdout); fwrite(born.data(), 8, nl, stdout); for (auto &p : b) { float f[3]; for (int k = 0; k < 3; k++) f[k] = p.x[k]; fwrite(f, 4, 3, stdout); } fflush(stdout); }
+static void save(const string &path, long t, const long *flux) {  // state at a frame, written then renamed
+  ofstream f(path + ".tmp"); f.precision(17); f << t << ' ' << ftell(stdout) << ' ' << nl << ' ' << b.size() << ' ' << nextid << ' ' << fuel << '\n';
+  for (int i = 0; i < 4; i++) f << flux[i] << ' '; f << '\n' << rng << '\n' << G << '\n'; for (long q : born) f << q << ' ';
+  for (auto &p : b) { f << '\n' << int(p.type); for (int k = 0; k < 3; k++) f << ' ' << p.x[k] << ' ' << p.v[k]; }
+  f.close(); if (f) rename((path + ".tmp").c_str(), path.c_str());
+}
+static bool resume(const string &path, long &t, long *flux) {
+  ifstream f(path); long pos; size_t n; if (!(f >> t >> pos >> nl >> n >> nextid >> fuel)) return false;
+  for (int i = 0; i < 4; i++) f >> flux[i]; f >> rng >> G; born.resize(nl); for (long &q : born) f >> q; b.assign(n, Bead());
+  for (auto &p : b) { int y; f >> y; p.type = y; for (int k = 0; k < 3; k++) f >> p.x[k] >> p.v[k]; }
+  if (!f || ftruncate(fileno(stdout), pos) || fseek(stdout, pos, SEEK_SET)) { fprintf(stderr, "bad checkpoint\n"); exit(4); } return true;
+}
 int main(int argc, char **argv) {
   map<string, string> o; for (int i = 1; i < argc; i++) { string s = argv[i]; size_t e = s.find('='); o[s.substr(0, e)] = s.substr(e + 1); }
   auto get = [&](string k, double d) { return o.count(k) ? atof(o[k].c_str()) : d; };
@@ -153,13 +172,21 @@ int main(int argc, char **argv) {
   else { int g = ceil(cbrt((double)N)); double a = L / g; for (int m = 0; m < N; m++) { double u[3], c[3] = {(m % g + .5) * a, (m / g % g + .5) * a, (m / g / g + .5) * a}; unit(u); lip(c, u); } }
   auto addsol = [&](double lo, double hi, int q) { int ok = 0; for (long t = 0; ok < q && t < 50000000; t++) { Bead p; double r2 = 0; for (int k = 0; k < 3; k++) { p.x[k] = L * R(rng); double d = p.x[k] - L / 2; r2 += d * d; p.v[k] = sqrt(T) * G(rng); p.f[k] = 0; } if (r2 < lo * lo || r2 > hi * hi) continue; p.type = 2; bool bad = false; for (auto &e : b) { double s = 0; for (int k = 0; k < 3; k++) { double d = img(p.x[k] - e.x[k]); s += d * d; } if (s < .95) { bad = true; break; } } if (!bad) { b.push_back(p); ok++; } } };
   if (inside) addsol(0, get("rin", R0 - 3.2), inside); if (ns) addsol(get("rout", 0), 1e9, ns);
-  if (react) makepool(); if (feed > 0) fuel = zf * L * L * L;
+  if (react || o.count("probe")) makepool(); if (feed > 0) fuel = zf * L * L * L;
   long flux[4] = {0, 0, 0, 0};  // fuel in, fuel out, waste in, waste out
   double c = exp(-dt), s = sqrt(T * (1 - c * c)), Vol = L * L * L; build(); double U = forces();
   // gentle push-off of bad contacts
   for (int t = 0; t < 2000 && start != "load"; t++) { for (auto &p : b) { double f = sqrt(p.f[0] * p.f[0] + p.f[1] * p.f[1] + p.f[2] * p.f[2]), h = min(1e-3, .01 / (f + 1e-9)); for (int k = 0; k < 3; k++) p.x[k] += h * p.f[k]; } if (t % 10 == 0) build(); U = forces(); }
-  for (long t = 0;; t++) {
-    if (t % every == 0) header(t * dt, U, flux); if (t >= steps) break;
+  string ckpt = o.count("ckpt") ? o["ckpt"] : "", probe = o.count("probe") ? o["probe"] : ""; long t0 = 0; bool again = ckpt.size() && resume(ckpt, t0, flux);
+  if (again) { build(); U = forces(); } map<int, array<long, 3>> H; long tried[3] = {0, 0, 0};
+  for (long t = t0;; t++) {
+    if (t % every == 0 && !(again && t == t0)) { header(t * dt, U, flux); if (ckpt.size()) save(ckpt, t, flux); } if (t >= steps) break;
+    if (probe.size() && t % 200 == 0) { bin(rc + wc); int nc0 = b.size() - 3 * nl;
+      for (int w = 0; w < 2; w++) for (int q = 0; q < (w ? 20000 : nc0 ? 4000 : 0); q++) { double x[3][3], e[3][3], h[3]; frame(e); auto &C = pool[size_t(R(rng) * pool.size())];
+        if (!w) { double u[3], a = rcat * cbrt(R(rng)); unit(u); int c0 = 3 * nl + int(R(rng) * nc0); for (int i = 0; i < 3; i++) h[i] = b[c0].x[i] + a * u[i]; } else for (int i = 0; i < 3; i++) h[i] = L * R(rng);
+        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) x[i][j] = h[j] + C[3 * i] * e[0][j] + C[3 * i + 1] * e[1][j] + C[3 * i + 2] * e[2][j];
+        double u = external(x, -1); tried[w]++; if (u < 60) H[(int)floor(u)][w]++; }
+      for (int m = 0; m < nl; m++) { double x[3][3]; for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) x[i][j] = b[3 * m + i].x[j]; tried[2]++; H[(int)floor(external(x, m))][2]++; } }
     // Two reversible reactions, lipid <-> fuel and lipid <-> waste. For reaction r with rate k,
     // activity z and barrier split B:  make  k z V min(B, exp(-dU/T));  break  k min(1, B exp(dU/T)) per lipid,
     // dU being the lipid's interaction energy. make/break = z V exp(-dU/T)/N for any k and B (detailed balance).
@@ -180,4 +207,5 @@ int main(int argc, char **argv) {
     double mx = 0; for (int i = 0; i < (int)b.size(); i++) { Bead &p = b[i]; double m = 0; for (int k = 0; k < 3; k++) { p.v[k] += .5 * dt * p.f[k]; double w = c * p.v[k] + s * G(rng); p.x[k] += .5 * dt * (p.v[k] + w); p.v[k] = w; double d = p.x[k] - xref[3 * i + k]; m += d * d; } mx = max(mx, m); }
     if (mx > skin * skin / 4) build(); U = forces(); for (auto &p : b) for (int k = 0; k < 3; k++) p.v[k] += .5 * dt * p.f[k];
   }
+  if (probe.size()) { ofstream f(probe); f << "dU,near_catalyst,anywhere,present\ntried," << tried[0] << ',' << tried[1] << ',' << tried[2] << '\n'; for (auto &q : H) f << q.first << ',' << q.second[0] << ',' << q.second[1] << ',' << q.second[2] << '\n'; }
 }

@@ -22,7 +22,7 @@ SRC = Path(__file__).with_name('membrane3d.cpp')
 def solver():
     folder = Path(tempfile.mkdtemp(prefix='membrane3d-'))
     exe = folder / 'membrane3d'
-    for cxx in ('clang++', 'g++', 'c++'):
+    for cxx in ('g++', 'clang++', 'c++'):
         if shutil.which(cxx):
             subprocess.run([cxx, '-O3', '-march=native', '-ffast-math', '-fopenmp-simd', '-std=c++17',
                             str(SRC), '-o', str(exe)], check=True)
@@ -32,7 +32,8 @@ def solver():
 
 def simulate(path, **params):
     """Run the kernel, writing raw frames to `path`."""
-    with open(path, 'wb') as fh:
+    resume = 'ckpt' in params and Path(path).exists() and Path(params['ckpt']).exists()
+    with open(path, 'r+b' if resume else 'wb') as fh:
         subprocess.run([str(solver())] + [f'{k}={v}' for k, v in params.items()], stdout=fh, check=True)
     return read(path)
 
