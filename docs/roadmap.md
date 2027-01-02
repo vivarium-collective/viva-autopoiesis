@@ -39,8 +39,10 @@ Order: m4, then m5; m6, then m7; m8 can run alongside. Costs are for one core at
 - **Unlimited fuel gives no steady size.** Crowding in the lumen slows the catalyst most in small vesicles,
   so small ones shrink faster than large ones. Predictions for three starts are in
   `workspace/reports/audit/m4_drift_predictions.txt`; the middle one failed and is kept there.
-- **A finite fuel feed should.** Lipid number relaxes to feed over breakdown, J/k, with nothing fitted.
-- **There is a size window.** In a large lumen new lipid clumps before it reaches the membrane. "One body"
+- **A finite fuel feed can.** Aimed at 1,300 lipids, a vesicle started at 1,700 came to 1,278 over the last
+  quarter with its lumen open. Target is feed over breakdown, J/k, with nothing fitted.
+- **There is a size window.** Aimed at 1,800, a vesicle grew to 1,453, clumped inside and shrank back. In a
+  large lumen new lipid clumps before it reaches the membrane. "One body"
   does not catch this, so openness (lumen over that of a clean vesicle) is now a test.
 - **Flip-flop limits growth from inside.** Lipid made inside enters the inner leaflet and must flip.
   Measured flip is about 4.3e-4 per inner lipid per unit time at T = 1.1 and 1.1e-3 at T = 1.2; supply at

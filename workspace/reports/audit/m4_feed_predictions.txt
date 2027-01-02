@@ -18,3 +18,11 @@ clump in the lumen (lumen volume fell from 1417 to 99), so it is not a clean ves
 openness (lumen volume over that of a clean vesicle of the same size) is added as a test.
 Third run, written before running: start 1700, J = 0.39, k = 3e-4, N* = 1300. N(t) = 1300 + 400 exp(-k t): 1386 at t = 5000.
 Question: does a start near the window stay clean (openness above 0.5) while it shrinks to 1300?
+
+Results (m4_feed_pilots.csv; one seed each, not graded).
+Start 1300, J = 0.54, N* = 1800: FAILED. It dipped, rose to 1453 at t = 5400, then the lumen clumped
+(openness 0.02) and it shrank to 1186 at t = 8000. Predicted 1755.
+Start 1700, J = 0.39, N* = 1300: held. 1278 over the last quarter to t = 6000, openness never below 0.83 in the
+last half, all ten catalysts kept, 1.7 replacements. Predicted 1366 at the end, got 1258; fuel was still
+building up, so this is near the target but not yet a proven steady state.
+Reading: J/k sets the size only inside the clean-lumen window. At this supply the clump came at about 1,450.
