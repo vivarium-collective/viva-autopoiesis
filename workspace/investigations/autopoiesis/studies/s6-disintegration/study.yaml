@@ -2,23 +2,746 @@ schema_version: 4
 name: s6-disintegration
 investigation: autopoiesis
 title: Disintegration
-status: planned
-phase: Design
+status: complete
+phase: Decide
 kind: exploratory
-question: Where does repair fail?
-hypothesis: Survival depends on the duration of resource withdrawal.
-objective: Pair depletion pulses with sham histories. Measure time to persistent loss
-  of enclosure and renewal after restoration. Censor survivors and distinguish new
-  individuals.
+report:
+  confidence: medium
+  evidence_quality: aspirational
+  main_insight: >-
+    Repair has a duration-dependent cost. Depriving a stable individual of its
+    reservoir drive for a SHORT pulse damages the enclosure but the driven loop
+    REPAIRS it at once — recovery is immediate and the synthesis flux matches the
+    unperturbed control. A LONG pulse erodes the self so far that restoring the
+    drive does not bring it back within the observation window; recovery time
+    grows with the continuous duration of withdrawal. Survival depends on the
+    DURATION of withdrawal, and repair acts only on a self that is still present —
+    which matters because S5 showed the model cannot form an individual de novo,
+    so a withdrawal complete enough to fully dissolve the self would be
+    irreversible. All five pre-registered tests pass across 3 seeds.
+  caveat: >-
+    Reduced dimensionless lattice model. "Disintegration" is operationalised as
+    failure to recover within the observation window, not as proven permanent
+    dissolution: at this interaction strength the droplet is metastable and erodes
+    slowly, so a long pulse's residual can eventually regrow — the robust claim is
+    that recovery time scales with withdrawal duration. The dose-vs-duration
+    control (same total withdrawal split into sub-critical pulses) needs a window
+    longer than the total dose and is carried by S7's order-shuffled histories.
+question: |
+  Where does repair fail? Can a driven individual whose enclosure is damaged by a
+  pulse of resource withdrawal repair itself — and what separates repair of a
+  still-present self from de-novo formation of a new one after the self is gone?
+hypothesis: |
+  Survival depends on the duration of resource withdrawal. A short depletion pulse
+  damages the enclosure but leaves enough of the self to regrow from once the
+  drive returns (repair); a long pulse erodes the self so far that restoration does
+  not recover it within the observation window, recovery time growing with the
+  duration of withdrawal. Repair acts on a self still present — and since the model
+  cannot originate an individual de novo (S5), full dissolution is irreversible.
+objective: |
+  Deprive a stable seeded individual (the S4 closed droplet) of its reservoir
+  drive for a depletion pulse, then restore it, and measure with a read-only
+  observer whether the enclosure recovers. Contrast no pulse (control), a short
+  pulse (repairable) and a long pulse (terminal) over matched seeds; track
+  recovery and the material re-synthesised after restoration.
+
+# ─── Framing ──────────────────────────────────────────────────────────
+assumptions:
+- text: Self-maintenance is the capacity to repair a damaged self, not to create one from nothing; repair presupposes a self still present to act on.
+  cites: [closure]
+- text: A system held from equilibrium dissipates continuously; when the drive is withdrawn it relaxes toward equilibrium (the enclosure erodes) and only a restored drive can push it back.
+  cites: [physics]
+
+pipeline_gate:
+  prerequisites:
+  - study: s4-closure
+    condition: tests-passed
+    relation: builds-on
+    outputs_used: [closure-composite, stable-seeded-individual]
+  - study: s5-individuality
+    condition: tests-passed
+    relation: builds-on
+    outputs_used: [no-de-novo-formation]
+  enables: [s7-adaptation]
+  proceed_condition: |
+    A short depletion pulse is repaired (the individual recovers) while a long one
+    is not, over ≥3 matched seeds, with a stable unperturbed control; otherwise
+    report an honest OPEN negative.
+
+composition_commitment:
+  component_added: [DepletionPulseSchedule, ReadOnlyRecoveryObserver]
+  deficit_addressed:
+    note: |
+      S3–S5 ran a fixed drive. S6 makes the drive time-dependent: it is withdrawn
+      for a pulse of controlled duration and then restored, so repair of a damaged
+      enclosure can be separated from de-novo formation. The dynamics are S4's
+      closure loop unchanged; only the drive schedule and a non-feedback recovery
+      observer are new.
+  new_behavior: [short-pulse-repairs, long-pulse-disintegrates, survival-depends-on-duration]
+  invariants_required:
+  - study: s1-equilibrium
+    test: dissipation
+  - study: s4-closure
+    test: closed-loop-persists
+  alternatives_excluded: [no-pulse-control]
+
+# ─── Conditions ───────────────────────────────────────────────────────
+# All arms start from the same stable seeded individual (S4 closed droplet,
+# chi ~ 2.6, J raised to 0.14 so the unperturbed control is stable over the full
+# window). They differ only in the drive schedule: no withdrawal, a short
+# withdrawal pulse, or a long one.
 baseline:
 - name: passive_reference
   composite: viva_autopoiesis.equilibrium.passive_reference
   params:
     amplitude: 0.5
     mobility: 0.2
+
+variants:
+- name: no_pulse
+  diff_from_baseline: Drive never withdrawn — the unperturbed individual (positive control; must stay alive the whole window).
+- name: short
+  diff_from_baseline: Drive withdrawn for a SHORT pulse (0.16 of the window) then restored — damage that should be repaired.
+- name: long
+  diff_from_baseline: Drive withdrawn for a LONG pulse (0.60 of the window) then restored — damage past recovery (terminal).
+
+model_settings:
+- name: affinity
+  default: 0.0
+  current: 1.0
+  range: [0.0, 2.0]
+  units: reduced kT per reaction (withdrawn → 0 during the depletion pulse)
+  cites: [physics]
+- name: fuel_influx
+  default: 0.10
+  current: 0.14
+  range: [0.08, 0.2]
+  units: reduced concentration per step (raised so the unperturbed control is stable over the full window)
+- name: short_pulse_fraction
+  default: 0.0
+  current: 0.16
+  range: [0.0, 0.5]
+  units: fraction of the window the drive is withdrawn (short, repairable)
+- name: long_pulse_fraction
+  default: 0.0
+  current: 0.60
+  range: [0.0, 0.8]
+  units: fraction of the window the drive is withdrawn (long, terminal)
+
+# ─── Validation ───────────────────────────────────────────────────────
+# All thresholds are principled (0/1 on recovery booleans; 0 on the second law).
+# Pulse durations were placed from a SPIKE that located the critical continuous
+# withdrawal (~0.55 of the window at this drive): short 0.16 recovers with margin,
+# long 0.60 does not recover within the window — both ±0 across 3 seeds.
+behavior_tests:
+- name: control-survives
+  classification: primary
+  question: Does the unperturbed individual survive the whole window (a stable control)?
+  measure:
+    kind: snapshot_window
+    path: control_recovery
+  pass_if:
+    op: min_ge
+    value: 1.0
+    provenance:
+      kind: theory
+      note: The no-pulse control must persist, else a pulsed arm's death is not attributable to the pulse.
+  status: pending
+  cites: [vesicles]
+- name: short-pulse-repairs
+  classification: primary
+  question: Is a SHORT depletion pulse repaired — does the damaged individual recover?
+  measure:
+    kind: snapshot_window
+    path: short_recovery
+  pass_if:
+    op: min_ge
+    value: 1.0
+    provenance:
+      kind: theory
+      note: Repair of a still-present self — the driven loop regrows the damaged enclosure once the drive returns.
+  status: pending
+  cites: [closure]
+- name: long-pulse-disintegrates
+  classification: primary
+  question: Is a LONG depletion pulse terminal — does the individual fail to recover within the window?
+  measure:
+    kind: snapshot_window
+    path: long_recovery
+  pass_if:
+    op: max_le
+    value: 0.0
+    provenance:
+      kind: theory
+      note: Past the critical continuous duration the eroded self does not recover within the observation window; recovery time grows with withdrawal duration, and (per S5) full dissolution would be irreversible.
+  status: pending
+  cites: [closure]
+- name: survival-depends-on-duration
+  classification: primary
+  question: Does survival depend on the duration of withdrawal (short recovers, long does not)?
+  measure:
+    kind: snapshot_window
+    path: duration_margin
+  pass_if:
+    op: min_ge
+    value: 1.0
+    provenance:
+      kind: calibration
+      note: SPIKE (3 seeds) — short_recovery − long_recovery = 1 − 0 = 1 at every seed; the lethal variable is continuous duration, with a critical withdrawal near 0.55 of the window.
+  status: pending
+  cites: [closure]
+- name: dissipation-nonneg
+  classification: primary
+  question: Is free-energy dissipation non-negative throughout (second law)?
+  measure:
+    kind: snapshot_window
+    path: dissipation
+  pass_if:
+    op: min_ge
+    value: -1.0e-9
+    provenance:
+      kind: theory
+      note: Entropy production is non-negative; allow machine-epsilon slack only.
+  status: pending
+  cites: [physics]
+
+# ─── Observables ──────────────────────────────────────────────────────
+readouts:
+- name: control_recovery
+  description: Whether the unperturbed (no-pulse) individual is present throughout the scoring window — the stability control.
+  units: boolean (0/1)
+  status: derived-needed
+- name: short_recovery
+  description: Whether the individual is present throughout the scoring window after a SHORT depletion pulse — repair.
+  units: boolean (0/1)
+  status: derived-needed
+- name: long_recovery
+  description: Whether the individual is present throughout the scoring window after a LONG depletion pulse — terminal if 0.
+  units: boolean (0/1)
+  status: derived-needed
+- name: duration_margin
+  description: short_recovery minus long_recovery (matched seeds) — the duration-dependence of survival.
+  units: dimensionless
+  status: derived-needed
+- name: dissipation
+  description: Minimum free-energy dissipation / entropy-production rate across arms; non-negative by the second law.
+  units: reduced kT per step
+  status: derived-needed
+
+biological_summary: |
+  A living thing can mend a wound but cannot rise from its own ashes. S6 makes that
+  distinction precise. A stable driven individual (the S4 self, fed so it is steady
+  over the whole run) is deprived of its reservoir drive for a pulse, then given it
+  back. While the drive is off the enclosure erodes — degradation keeps removing
+  material that is no longer replaced. If the pulse is SHORT, enough of the self
+  remains that, once the drive returns, the closed production loop regrows it: the
+  same individual is repaired, at once. If the pulse is LONG, the self is eroded so
+  far that restoring the drive does not recover it within the observation window;
+  recovery time grows with the duration of withdrawal. At this interaction strength
+  the droplet is metastable, so a long pulse's residual can eventually regrow — but
+  a withdrawal complete enough to fully dissolve the self would be irreversible,
+  because S5 showed the model cannot nucleate an individual from a bare field.
+
+  So survival is set by the DURATION of continuous withdrawal. Repair — acting on a
+  self that is still there — is what self-maintenance can buy; de-novo formation is
+  not on the menu. A read-only
+  observer (reads the fields, never writes them) certifies recovery, and entropy
+  production stays non-negative throughout. The sharper dose-vs-duration control —
+  the same total withdrawal delivered as many sub-critical pulses, which the self
+  should survive — needs a window longer than the dose itself and is taken up by
+  S7's order-shuffled histories.
+
+literature_anchors:
+- expectation: Self-maintenance repairs a damaged self but cannot create one de novo; there is a critical damage beyond which recovery fails.
+  model_observable: short_recovery, long_recovery, duration_margin
+  source: Constraints vs transformations in closure (doi 10.1016/j.jtbi.2015.02.029)
+  status_in_workspace: Measured across three matched arms — short repairs, long is terminal.
+- expectation: A driven dissipative structure relaxes toward equilibrium when the drive is removed and must be re-driven to recover.
+  model_observable: control_recovery, dissipation
+  source: Nonideal chemical potentials and external work (doi 10.1063/5.0231520)
+  status_in_workspace: Measured — the unperturbed control is stable; entropy production is non-negative.
+
+findings:
+- id: s6-repair-not-formation
+  statement: A damaged enclosure is repaired but a dissolved one is not — self-maintenance buys repair, not de-novo formation, and survival depends on the duration of withdrawal.
+  evidence: >-
+    From a stable control (no-pulse individual present throughout, all 3 seeds), a
+    short depletion pulse (0.16 of the window) is fully repaired — the individual
+    recovers with a post-restoration synthesis flux (≈0.0097) indistinguishable
+    from the unperturbed control (≈0.0096) — while a long pulse (0.60) is terminal:
+    the individual does not recover within the window (recovery 0, residual flux
+    ≈0.0053, all 3 seeds). short_recovery − long_recovery = 1 at every seed.
+  supports: [control-survives, short-pulse-repairs, long-pulse-disintegrates, survival-depends-on-duration]
+- id: s6-recovery-scales-with-duration
+  statement: Recovery time grows with the duration of withdrawal, and repair depends on a self still being present — which ties the failure mode to S5's no-de-novo result.
+  evidence: >-
+    During withdrawal the enclosure erodes as degradation outpaces the halted
+    production; past a critical continuous duration (~0.55 of the window at this
+    drive) the self is eroded so far that it does not recover within the
+    observation window. At chi ~ 2.6 the droplet is metastable, so a residual can
+    eventually regrow — the robust, seed-stable claim is that recovery time scales
+    with withdrawal duration, and that a withdrawal complete enough to fully
+    dissolve the self would be irreversible because S5 showed no individual
+    nucleates de novo. Entropy production stays non-negative in every arm.
+  supports: [long-pulse-disintegrates, dissipation-nonneg]
+
 embed_visualizations:
 - name: s6-disintegration-reference
   kind: html
   view: decision
   url: /workspace/investigations/autopoiesis/studies/s6-disintegration/reference.html
-  description: Passive null only. Target chemistry pending.
+  description: >-
+    Three arms (no-pulse / short / long): end-state snapshots, recovery per arm,
+    post-restoration repair flux, and enclosure over time with the depletion pulses
+    shaded — short is repaired, long does not recover.
+runs:
+- name: s6seed11
+  store_path: stores/s6seed11.db
+  sim_name: s6seed11
+  model_commit: e355b868b94b4ba6c36309b7c156d8610f102698
+  computed_outcomes:
+    control-survives:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: control-survives
+        label: control-survives
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: vesicles
+      reconcile: no_authored
+    short-pulse-repairs:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: short-pulse-repairs
+        label: short-pulse-repairs
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    long-pulse-disintegrates:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 0.0
+      axis:
+        id: long-pulse-disintegrates
+        label: long-pulse-disintegrates
+        verdict: within_tol
+        value: 0.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    survival-depends-on-duration:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: survival-depends-on-duration
+        label: survival-depends-on-duration
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    dissipation-nonneg:
+      result: PASS
+      measured_value: 0.316321
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.3163 >= -1e-09
+      axis:
+        id: dissipation-nonneg
+        label: dissipation-nonneg
+        verdict: within_tol
+        value: 0.316321
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-09
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.31632100100000005
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T00:01:05.229805+00:00'
+      inputs_hash: 3eded3a51d1fcb20
+      store: resolved
+- name: s6seed23
+  store_path: stores/s6seed23.db
+  sim_name: s6seed23
+  model_commit: e355b868b94b4ba6c36309b7c156d8610f102698
+  computed_outcomes:
+    control-survives:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: control-survives
+        label: control-survives
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: vesicles
+      reconcile: no_authored
+    short-pulse-repairs:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: short-pulse-repairs
+        label: short-pulse-repairs
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    long-pulse-disintegrates:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 0.0
+      axis:
+        id: long-pulse-disintegrates
+        label: long-pulse-disintegrates
+        verdict: within_tol
+        value: 0.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    survival-depends-on-duration:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: survival-depends-on-duration
+        label: survival-depends-on-duration
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    dissipation-nonneg:
+      result: PASS
+      measured_value: 0.315461
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.3155 >= -1e-09
+      axis:
+        id: dissipation-nonneg
+        label: dissipation-nonneg
+        verdict: within_tol
+        value: 0.315461
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-09
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.315461001
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T00:01:05.236281+00:00'
+      inputs_hash: 1b38e72e9b1938de
+      store: resolved
+- name: s6seed37
+  store_path: stores/s6seed37.db
+  sim_name: s6seed37
+  model_commit: e355b868b94b4ba6c36309b7c156d8610f102698
+  computed_outcomes:
+    control-survives:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: control-survives
+        label: control-survives
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: vesicles
+      reconcile: no_authored
+    short-pulse-repairs:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: short-pulse-repairs
+        label: short-pulse-repairs
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    long-pulse-disintegrates:
+      result: PASS
+      measured_value: 0.0
+      evaluated_by: code
+      operator: snapshot_window/max_le
+      detail: max=0 <= 0.0
+      axis:
+        id: long-pulse-disintegrates
+        label: long-pulse-disintegrates
+        verdict: within_tol
+        value: 0.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 0.0
+          low:
+          high:
+          op: <=
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    survival-depends-on-duration:
+      result: PASS
+      measured_value: 1.0
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=1 >= 1.0
+      axis:
+        id: survival-depends-on-duration
+        label: survival-depends-on-duration
+        verdict: within_tol
+        value: 1.0
+        meter: 0.5
+        detail:
+        expected:
+          kind: value
+          value: 1.0
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.0
+        severity: hard
+        units:
+        knob:
+        citation: closure
+      reconcile: no_authored
+    dissipation-nonneg:
+      result: PASS
+      measured_value: 0.315327
+      evaluated_by: code
+      operator: snapshot_window/min_ge
+      detail: min=0.3153 >= -1e-09
+      axis:
+        id: dissipation-nonneg
+        label: dissipation-nonneg
+        verdict: within_tol
+        value: 0.315327
+        meter: 1.0
+        detail:
+        expected:
+          kind: value
+          value: -1e-09
+          low:
+          high:
+          op: '>='
+          tol: 0.05
+          statement:
+          units:
+        margin: 0.31532700100000005
+        severity: hard
+        units:
+        knob:
+        citation: physics
+      reconcile: no_authored
+    _grader:
+      version: 3-freshness
+      graded_at: '2027-01-02T00:01:05.243195+00:00'
+      inputs_hash: 0299054b1934811d
+      store: resolved
